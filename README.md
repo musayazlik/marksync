@@ -59,7 +59,7 @@ In **Settings**, open **History** next to the backup you want to compare. Select
 - AI extras: pick the model from OpenRouter's full list (search, free / web-research filters, prices), sort a whole existing folder with a review-and-approve preview, a monthly spending cap, and your OpenRouter balance and spending in the popup
 - Instant search across all bookmarks from the popup (title, address, folder and what AI sorting learned about the site; ignores accents)
 - Optional end-to-end encryption: the sync file, backups and browser lists in Drive are encrypted with a passphrase only you know (AES-256-GCM, PBKDF2)
-- The account address is masked on screen (`mu*****7@gmail.com`) until you click it
+- The account address is masked on screen (`ja*****2@example.com`) until you click it
 
 ## Stability
 

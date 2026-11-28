@@ -56,7 +56,7 @@ Marksync'i tarayıcının araç çubuğundan açın ve bu etikete sahip yer imle
 - Yapay zekâ ekleri: OpenRouter'ın tüm model listesinden arayarak seçim (ücretsiz / web araştırması filtreleri, fiyatlar), mevcut bir klasörü önizleme ve onayla toplu düzenleme, aylık harcama sınırı ve popup'ta OpenRouter bakiyesi ile harcamalar
 - Popup'tan tüm yer imlerinde anlık arama (başlık, adres, klasör ve yapay zekânın site hakkında öğrendikleri; aksan duyarsız)
 - İsteğe bağlı uçtan uca şifreleme: Drive'daki eşitleme dosyası, yedekler ve tarayıcı listeleri yalnızca sizin bildiğiniz bir parolayla şifrelenir (AES-256-GCM, PBKDF2)
-- Hesap adresi ekranda gizli görünür (`mu*****7@gmail.com`), tıklayınca açılır
+- Hesap adresi ekranda gizli görünür (`ja*****2@example.com`), tıklayınca açılır
 
 ## Kararlılık
 

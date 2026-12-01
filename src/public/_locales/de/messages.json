@@ -2269,5 +2269,32 @@
   },
   "aiPlanHintLink": {
     "message": "So richten Sie es ein"
+  },
+  "aiAssistantPlanLabel": {
+    "message": "Claude mit meinem Abo (Pro/Max)"
+  },
+  "aiAssistantConnect": {
+    "message": "Einrichten"
+  },
+  "aiAssistantStatusChecking": {
+    "message": "Verbindung wird geprüft …"
+  },
+  "aiAssistantStatusNone": {
+    "message": "Noch nicht verbunden. Richte den Marksync-MCP-Server in deiner Claude-App ein und sag dann einfach dort Claude Bescheid."
+  },
+  "aiAssistantStatusConnected": {
+    "message": "Verbunden: {1}"
+  },
+  "aiAssistantLastNow": {
+    "message": "gerade eben"
+  },
+  "aiAssistantLastMin": {
+    "message": "vor {1} Min."
+  },
+  "aiAssistantLastHour": {
+    "message": "vor {1} Std."
+  },
+  "aiAssistantLastDay": {
+    "message": "vor {1} T."
   }
 }

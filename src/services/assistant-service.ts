@@ -1,4 +1,5 @@
 import { findTreeNode, folderPath, type SortTreeNode } from '../core/ai-sort';
+import { ASSISTANT_FILE, assistantAppName, readAssistantFile, type AssistantClient } from '../core/assistant-status';
 import { PROPOSALS_FILE, sanitizeProposalsFile, type ProposalsFile } from '../core/proposals';
 import { isRootKey, type RootKey } from '../core/types';
 import type { TidyProposal } from '../core/tidy';
@@ -88,6 +89,31 @@ export interface AssistantCheck {
   imported: number;
   /** Proposals left in Drive because a tidy-up review is still open. */
   waiting: number;
+}
+
+export interface AssistantStatusResult {
+  /** Apps seen in `assistant.json`, most recently used first. */
+  apps: Array<{ app: string; lastSeen: number }>;
+}
+
+/**
+ * Which assistant apps (Claude, Codex, ...) are connected through the MCP
+ * server, for the "Claude with my subscription" row in Settings: the server
+ * notes each app in `Marksync/assistant.json` when it is used.
+ */
+export async function assistantStatus(): Promise<AssistantStatusResult> {
+  if (!(await statusItem.getValue()).connected) return { apps: [] };
+  const drive = driveClient();
+  const file = await withFolders(drive, (f) => drive.findByName(ASSISTANT_FILE, f.folderId));
+  if (!file) return { apps: [] };
+  let clients: AssistantClient[];
+  try {
+    clients = readAssistantFile(await drive.downloadJson<unknown>(file.id));
+  } catch (err) {
+    if (err instanceof DriveError && err.status === 404) return { apps: [] };
+    throw err;
+  }
+  return { apps: clients.map((c) => ({ app: assistantAppName(c.name), lastSeen: c.lastSeen })) };
 }
 
 /**

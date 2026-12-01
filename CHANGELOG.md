@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/musayazlik/marksync/compare/v1.1.0...v1.2.0) (2026-12-01)
+
+
+### Features
+
+* **mcp:** publish marksync-mcp to npm with the project's own Google client ([#54](https://github.com/musayazlik/marksync/issues/54)) ([347dcae](https://github.com/musayazlik/marksync/commit/347dcaefdade6f3b762ffd82f5d7a2baa7402a31)), closes [#53](https://github.com/musayazlik/marksync/issues/53)
+
 ## [1.1.0](https://github.com/musayazlik/marksync/compare/v1.0.0...v1.1.0) (2026-11-28)
 
 

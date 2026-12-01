@@ -53,6 +53,7 @@ In **Settings**, open **History** next to the backup you want to compare. Select
 - Duplicate finder: pages bookmarked more than once (even with http/https, a trailing slash or `utm_` parameters as the only difference); keep one copy, with a backup taken first
 - Link checker: finds bookmarks whose pages are gone or have moved; update a moved bookmark to its new address, or point a dead one to its saved copy in the [Wayback Machine](https://web.archive.org)
 - Optional AI sorting with your own [OpenRouter](https://openrouter.ai) key: pick an inbox folder, and the model (Claude Opus by default) researches each bookmark you add to it, moves it to the folder that fits best and explains what the site is and what it is used for; every decision is listed on a log page with Undo
+- Claude straight from Anthropic: choose "Claude (Anthropic API key)" and use your own Anthropic API key instead of OpenRouter, with Claude's own web research (pay as you go; a Claude Pro or Max plan works through the MCP server below, since Anthropic does not allow apps to sign in with one)
 - Free, private AI sorting without OpenRouter: point it at your own OpenAI-compatible server (Ollama, LM Studio, vLLM, llama.cpp) or use the browser's built-in on-device model (Chrome 138+, Gemini Nano)
 - Name bookmarks with AI: pick folders, and the AI reads each page and proposes a clear title saying what the site is for; edit any proposal before saving, undo any rename
 - Tidy up the whole library with AI: merge folders that mean the same thing, rename unclear ones, clean cryptic titles and drop empty folders, with a cost estimate first, a reviewable plan, a backup and Undo for every change
@@ -180,7 +181,7 @@ You need a Google Cloud project with the Drive API and an OAuth client of type
 - *Disconnect* unlinks only the browser you click it in; your other browsers stay connected.
   To remove Marksync's access everywhere, use https://myaccount.google.com/permissions.
 - AI sorting is off by default. Only when you turn it on in a browser (which asks for permission
-  to contact `openrouter.ai`, or the address of your own server), that browser sends the title and
+  to contact `openrouter.ai`, `api.anthropic.com` or the address of your own server), that browser sends the title and
   address (without the query string) of each bookmark you add to the inbox, plus your folder names,
   to that provider and the model you chose. With the browser's built-in model nothing leaves the
   device. API keys are kept in that browser's local storage and never uploaded to Drive.

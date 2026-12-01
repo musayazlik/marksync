@@ -2,14 +2,16 @@
  * Where AI sorting sends its prompts: pure helpers, no browser APIs.
  *
  * - `openrouter`: OpenRouter (any of its models, web research, cost reporting).
+ * - `anthropic`: Claude through the Anthropic API with the user's own API key
+ *   (pay-as-you-go; a Claude plan runs through the MCP server instead).
  * - `custom`: any OpenAI-compatible chat-completions endpoint the user runs or
  *   trusts (Ollama, LM Studio, vLLM, llama.cpp, a self-hosted gateway).
  * - `builtin`: the browser's own on-device model (Chrome's Gemini Nano through
  *   the Prompt API). Nothing leaves the device.
  */
 
-export type AiProvider = 'openrouter' | 'custom' | 'builtin';
-export const AI_PROVIDERS: readonly AiProvider[] = ['openrouter', 'custom', 'builtin'];
+export type AiProvider = 'openrouter' | 'anthropic' | 'custom' | 'builtin';
+export const AI_PROVIDERS: readonly AiProvider[] = ['openrouter', 'anthropic', 'custom', 'builtin'];
 
 /** An OpenAI-compatible API. */
 export interface Endpoint {
@@ -29,6 +31,20 @@ export const OPENROUTER_ENDPOINT: Endpoint = {
   label: 'OpenRouter',
   openRouter: true,
 };
+
+export const ANTHROPIC_ENDPOINT: Endpoint = {
+  base: 'https://api.anthropic.com',
+  origin: 'https://api.anthropic.com/*',
+  label: 'Anthropic',
+  openRouter: false,
+};
+
+/** Claude Opus 5.5: strong at research and judgement; any Claude model ID can be chosen in Settings. */
+export const DEFAULT_ANTHROPIC_MODEL = 'claude-opus-5-5';
+/** A Claude model ID as the Anthropic API names it, e.g. "claude-opus-5-5". */
+export const ANTHROPIC_MODEL = /^claude-[a-z0-9][\w.-]{0,79}$/;
+/** Anthropic API keys start with "sk-ant-". */
+export const ANTHROPIC_KEY = /^sk-ant-[\w-]{20,300}$/;
 
 export const MAX_ENDPOINT_LENGTH = 300;
 
@@ -103,5 +119,5 @@ export const BUILTIN_MODEL_NAME = 'Chrome built-in AI';
 
 /** Requests in flight at the same time during bulk sorting. */
 export function parallelFor(provider: AiProvider): number {
-  return provider === 'openrouter' ? 3 : provider === 'custom' ? 2 : 1;
+  return provider === 'openrouter' || provider === 'anthropic' ? 3 : provider === 'custom' ? 2 : 1;
 }

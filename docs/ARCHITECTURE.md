@@ -42,6 +42,7 @@ src/
     drive.ts       Google Drive v3 REST client (a FileStore)
     webdav.ts      WebDAV client (a FileStore): Nextcloud, ownCloud, NAS
     openrouter.ts  OpenAI-compatible client (OpenRouter or the user's server): chat completions, model lists, key usage
+    anthropic.ts   Claude through the Anthropic API (official SDK) with the user's key: web research with Claude's server tools, model list
     builtin-ai.ts  The browser's on-device model (Prompt API): availability, download, prompt
   services/    Wires the engine to Drive and extension storage
   entrypoints/ background (events, alarms, messages), popup, options, sorter-log, duplicates, links

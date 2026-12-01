@@ -363,9 +363,35 @@
               </div>
               <select id="aiProvider">
                 <option value="openrouter" data-i18n="aiProviderOpenRouter"></option>
+                <option value="anthropic" data-i18n="aiProviderAnthropic"></option>
                 <option value="custom" data-i18n="aiProviderCustom"></option>
                 <option value="builtin" data-i18n="aiProviderBuiltin"></option>
               </select>
+            </div>
+            <!-- Claude through the Anthropic API, with the user's own key. -->
+            <div class="setting stacked" data-provider="anthropic">
+              <div class="setting-text">
+                <label for="ai-anthropic-key" data-i18n="aiAnthropicKeyLabel"></label>
+                <p id="ai-anthropic-key-state" class="muted small"></p>
+              </div>
+              <div class="key-row">
+                <input id="ai-anthropic-key" type="password" autocomplete="off" spellcheck="false" maxlength="320" data-i18n-placeholder="aiAnthropicKeyPlaceholder" />
+                <button id="ai-anthropic-key-save" data-i18n="aiKeySave"></button>
+                <button id="ai-anthropic-key-test" data-i18n="aiTest"></button>
+                <button id="ai-anthropic-key-remove" class="danger" data-i18n="aiKeyRemove" hidden></button>
+              </div>
+              <p class="muted small" data-i18n="aiAnthropicKeyHelp"></p>
+            </div>
+            <div class="setting stacked" data-provider="anthropic">
+              <div class="setting-text">
+                <label for="ai-anthropic-model" data-i18n="aiAnthropicModelLabel"></label>
+                <p id="ai-anthropic-model-help" class="muted small"></p>
+              </div>
+              <div class="key-row">
+                <input id="ai-anthropic-model" list="ai-anthropic-models" autocomplete="off" spellcheck="false" maxlength="80" placeholder="claude-opus-5-5" />
+                <datalist id="ai-anthropic-models"></datalist>
+                <button id="ai-anthropic-model-save" data-i18n="aiKeySave"></button>
+              </div>
             </div>
             <!-- OpenAI-compatible endpoint (Ollama, LM Studio, vLLM, ...). -->
             <div class="setting stacked" data-provider="custom">
@@ -468,7 +494,7 @@
                 </div>
               </div>
             </div>
-            <div class="setting" data-provider="openrouter">
+            <div class="setting" data-provider="openrouter anthropic">
               <div class="setting-text">
                 <label for="aiResearch" data-i18n="aiResearchLabel"></label>
                 <p class="muted small" data-i18n="aiResearchHelp"></p>
@@ -505,7 +531,7 @@
               </div>
               <div class="bulk-form">
                 <select id="bulk-folder" data-i18n-aria-label="aiBulkFolderLabel"></select>
-                <label class="inline-switch" data-provider="openrouter">
+                <label class="inline-switch" data-provider="openrouter anthropic">
                   <input id="bulk-research" type="checkbox" />
                   <span class="small" data-i18n="aiBulkResearch"></span>
                 </label>
@@ -550,7 +576,7 @@
               <ul id="naming-folders" class="naming-folders" data-i18n-aria-label="namingFoldersLabel"></ul>
               <div class="row wrap naming-options">
                 <label class="tick-label"><input id="naming-sub" type="checkbox" class="tick" checked /><span class="small" data-i18n="namingSubfolders"></span></label>
-                <label class="tick-label" data-provider="openrouter"><input id="naming-research" type="checkbox" class="tick" checked /><span class="small" data-i18n="namingResearch"></span></label>
+                <label class="tick-label" data-provider="openrouter anthropic"><input id="naming-research" type="checkbox" class="tick" checked /><span class="small" data-i18n="namingResearch"></span></label>
                 <label class="tick-label"><input id="naming-ui-lang" type="checkbox" class="tick" checked /><span class="small" data-i18n="namingUiLanguage"></span></label>
               </div>
               <p id="naming-estimate" class="muted small" role="status"></p>

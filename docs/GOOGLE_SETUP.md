@@ -14,7 +14,16 @@ pipeline. There is no client secret.
 
 **Google Auth Platform** (formerly "OAuth consent screen"):
 
-1. **Branding**: app name, support email, logo (optional while testing).
+1. **Branding**: app name, support email, logo (optional while testing), and
+   the links Google shows on the consent screen:
+   - **Application home page**: `https://musayazlik.github.io/`
+   - **Privacy policy**: `https://musayazlik.github.io/privacy/`
+   - **Terms of service**: `https://musayazlik.github.io/terms/`
+   - **Authorized domains**: `musayazlik.github.io` (verify it once in
+     [Google Search Console](https://search.google.com/search-console) with the
+     HTML-file method if Google asks for ownership proof).
+   These pages live in the [musayazlik.github.io](https://github.com/musayazlik/musayazlik.github.io)
+   repository; forks should point the three links at their own pages.
 2. **Audience**: *External*. While the app is in *Testing*, add the Google
    accounts that may sign in under **Test users** (up to 100).
 3. **Data access** → **Add or remove scopes** and add:

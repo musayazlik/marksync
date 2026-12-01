@@ -51,7 +51,7 @@ const otherErrorKey: Record<string, string> = {
   reply: 'aiErrReply',
   unavailable: 'aiErrUnavailable',
 };
-const providerKey = { openrouter: 'aiProviderOpenRouter', custom: 'aiProviderCustom', builtin: 'aiProviderBuiltin' } as const;
+const providerKey = { openrouter: 'aiProviderOpenRouter', anthropic: 'aiProviderAnthropic', custom: 'aiProviderCustom', builtin: 'aiProviderBuiltin' } as const;
 
 let entries: SortLogEntry[] = [];
 let filter: Filter = 'all';

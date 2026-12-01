@@ -50,6 +50,7 @@ Marksync'i tarayıcının araç çubuğundan açın ve bu etikete sahip yer imle
 - Yinelenen yer imi bulucu: birden fazla kez kaydedilmiş sayfalar (fark yalnızca http/https, sondaki eğik çizgi ya da `utm_` parametreleri olsa bile); her birinden bir kopya tutulur, önce yedek alınır
 - Bağlantı denetimi: sayfası kaybolmuş ya da taşınmış yer imlerini bulur; taşınanı yeni adresiyle güncelleyin, kaybolanı [Wayback Machine](https://web.archive.org)'deki kayıtlı kopyasına yönlendirin
 - Kendi [OpenRouter](https://openrouter.ai) anahtarınızla isteğe bağlı yapay zekâ düzenlemesi: bir gelen kutusu klasörü seçin, model (varsayılan Claude Opus) oraya eklediğiniz her yer imini araştırır, en uygun klasöre taşır ve sitenin ne olduğunu, ne için kullanıldığını açıklar; her karar Geri al seçeneğiyle bir kayıt sayfasında listelenir
+- Doğrudan Anthropic'ten Claude: "Claude (Anthropic API anahtarı)" seçeneğini seçin ve OpenRouter yerine kendi Anthropic API anahtarınızı, Claude'un kendi web araştırmasıyla kullanın (kullandıkça ödenir; Claude Pro veya Max planı aşağıdaki MCP sunucusuyla çalışır, çünkü Anthropic uygulamaların bu planlarla giriş yapmasına izin vermiyor)
 - OpenRouter olmadan ücretsiz ve gizli yapay zekâ düzenlemesi: kendi OpenAI uyumlu sunucunuzu (Ollama, LM Studio, vLLM, llama.cpp) ya da tarayıcının cihaz üzerindeki yerleşik modelini (Chrome 138+, Gemini Nano) kullanın
 - Yer imlerini yapay zekâyla adlandırma: klasörleri seçin, yapay zekâ her sayfayı okuyup sitenin ne işe yaradığını anlatan anlaşılır bir başlık önersin; kaydetmeden önce her öneriyi düzenleyin, her değişikliği geri alın
 - Tüm kütüphaneyi yapay zekâyla toparlama: aynı anlama gelen klasörleri birleştirme, belirsiz olanları yeniden adlandırma, anlaşılmayan başlıkları temizleme ve boş klasörleri kaldırma; önce maliyet tahmini, incelenebilir bir plan, yedek ve her değişiklik için Geri al
@@ -148,7 +149,7 @@ başka hiçbir yere gitmez. Kendi derlediğiniz bir eklentiyle (fork) kullanım 
 - *Disconnect* yalnızca tıkladığınız tarayıcının bağlantısını keser; diğer tarayıcılarınız bağlı kalır.
   Marksync'in erişimini her yerden kaldırmak için https://myaccount.google.com/permissions adresini kullanın.
 - Yapay zekâ düzenlemesi varsayılan olarak kapalıdır. Yalnızca bir tarayıcıda açtığınızda (bu sırada
-  `openrouter.ai` ya da kendi sunucunuzun adresi için izin istenir), o tarayıcı gelen kutusuna
+  `openrouter.ai`, `api.anthropic.com` ya da kendi sunucunuzun adresi için izin istenir), o tarayıcı gelen kutusuna
   eklediğiniz her yer iminin başlığını ve adresini (sorgu kısmı olmadan) ve klasör adlarınızı o
   sağlayıcıya ve seçtiğiniz modele gönderir. Tarayıcının yerleşik modeliyle hiçbir şey cihazdan
   çıkmaz. API anahtarları o tarayıcının yerel deposunda kalır, Drive'a hiçbir zaman yüklenmez.

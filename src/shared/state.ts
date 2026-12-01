@@ -1,6 +1,6 @@
 import { storage } from '#imports';
 import type { SiteInfo } from '../core/ai-sort';
-import { AI_PROVIDERS, ENDPOINT_MODEL, parseEndpoint, type AiProvider } from '../core/ai-provider';
+import { AI_PROVIDERS, ANTHROPIC_MODEL, DEFAULT_ANTHROPIC_MODEL, ENDPOINT_MODEL, parseEndpoint, type AiProvider } from '../core/ai-provider';
 import type { Spend } from '../core/budget';
 import type { TagEntry, TagMap } from '../core/tags';
 import type { TidyProposal } from '../core/tidy';
@@ -22,7 +22,7 @@ export interface Settings {
   deviceName: string;
   /** AI sorting: bookmarks added to the inbox folder in this browser are filed by a model. */
   aiSortEnabled: boolean;
-  /** Who runs the model: OpenRouter, an OpenAI-compatible endpoint, or the browser's built-in model. */
+  /** Who runs the model: OpenRouter, Claude (Anthropic API key), an OpenAI-compatible endpoint, or the browser's built-in model. */
   aiProvider: AiProvider;
   /** Base URL of the OpenAI-compatible endpoint, e.g. "http://localhost:11434/v1"; empty = none. */
   aiEndpoint: string;
@@ -32,6 +32,8 @@ export interface Settings {
   aiInboxFolderId: string;
   /** OpenRouter model ID, e.g. "google/gemini-3.5-flash-lite". */
   aiModel: string;
+  /** Claude model ID for the `anthropic` provider, e.g. "claude-opus-5-5". */
+  aiAnthropicModel: string;
   /** Let the model create a new folder when none of the existing ones fits. */
   aiAllowNewFolders: boolean;
   /** Let the model read the page and search the web before deciding (slower, small extra cost). */
@@ -69,6 +71,7 @@ export const DEFAULT_SETTINGS: Settings = {
   aiEndpointModel: '',
   aiInboxFolderId: '',
   aiModel: DEFAULT_AI_MODEL,
+  aiAnthropicModel: DEFAULT_ANTHROPIC_MODEL,
   aiAllowNewFolders: false,
   aiResearch: true,
   aiMonthlyBudget: 0,
@@ -149,6 +152,8 @@ export const deviceIdItem = storage.defineItem<string>('local:deviceId', {
 export const openRouterKeyItem = storage.defineItem<string>('local:openRouterKey');
 /** Optional API key of the OpenAI-compatible endpoint; like the OpenRouter key, never uploaded. */
 export const endpointKeyItem = storage.defineItem<string>('local:aiEndpointKey');
+/** The user's Anthropic API key for the `anthropic` provider; like the OpenRouter key, never uploaded. */
+export const anthropicKeyItem = storage.defineItem<string>('local:anthropicKey');
 
 /** OpenRouter's model list, cached so Settings opens instantly (refreshed every few hours). */
 export const aiModelsItem = storage.defineItem<{ fetchedAt: number; models: ModelInfo[] }>('local:aiModels');
@@ -432,6 +437,8 @@ export async function getSettings(): Promise<Settings> {
     aiInboxFolderId:
       typeof s.aiInboxFolderId === 'string' && s.aiInboxFolderId.length <= 100 ? s.aiInboxFolderId : d.aiInboxFolderId,
     aiModel: typeof s.aiModel === 'string' && s.aiModel.length <= 100 && MODEL_ID.test(s.aiModel.trim()) ? s.aiModel.trim() : d.aiModel,
+    aiAnthropicModel:
+      typeof s.aiAnthropicModel === 'string' && ANTHROPIC_MODEL.test(s.aiAnthropicModel.trim()) ? s.aiAnthropicModel.trim() : d.aiAnthropicModel,
     aiAllowNewFolders: typeof s.aiAllowNewFolders === 'boolean' ? s.aiAllowNewFolders : d.aiAllowNewFolders,
     aiResearch: typeof s.aiResearch === 'boolean' ? s.aiResearch : d.aiResearch,
     aiMonthlyBudget:

@@ -392,11 +392,53 @@
   "aiIntro": {
     "message": "Bir gelen kutusu klasörü seçin. Bu tarayıcıda o klasöre bir yer imi eklediğinizde, bir yapay zekâ modeli klasörleriniz arasından en uygun olanı seçer ve yer imini birkaç saniye sonra oraya taşır. Model OpenRouter'da, kendi çalıştırdığınız bir sunucuda (Ollama, LM Studio, ...) ya da bu cihazda çalışabilir."
   },
-  "aiPlanHint": {
-    "message": "Claude veya ChatGPT planınız mı var? Yer imlerinizi onunla da düzenleyip adlandırabilirsiniz: Claude Desktop, Claude Code veya Codex içinde, Marksync MCP sunucusu üzerinden. Değişiklikleri burada onaylarsınız."
+  "aiProviderAnthropic": {
+    "message": "Claude (Anthropic API anahtarı)"
   },
-  "aiPlanHintLink": {
-    "message": "Nasıl kurulur"
+  "aiProviderHelpAnthropic": {
+    "message": "Claude doğrudan Anthropic'ten, web araştırmasıyla. Anthropic API anahtarıyla kullandıkça ödenir. Claude Pro veya Max planı buraya bağlanamaz (Anthropic izin vermiyor); onu bunun yerine Marksync MCP sunucusu üzerinden kullanın."
+  },
+  "aiPrivacyAnthropic": {
+    "message": "Yalnızca bu açıkken: yer iminin başlığı, \"?\" işaretinden sonraki kısmı olmadan adresi ve klasörlerinizin adları Anthropic'e ve seçtiğiniz Claude modeline gönderilir. Web araştırması açıksa Claude bu adresi de açar ve gerekirse web'de arama yapar. Diğer tarayıcılar, orada da açmadığınız sürece hiçbir şey göndermez."
+  },
+  "aiAnthropicKeyLabel": {
+    "message": "Anthropic API anahtarı"
+  },
+  "aiAnthropicKeyPlaceholder": {
+    "message": "sk-ant-…"
+  },
+  "aiAnthropicKeyNone": {
+    "message": "Kayıtlı anahtar yok. console.anthropic.com adresinden oluşturabilirsiniz (Settings → API keys)."
+  },
+  "aiAnthropicKeyHelp": {
+    "message": "Anahtar yalnızca bu tarayıcıda saklanır, Google Drive'a hiçbir zaman yüklenmez. İstekler bu tarayıcıdan doğrudan Anthropic'e gider."
+  },
+  "aiAnthropicKeyInvalid": {
+    "message": "Bu bir Anthropic API anahtarına benzemiyor (sk-ant- ile başlar)."
+  },
+  "aiNoAnthropicKey": {
+    "message": "Önce bir Anthropic API anahtarı kaydedin."
+  },
+  "aiAnthropicKeyRejected": {
+    "message": "Anthropic anahtarı kabul etmedi."
+  },
+  "aiAnthropicTestOk": {
+    "message": "Anthropic anahtarı kabul etti. Kullanılabilir Claude modelleri: {1}."
+  },
+  "aiAnthropicModelLabel": {
+    "message": "Claude modeli"
+  },
+  "aiAnthropicModelHelp": {
+    "message": "Varsayılan: {1}, en titiz olanı. claude-sonnet-5-5 ve claude-haiku-5-5 daha hızlı ve ucuzdur. Yukarıdaki \"Dene\", anahtarınızın kullanabildiği modelleri listeler."
+  },
+  "aiAnthropicModelInvalid": {
+    "message": "Bu bir Claude model kimliği değil (örneğin claude-opus-5-5)."
+  },
+  "aiPermissionMissingAnthropic": {
+    "message": "Marksync'in api.anthropic.com ile iletişim kurma izni yok. İzin vermek için anahtarı yeniden kaydedin."
+  },
+  "semNoAnthropic": {
+    "message": "Anthropic API anlama göre arama için embedding üretmez. Ayrıca bir OpenRouter anahtarı kaydedin (yalnızca bunun için kullanılır) ya da yukarıdan kendi sunucunuzu seçin."
   },
   "aiPrivacy": {
     "message": "Yalnızca bu açıkken: yer iminin başlığı, \"?\" işaretinden sonraki kısmı olmadan adresi ve klasörlerinizin adları OpenRouter'a ve seçtiğiniz modele gönderilir. Web araştırması açıksa OpenRouter bu adresi de açar ve gerekirse web'de arama yapar. Diğer tarayıcılar, orada da açmadığınız sürece hiçbir şey göndermez."
@@ -2221,5 +2263,11 @@
   },
   "shareKeepMine": {
     "message": "Kopyalarımı koru"
+  },
+  "aiPlanHint": {
+    "message": "Claude veya ChatGPT planınız mı var? Yer imlerinizi onunla da düzenleyip adlandırabilirsiniz: Claude Desktop, Claude Code veya Codex içinde, Marksync MCP sunucusu üzerinden. Değişiklikleri burada onaylarsınız."
+  },
+  "aiPlanHintLink": {
+    "message": "Nasıl kurulur"
   }
 }

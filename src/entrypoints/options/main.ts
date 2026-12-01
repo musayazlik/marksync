@@ -13,6 +13,7 @@ import {
   DEFAULT_EMBEDDING_MODEL,
   aiSpendItem,
   aiUsageItem,
+  anthropicKeyItem,
   endpointKeyItem,
   DEFAULT_AI_MODEL,
   getSettings,
@@ -28,7 +29,17 @@ import {
 } from '../../shared/state';
 import { OPENROUTER_ORIGIN } from '../../platform/openrouter';
 import { prepareBuiltin, type BuiltinState } from '../../platform/builtin-ai';
-import { builtinLanguage, ENDPOINT_MODEL, isLocalEndpoint, parseEndpoint, type AiProvider } from '../../core/ai-provider';
+import {
+  ANTHROPIC_ENDPOINT,
+  ANTHROPIC_KEY,
+  ANTHROPIC_MODEL,
+  builtinLanguage,
+  DEFAULT_ANTHROPIC_MODEL,
+  ENDPOINT_MODEL,
+  isLocalEndpoint,
+  parseEndpoint,
+  type AiProvider,
+} from '../../core/ai-provider';
 import { maskEmail } from '../../core/mask';
 import { MIN_PASSPHRASE, passphraseStrength } from '../../core/crypto';
 import { budgetState, currentSpend, nextMonthStart } from '../../core/budget';
@@ -249,6 +260,7 @@ let builtinState: BuiltinState | undefined;
 /** The host AI sorting talks to with these settings; undefined for the on-device model. */
 function aiOrigin(s: Pick<Settings, 'aiProvider' | 'aiEndpoint'>): string | undefined {
   if (s.aiProvider === 'openrouter') return OPENROUTER_ORIGIN;
+  if (s.aiProvider === 'anthropic') return ANTHROPIC_ENDPOINT.origin;
   if (s.aiProvider === 'custom') return parseEndpoint(s.aiEndpoint)?.origin;
   return undefined;
 }
@@ -278,6 +290,11 @@ async function providerProblem(s: Settings): Promise<string> {
     if (builtinState === 'available') return '';
     return builtinState === 'downloadable' || builtinState === 'downloading' ? t('aiBuiltinNotReady') : t('aiBuiltinUnavailable');
   }
+  if (s.aiProvider === 'anthropic') {
+    if (!(await browser.permissions.contains({ origins: [ANTHROPIC_ENDPOINT.origin] }))) return t('aiPermissionMissingAnthropic');
+    if (!(await anthropicKeyItem.getValue())) return t('aiNoAnthropicKey');
+    return '';
+  }
   if (s.aiProvider === 'custom') {
     const endpoint = parseEndpoint(s.aiEndpoint);
     if (!endpoint) return t('aiNoEndpoint');
@@ -293,7 +310,7 @@ async function providerProblem(s: Settings): Promise<string> {
 /** Shows the settings of the chosen provider only, and its privacy note. */
 function renderProvider(s: Settings) {
   for (const node of document.querySelectorAll<HTMLElement>('[data-provider]')) {
-    node.hidden = node.dataset.provider !== s.aiProvider;
+    node.hidden = !(node.dataset.provider ?? '').split(' ').includes(s.aiProvider);
   }
   $<HTMLSelectElement>('#aiProvider').value = s.aiProvider;
   const endpoint = parseEndpoint(s.aiEndpoint);
@@ -302,9 +319,17 @@ function renderProvider(s: Settings) {
       ? t('aiPrivacyBuiltin')
       : s.aiProvider === 'custom'
         ? t('aiPrivacyCustom', endpoint?.label ?? t('aiEndpointNone'))
-        : t('aiPrivacy');
+        : s.aiProvider === 'anthropic'
+          ? t('aiPrivacyAnthropic')
+          : t('aiPrivacy');
   $('#ai-provider-help').textContent = t(
-    s.aiProvider === 'builtin' ? 'aiProviderHelpBuiltin' : s.aiProvider === 'custom' ? 'aiProviderHelpCustom' : 'aiProviderHelpOpenRouter',
+    s.aiProvider === 'builtin'
+      ? 'aiProviderHelpBuiltin'
+      : s.aiProvider === 'custom'
+        ? 'aiProviderHelpCustom'
+        : s.aiProvider === 'anthropic'
+          ? 'aiProviderHelpAnthropic'
+          : 'aiProviderHelpOpenRouter',
   );
 }
 
@@ -318,7 +343,7 @@ async function renderAiStatus() {
   const problem = await providerProblem(s);
   let text = '';
   if (s.aiSortEnabled) {
-    if (problem && problem !== t('aiNoKey') && problem !== t('aiNoEndpointModel')) text = problem;
+    if (problem && problem !== t('aiNoKey') && problem !== t('aiNoAnthropicKey') && problem !== t('aiNoEndpointModel')) text = problem;
     else if (!s.aiInboxFolderId) text = t('aiChooseInbox');
     else if (!inbox) text = t('aiInboxMissing');
     else if (problem) text = problem;
@@ -347,7 +372,86 @@ async function renderAiStatus() {
   const endpointKey = await endpointKeyItem.getValue();
   $('#ai-endpoint-key-state').textContent = endpointKey ? t('aiKeySaved', keyHint(endpointKey)) : t('aiEndpointKeyNone');
   $('#ai-endpoint-key-remove').hidden = !endpointKey;
+
+  const anthropicKey = await anthropicKeyItem.getValue();
+  $('#ai-anthropic-key-state').textContent = anthropicKey ? t('aiKeySaved', keyHint(anthropicKey)) : t('aiAnthropicKeyNone');
+  $('#ai-anthropic-key-remove').hidden = !anthropicKey;
+  $<HTMLButtonElement>('#ai-anthropic-key-test').disabled = !anthropicKey;
+  $('#ai-anthropic-model-help').textContent = t('aiAnthropicModelHelp', DEFAULT_ANTHROPIC_MODEL);
+  if (document.activeElement !== $('#ai-anthropic-model')) $<HTMLInputElement>('#ai-anthropic-model').value = s.aiAnthropicModel;
 }
+
+// ---------- AI provider: Claude through the Anthropic API ----------
+
+const anthropicKeyInput = $<HTMLInputElement>('#ai-anthropic-key');
+const anthropicModelInput = $<HTMLInputElement>('#ai-anthropic-model');
+
+$('#ai-anthropic-key-save').addEventListener('click', () => {
+  actionError.hidden = true;
+  const key = anthropicKeyInput.value.trim();
+  if (!ANTHROPIC_KEY.test(key)) {
+    showError(new Error(t('aiAnthropicKeyInvalid')));
+    return;
+  }
+  // No await before this call: the permission prompt needs the click.
+  const asked = requestAiPermission(ANTHROPIC_ENDPOINT.origin);
+  void withBusy(
+    $<HTMLButtonElement>('#ai-anthropic-key-save'),
+    async () => {
+      const granted = await asked;
+      await anthropicKeyItem.setValue(key);
+      anthropicKeyInput.value = '';
+      await renderAiStatus();
+      if (!granted) throw new Error(t('aiPermissionMissingAnthropic'));
+    },
+    actionError,
+  );
+});
+anthropicKeyInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') $<HTMLButtonElement>('#ai-anthropic-key-save').click();
+});
+$('#ai-anthropic-key-remove').addEventListener('click', () =>
+  withBusy(
+    $<HTMLButtonElement>('#ai-anthropic-key-remove'),
+    async () => {
+      if (!confirm(t('aiConfirmRemoveKey'))) return;
+      await anthropicKeyItem.removeValue();
+      await renderAiStatus();
+    },
+    actionError,
+  ),
+);
+$('#ai-anthropic-key-test').addEventListener('click', () =>
+  withBusy(
+    $<HTMLButtonElement>('#ai-anthropic-key-test'),
+    async () => {
+      const models = await send({ type: 'aiAnthropicModels' });
+      $('#ai-anthropic-models').replaceChildren(
+        ...models.map((m) => Object.assign(document.createElement('option'), { value: m.id, label: m.name })),
+      );
+      const result = $('#ai-result');
+      result.textContent = t('aiAnthropicTestOk', models.length);
+      result.hidden = false;
+    },
+    actionError,
+  ),
+);
+$('#ai-anthropic-model-save').addEventListener('click', () =>
+  withBusy(
+    $<HTMLButtonElement>('#ai-anthropic-model-save'),
+    async () => {
+      const model = anthropicModelInput.value.trim();
+      if (!ANTHROPIC_MODEL.test(model)) throw new Error(t('aiAnthropicModelInvalid'));
+      await saveSetting('aiAnthropicModel', model);
+      await renderAiStatus();
+      showToast($('#action-ok'), t('aiEndpointModelSaved', model));
+    },
+    actionError,
+  ),
+);
+anthropicModelInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') $<HTMLButtonElement>('#ai-anthropic-model-save').click();
+});
 
 // ---------- AI provider: OpenAI-compatible endpoint and built-in model ----------
 

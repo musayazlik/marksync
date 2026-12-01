@@ -2,7 +2,8 @@ import { browser } from 'wxt/browser';
 import { listFolderOptions } from '../core/ai-sort';
 import { addSpend, budgetState, currentSpend } from '../core/budget';
 import type { KeyUsage, ModelInfo } from '../core/openrouter-data';
-import { builtinLanguage } from '../core/ai-provider';
+import { ANTHROPIC_ENDPOINT, builtinLanguage } from '../core/ai-provider';
+import { anthropicModels } from '../platform/anthropic';
 import { builtinAvailability, type BuiltinState } from '../platform/builtin-ai';
 import { checkKey, fetchEndpointModels, fetchKeyUsage, fetchModels, OpenRouterError } from '../platform/openrouter';
 import { t, uiLanguage } from '../shared/i18n';
@@ -10,6 +11,7 @@ import {
   aiModelsItem,
   aiSpendItem,
   aiUsageItem,
+  anthropicKeyItem,
   endpointKeyItem,
   getSettings,
   openRouterKeyItem,
@@ -300,6 +302,19 @@ export async function testOpenRouter(): Promise<string> {
 }
 
 /** "Test" for an OpenAI-compatible endpoint: the models it offers (shows the address and key work). */
+/** Claude models for the saved Anthropic key; a rejected key or a missing permission gets a message for the user. */
+export async function listAnthropicModels(): Promise<{ id: string; name: string }[]> {
+  const apiKey = await anthropicKeyItem.getValue();
+  if (!apiKey) throw new Error(t('aiNoAnthropicKey'));
+  if (!(await browser.permissions.contains({ origins: [ANTHROPIC_ENDPOINT.origin] }))) throw new Error(t('aiPermissionMissingAnthropic'));
+  try {
+    return await anthropicModels(apiKey);
+  } catch (err) {
+    if (err instanceof OpenRouterError && err.code === 'auth') throw new Error(t('aiAnthropicKeyRejected'));
+    throw err;
+  }
+}
+
 export async function listEndpointModels(): Promise<string[]> {
   const s = await getSettings();
   const endpoint = customEndpoint(s);

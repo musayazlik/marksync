@@ -47,7 +47,7 @@ export default defineConfig({
     // Both are opt-in, so installs and updates show no new warning:
     // openrouter.ai is asked for when the user turns AI sorting on, and every
     // site (http/https) when they start a link check.
-    optional_host_permissions: ['https://openrouter.ai/*', '*://*/*'],
+    optional_host_permissions: ['https://openrouter.ai/*', 'https://api.anthropic.com/*', '*://*/*'],
     action: {
       default_title: '__MSG_extName__',
       default_icon: {

@@ -8,6 +8,7 @@ import { checkAssistantProposals, toTidyProposals } from '../src/services/assist
 import { aiTidyItem, statusItem, syncStateItem, tokenItem } from '../src/shared/state';
 import { applyTidy, undoTidy } from '../src/sync/tidy';
 import { MarksyncDrive } from '../mcp/src/drive';
+import { resolveClient } from '../mcp/src/client';
 import { Library } from '../src/core/library';
 import { FakeDrive } from './fake-drive';
 import { FakeBookmarks } from './fakes';
@@ -173,5 +174,24 @@ describe('from the MCP server to the extension', () => {
       (ref) => ({ r1: 'L1', toolbar: '1' })[ref],
     );
     expect(got.map((p) => p.id)).toEqual(['p1']);
+  });
+});
+
+describe('the MCP server OAuth client', () => {
+  const built = { clientId: 'built.apps.googleusercontent.com', clientSecret: 'built-secret' };
+
+  it('uses the client built into the package when nothing is set', () => {
+    expect(resolveClient({}, built)).toEqual(built);
+  });
+
+  it('uses MARKSYNC_GOOGLE_CLIENT_ID instead, and never sends the built-in secret with it', () => {
+    expect(resolveClient({ MARKSYNC_GOOGLE_CLIENT_ID: 'fork.apps.googleusercontent.com' }, built)).toEqual({ clientId: 'fork.apps.googleusercontent.com' });
+    expect(
+      resolveClient({ MARKSYNC_GOOGLE_CLIENT_ID: ' fork ', MARKSYNC_GOOGLE_CLIENT_SECRET: ' s ' }, built),
+    ).toEqual({ clientId: 'fork', clientSecret: 's' });
+  });
+
+  it('asks for a client when the build has none', () => {
+    expect(() => resolveClient({}, { clientId: '', clientSecret: '' })).toThrow(/MARKSYNC_GOOGLE_CLIENT_ID/);
   });
 });

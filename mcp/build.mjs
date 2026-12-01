@@ -14,7 +14,13 @@ await build({
   // The MCP SDK and zod are installed as dependencies, not bundled.
   external: Object.keys(pkg.dependencies),
   banner: { js: '#!/usr/bin/env node' },
-  define: { __VERSION__: JSON.stringify(pkg.version) },
+  define: {
+    __VERSION__: JSON.stringify(pkg.version),
+    // The "Desktop app" OAuth client built into the published package (optional;
+    // without it users set MARKSYNC_GOOGLE_CLIENT_ID themselves).
+    __DEFAULT_CLIENT_ID__: JSON.stringify(process.env.MARKSYNC_DEFAULT_GOOGLE_CLIENT_ID?.trim() ?? ''),
+    __DEFAULT_CLIENT_SECRET__: JSON.stringify(process.env.MARKSYNC_DEFAULT_GOOGLE_CLIENT_SECRET?.trim() ?? ''),
+  },
   legalComments: 'none',
 });
 console.log(`Built dist/index.js (marksync-mcp ${pkg.version}).`);

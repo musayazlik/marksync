@@ -125,7 +125,11 @@ For a local build put it in `.env` as `VITE_GOOGLE_CLIENT_ID` (and
 `VITE_GOOGLE_API_KEY`, `VITE_GOOGLE_APP_ID` for the join page) and run
 `pnpm build:viewer` (output in `.output/viewer`).
 
-The MCP server's client ID and secret are set by each user in their MCP
-client configuration (see [mcp/README.md](../mcp/README.md)). A Desktop
-client's secret is not confidential (Google treats installed apps as public
-clients), but it still belongs in local configuration, not in the repository.
+The MCP server's Desktop client is built into the published npm package, so
+users of the store extension need no Google setup: set the repository
+variable `MCP_GOOGLE_CLIENT_ID` and the secret `MCP_GOOGLE_CLIENT_SECRET`,
+which the "Publish MCP" workflow builds in. A Desktop client's secret is not
+confidential (Google treats installed apps as public clients), but it is kept
+out of the repository all the same. A fork's users set
+`MARKSYNC_GOOGLE_CLIENT_ID` and `MARKSYNC_GOOGLE_CLIENT_SECRET` to a Desktop
+client in the fork's project instead (see [mcp/README.md](../mcp/README.md)).

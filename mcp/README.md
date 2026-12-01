@@ -23,38 +23,40 @@ between your browsers, and propose changes that you approve in the extension.
 
 ## Setup
 
-1. **Google OAuth client.** In the Google Cloud project that holds Marksync's OAuth client (see
-   [docs/GOOGLE_SETUP.md](../docs/GOOGLE_SETUP.md)), create another OAuth client of type
-   *Desktop app*. It must be in the **same project**: `drive.file` lets the project's apps see the
-   files any of them created, which is how this server sees the Marksync folder.
-2. **Sign in once:**
+1. **Sign in once**, with the Google account your Marksync extension uses:
 
    ```sh
-   MARKSYNC_GOOGLE_CLIENT_ID=… MARKSYNC_GOOGLE_CLIENT_SECRET=… npx marksync-mcp login
+   npx marksync-mcp login
    ```
 
    A browser opens for Google's consent page. The refresh token is stored in
    `~/.config/marksync-mcp/credentials.json` (`%APPDATA%\marksync-mcp` on Windows), readable only by you.
    `npx marksync-mcp logout` removes it.
-3. **Add it to your MCP client**, for example Claude Desktop's `claude_desktop_config.json`:
+2. **Add it to your MCP client**, for example Claude Desktop's `claude_desktop_config.json`:
 
    ```json
    {
      "mcpServers": {
        "marksync": {
          "command": "npx",
-         "args": ["-y", "marksync-mcp"],
-         "env": {
-           "MARKSYNC_GOOGLE_CLIENT_ID": "….apps.googleusercontent.com",
-           "MARKSYNC_GOOGLE_CLIENT_SECRET": "…",
-           "MARKSYNC_PASSPHRASE": "only if end-to-end encryption is on"
-         }
+         "args": ["-y", "marksync-mcp"]
        }
      }
    }
    ```
 
-   Claude Code: `claude mcp add marksync -e MARKSYNC_GOOGLE_CLIENT_ID=… -e MARKSYNC_GOOGLE_CLIENT_SECRET=… -- npx -y marksync-mcp`
+   With end-to-end encryption on, add `"env": { "MARKSYNC_PASSPHRASE": "…" }`.
+
+   Claude Code: `claude mcp add marksync -- npx -y marksync-mcp`
+   (with encryption: `claude mcp add marksync -e MARKSYNC_PASSPHRASE=… -- npx -y marksync-mcp`)
+
+### With your own build of the extension
+
+The published package signs in with the Google client of the official Marksync extension, so it
+sees the Marksync folder that extension created. If you run your own build of the extension (a
+fork, with your own Google Cloud project), create an OAuth client of type *Desktop app* in **that
+same project** (`drive.file` lets a project's apps see only the files any of them created) and set
+`MARKSYNC_GOOGLE_CLIENT_ID` and `MARKSYNC_GOOGLE_CLIENT_SECRET` for both `login` and your MCP client.
 
 ## Privacy
 
@@ -70,5 +72,12 @@ npm install
 npm run typecheck
 npm run build      # dist/index.js, one file with the parts of Marksync's core it uses
 ```
+
+`npm run build` reads `MARKSYNC_DEFAULT_GOOGLE_CLIENT_ID` / `MARKSYNC_DEFAULT_GOOGLE_CLIENT_SECRET`
+to build a client in; without them the build asks users for `MARKSYNC_GOOGLE_CLIENT_ID`.
+
+Releases: bump `version` in `mcp/package.json`. On main, the *Publish MCP* workflow
+(`.github/workflows/mcp-publish.yml`) publishes any version that is not on npm yet, with npm
+trusted publishing and provenance.
 
 The tests run with the extension's tests (`pnpm test` at the repository root, `tests/mcp.test.ts`).

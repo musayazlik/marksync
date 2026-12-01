@@ -1,6 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import { nameBookmarksPrompt, SERVER_INSTRUCTIONS, sortBookmarksPrompt } from '../../src/core/assistant-prompts';
+import { ASSISTANT_BEAT_MS } from '../../src/core/assistant-status';
 import type { MarksyncDrive } from './drive';
 import { readPage } from './page';
 
@@ -23,6 +24,20 @@ const fail = (err: unknown) => ({
 export function createServer(drive: MarksyncDrive, version: string): McpServer {
   const server = new McpServer({ name: 'marksync', version }, { instructions: SERVER_INSTRUCTIONS });
 
+  // Notes in Drive which app uses Marksync (at most every few minutes), so the
+  // extension's Settings can show the assistant is connected.
+  let lastBeat = 0;
+  const seen = () => {
+    const now = Date.now();
+    if (now - lastBeat < ASSISTANT_BEAT_MS) return;
+    lastBeat = now;
+    const info = server.server.getClientVersion();
+    void drive.touchAssistant({ name: info?.name ?? 'MCP client', ...(info?.version ? { version: info.version } : {}) }).catch(() => {
+      // Try again in a minute (not signed in yet, offline...).
+      lastBeat = now - ASSISTANT_BEAT_MS + 60_000;
+    });
+  };
+
   server.registerTool(
     'search_bookmarks',
     {
@@ -34,6 +49,7 @@ export function createServer(drive: MarksyncDrive, version: string): McpServer {
       }),
     },
     async ({ query, limit }) => {
+      seen();
       try {
         return json((await drive.library()).search(query, limit ?? 20));
       } catch (err) {
@@ -49,6 +65,7 @@ export function createServer(drive: MarksyncDrive, version: string): McpServer {
       inputSchema: z.object({}),
     },
     async () => {
+      seen();
       try {
         return json((await drive.library()).folders());
       } catch (err) {
@@ -64,6 +81,7 @@ export function createServer(drive: MarksyncDrive, version: string): McpServer {
       inputSchema: z.object({ folder: z.string().min(1).max(500) }),
     },
     async ({ folder }) => {
+      seen();
       try {
         const found = (await drive.library()).listFolder(folder);
         return found ? json(found) : fail(`No folder "${folder}". Use list_folders to see the folders.`);
@@ -80,6 +98,7 @@ export function createServer(drive: MarksyncDrive, version: string): McpServer {
       inputSchema: z.object({ id: z.string().min(1).max(128) }),
     },
     async ({ id }) => {
+      seen();
       try {
         const found = (await drive.library()).get(id);
         return found ? json(found) : fail(`No bookmark or folder with id "${id}".`);
@@ -100,6 +119,7 @@ export function createServer(drive: MarksyncDrive, version: string): McpServer {
       }),
     },
     async ({ folder, limit }) => {
+      seen();
       try {
         const [library, pending] = await Promise.all([drive.library(true), drive.pending()]);
         const context = library.sortingContext(folder, { limit: limit ?? 50, pending });
@@ -122,6 +142,7 @@ export function createServer(drive: MarksyncDrive, version: string): McpServer {
       }),
     },
     async ({ folders, recursive, limit }) => {
+      seen();
       try {
         const [library, pending] = await Promise.all([drive.library(true), drive.pending()]);
         return json(library.namingContext(folders, { recursive: recursive ?? false, limit: limit ?? 100, pending }));
@@ -142,6 +163,7 @@ export function createServer(drive: MarksyncDrive, version: string): McpServer {
       }),
     },
     async ({ id, url }) => {
+      seen();
       try {
         let address = url;
         if (id) {
@@ -176,6 +198,7 @@ export function createServer(drive: MarksyncDrive, version: string): McpServer {
       }),
     },
     async ({ changes, assistant }) => {
+      seen();
       try {
         const library = await drive.library(true);
         const { ok, refused } = library.checkProposals(changes, assistant ?? 'AI assistant', Date.now());

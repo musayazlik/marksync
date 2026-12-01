@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { createKey, encryptJson } from '../src/core/crypto';
 import { nameBookmarksPrompt, sortBookmarksPrompt } from '../src/core/assistant-prompts';
+import { assistantAppName, readAssistantFile, touchAssistant } from '../src/core/assistant-status';
 import { readProposal, sanitizeProposalsFile } from '../src/core/proposals';
 import type { RecordMap, SyncRecord } from '../src/core/types';
 import { DriveClient } from '../src/platform/drive';
@@ -221,6 +222,16 @@ describe('from the MCP server to the extension', () => {
     expect((await tagsByLocalId())[local.pasta!]).toEqual(['recipe', 'italian']);
   });
 
+  it('notes in Drive which assistant app used Marksync', async () => {
+    await writeDrive();
+    const mcp = mcpDrive();
+    await mcp.touchAssistant({ name: 'claude-ai', version: '1.9.0' });
+    await mcp.touchAssistant({ name: 'codex-mcp-client' });
+    const file = drive.json(drive.byName('assistant.json')[0]!.id);
+    expect(readAssistantFile(file).map((c) => c.name)).toEqual(['codex-mcp-client', 'claude-ai']);
+    expect(drive.byName('assistant.json')).toHaveLength(1);
+  });
+
   it('drops proposals about things this browser does not have', () => {
     const tree = [{ id: '0', title: '', children: [{ id: '1', title: 'Bar', children: [{ id: 'L1', title: 'A', url: 'https://a.example/' }] }] }];
     const got = toTidyProposals(
@@ -259,6 +270,24 @@ describe('reading pages for an assistant', () => {
     expect(decodeEntities('&#x1F35D; &lt;b&gt; &unknown;')).toBe('🍝 <b> &unknown;');
     expect(pageCharset('text/html; charset=ISO-8859-9', '')).toBe('iso-8859-9');
     expect(pageCharset(undefined, '<meta charset="windows-1254">')).toBe('windows-1254');
+  });
+});
+
+describe('which assistant apps are connected', () => {
+  it('keeps the newest note per app, and drops malformed ones', () => {
+    const one = touchAssistant([], { name: 'claude-ai', version: '1.9' }, 100);
+    const two = touchAssistant(readAssistantFile(one), { name: 'claude-code' }, 200);
+    const three = touchAssistant(readAssistantFile(two), { name: 'claude-ai', version: '2.0' }, 300);
+    expect(readAssistantFile(three)).toEqual([
+      { name: 'claude-ai', version: '2.0', lastSeen: 300 },
+      { name: 'claude-code', lastSeen: 200 },
+    ]);
+    expect(readAssistantFile({ schema: 1, kind: 'marksync-assistant', clients: [{ name: '', lastSeen: 1 }, { name: 'x' }, 'nope'] })).toEqual([]);
+    expect(readAssistantFile({ kind: 'other' })).toEqual([]);
+  });
+
+  it('names the apps people know', () => {
+    expect(['claude-ai', 'claude-code', 'codex-mcp-client', 'cursor-vscode', 'my-agent'].map(assistantAppName)).toEqual(['Claude Desktop', 'Claude Code', 'Codex', 'Cursor', 'my-agent']);
   });
 });
 

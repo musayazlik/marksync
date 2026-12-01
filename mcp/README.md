@@ -12,6 +12,8 @@ Claude Desktop or Claude Code with a Claude plan, Codex with a ChatGPT plan. See
 - **Reads** straight from the Marksync folder in your Google Drive (`sync-state.json`, `tags.json`),
   so it works without any browser open. End-to-end encrypted libraries are read with your passphrase.
 - **Never edits your bookmarks.** `propose_changes` writes proposals to `Marksync/proposals.json`.
+  Besides that it only notes in `Marksync/assistant.json` which app used it and when, so Marksync's
+  Settings can show that your assistant is connected.
   The next time you open Marksync's Settings they appear in the *Tidy up the library* review,
   where you tick, apply and later undo them.
 - Asks Google only for `drive.file`: access to the files Marksync created, nothing else in your Drive.

@@ -562,7 +562,12 @@ user's computer without cookies; the DNS lookup refuses names that resolve to
 private, loopback, link-local or reserved addresses (so a name cannot point
 there between the check and the connection), and each redirect is checked
 again. A move or retitle proposal can carry 1-3 tags, which the extension adds
-after applying it when the bookmark has none (like AI sorting). It reuses the extension's core (records, search,
+after applying it when the bookmark has none (like AI sorting).
+
+marksync-mcp also notes in `Marksync/assistant.json` which MCP client used it
+and when (`core/assistant-status.ts`; at most every 10 minutes, when a tool
+is used), so Settings can show that the user's assistant app is connected.
+It holds only the app names and times. It reuses the extension's core (records, search,
 validation, crypto, the Drive client) through one bundled file.
 
 It never edits the sync file. Proposals (move, retitle, rename folder, merge

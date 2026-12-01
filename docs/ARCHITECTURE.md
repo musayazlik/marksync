@@ -541,7 +541,8 @@ only. The "Web viewer" workflow publishes it to GitHub Pages when
 
 `marksync-mcp` is a separate npm package: an MCP server that reads
 `sync-state.json` and `tags.json` from the Marksync folder in Drive (with a
-"Desktop app" OAuth client in the same Google Cloud project, scope
+"Desktop app" OAuth client in the same Google Cloud project, built into
+the published package and replaceable with `MARKSYNC_GOOGLE_CLIENT_ID`, scope
 `drive.file`; decrypting with `MARKSYNC_PASSPHRASE` when encryption is on)
 and offers `search_bookmarks`, `list_folders`, `list_folder`, `get_bookmark`
 and `propose_changes`. It reuses the extension's core (records, search,

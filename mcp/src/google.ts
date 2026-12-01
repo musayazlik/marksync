@@ -4,6 +4,7 @@ import { chmod, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { type ClientConfig, resolveClient } from './client';
 
 /**
  * Google sign-in for the MCP server: the OAuth flow for installed apps
@@ -19,10 +20,7 @@ const AUTH = 'https://accounts.google.com/o/oauth2/v2/auth';
 const TOKEN = 'https://oauth2.googleapis.com/token';
 export const SCOPE = 'https://www.googleapis.com/auth/drive.file';
 
-export interface ClientConfig {
-  clientId: string;
-  clientSecret?: string;
-}
+export type { ClientConfig };
 
 interface Stored {
   refreshToken: string;
@@ -37,13 +35,17 @@ export function configDir(): string {
 
 const credentialsFile = () => join(configDir(), 'credentials.json');
 
+// The published package's own "Desktop app" client, in the same Google Cloud
+// project as the store builds of the extension (set at build time from
+// MARKSYNC_DEFAULT_GOOGLE_CLIENT_ID / _SECRET, see build.mjs). Google treats an
+// installed app's client secret as public, so it may ship inside the package.
+declare const __DEFAULT_CLIENT_ID__: string;
+declare const __DEFAULT_CLIENT_SECRET__: string;
+const defaultClientId = typeof __DEFAULT_CLIENT_ID__ === 'string' ? __DEFAULT_CLIENT_ID__ : '';
+const defaultClientSecret = typeof __DEFAULT_CLIENT_SECRET__ === 'string' ? __DEFAULT_CLIENT_SECRET__ : '';
+
 export function clientFromEnv(): ClientConfig {
-  const clientId = process.env.MARKSYNC_GOOGLE_CLIENT_ID?.trim();
-  if (!clientId) {
-    throw new Error('Set MARKSYNC_GOOGLE_CLIENT_ID (and MARKSYNC_GOOGLE_CLIENT_SECRET) to the "Desktop app" OAuth client of your Marksync Google Cloud project.');
-  }
-  const clientSecret = process.env.MARKSYNC_GOOGLE_CLIENT_SECRET?.trim();
-  return { clientId, ...(clientSecret ? { clientSecret } : {}) };
+  return resolveClient(process.env, { clientId: defaultClientId, clientSecret: defaultClientSecret });
 }
 
 const b64url = (buf: Buffer) => buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');

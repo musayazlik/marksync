@@ -24,7 +24,8 @@ export function cleanName(input: unknown): string | undefined {
   return name.length >= 2 ? name : undefined;
 }
 
-function styleRules(language: string | undefined): string[] {
+/** How a good title reads; shared with the MCP server's naming prompt (core/assistant-prompts.ts). */
+export function namingStyleRules(language: string | undefined): string[] {
   return [
     'A good title says what the site or page is and what it is used for, so the user recognises it at a glance: e.g. "PostgreSQL documentation: SQL commands reference", "Pasta carbonara recipe – Serious Eats", "Invoice tool for freelancers (Invoice Ninja)".',
     'Keep it short: at most 70 characters. Put the most telling words first. Keep a well-known site or product name, usually at the end after " – ".',
@@ -40,7 +41,7 @@ function styleRules(language: string | undefined): string[] {
 export function buildNamingPrompt(items: TitleItem[], language?: string): ChatMessage[] {
   const rules = [
     'You give browser bookmarks clear, descriptive titles. You cannot browse; judge from the current title and the address.',
-    ...styleRules(language),
+    ...namingStyleRules(language),
     'Give a title for every bookmark. If the current title is already clear and descriptive, return it unchanged.',
     'Reply with JSON only: {"titles": [{"ref": "<ref>", "title": "<new title>"}]}',
   ];
@@ -56,7 +57,7 @@ export function buildResearchNamingPrompt(item: TitleItem, language?: string): C
   const rules = [
     'You give a browser bookmark a clear, descriptive title.',
     `First read the page (https://${item.address}) with the web fetch tool; use web search when the page is empty, blocked or unclear. Keep it to a few tool calls. Base the title on what the page really is, not on the address alone.`,
-    ...styleRules(language),
+    ...namingStyleRules(language),
     'When done, reply with JSON only (no other text): {"title": "<new title>", "about": "<what the page is, one sentence>"}',
   ];
   return [

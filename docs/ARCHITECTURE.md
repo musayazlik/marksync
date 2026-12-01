@@ -544,8 +544,25 @@ only. The "Web viewer" workflow publishes it to GitHub Pages when
 "Desktop app" OAuth client in the same Google Cloud project, built into
 the published package and replaceable with `MARKSYNC_GOOGLE_CLIENT_ID`, scope
 `drive.file`; decrypting with `MARKSYNC_PASSPHRASE` when encryption is on)
-and offers `search_bookmarks`, `list_folders`, `list_folder`, `get_bookmark`
-and `propose_changes`. It reuses the extension's core (records, search,
+and offers `search_bookmarks`, `list_folders`, `list_folder`, `get_bookmark`,
+`sorting_context`, `naming_context`, `read_page` and `propose_changes`, plus
+the prompts `sort_bookmarks` and `name_bookmarks`
+(`core/assistant-prompts.ts`).
+
+Sorting and naming through MCP let the user's own assistant app (Claude
+Desktop or Claude Code on a Claude plan, Codex on a ChatGPT plan) do the AI
+work: Anthropic does not allow a third-party app to sign in with a Claude
+plan, so the extension cannot call one itself. `sorting_context` and
+`naming_context` (`core/library.ts`) give what the extension's own AI sorting
+and naming give their model: titles, addresses without the query string, the
+folders, the tags in use; bookmarks with a proposal of that kind already
+waiting are left out. The inbox folder is a per-browser setting, so the user
+names the folder. `read_page` (`mcp/src/page.ts`) fetches a page from the
+user's computer without cookies; the DNS lookup refuses names that resolve to
+private, loopback, link-local or reserved addresses (so a name cannot point
+there between the check and the connection), and each redirect is checked
+again. A move or retitle proposal can carry 1-3 tags, which the extension adds
+after applying it when the bookmark has none (like AI sorting). It reuses the extension's core (records, search,
 validation, crypto, the Drive client) through one bundled file.
 
 It never edits the sync file. Proposals (move, retitle, rename folder, merge

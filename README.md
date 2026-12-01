@@ -42,7 +42,7 @@ In **Settings**, open **History** next to the backup you want to compare. Select
 - Shared folders with family or a team: one folder synced with other Google accounts through its own Drive file; editors and viewers follow Drive's permissions
 - Your own server instead of Google Drive: any WebDAV server (Nextcloud, ownCloud, a NAS) holds the same files, with the same encryption and conflict-safe writes
 - Your bookmarks on any phone: a read-only web app (installable, works on iOS Safari and Android) that reads your Drive directly, with search, tags and encryption support ([viewer/](viewer/))
-- AI assistants: the `marksync-mcp` server lets Claude, Cursor and other MCP clients search your bookmarks and propose changes you approve in Marksync ([mcp/](mcp/))
+- AI assistants: the `marksync-mcp` server lets Claude, Codex, Cursor and other MCP clients search your bookmarks, sort an inbox folder and give bookmarks clear titles, with your own Claude or ChatGPT plan instead of an OpenRouter key; you approve every change in Marksync ([mcp/](mcp/))
 - Search by meaning: find bookmarks by what they are about, even when no word matches (opt-in, embeddings on OpenRouter or your own server, index shared through Drive)
 - Rediscover: once a day or a week, the popup brings back a few bookmarks you forgot (some related to what you saved lately) to open, keep, archive or delete; off by default, nothing leaves the browser
 - Tags, synced between browsers: AI sorting proposes them, you edit them in the popup, and `#tag` in the popup search filters by them
@@ -81,9 +81,11 @@ up to date in every browser you sync.
 
 ## AI assistants (MCP)
 
-The `marksync-mcp` server lets MCP clients such as Claude Desktop, Claude Code and Cursor search your
-bookmarks and propose changes. It runs on your computer and reads straight from the Marksync folder
-in your Drive, so no browser needs to be open. It needs Node.js 20 or later.
+The `marksync-mcp` server lets MCP clients such as Claude Desktop, Claude Code, Codex and Cursor search
+your bookmarks, sort them into folders and give them clear titles. The AI work then runs in your own
+assistant app, on your Claude or ChatGPT plan, instead of the extension's AI sorting with an OpenRouter
+key. It runs on your computer and reads straight from the Marksync folder in your Drive, so no browser
+needs to be open. It needs Node.js 20 or later.
 
 1. **Sign in once**, with the Google account your Marksync extension uses:
 
@@ -122,10 +124,17 @@ in your Drive, so no browser needs to be open. It needs Node.js 20 or later.
    `"env": { "MARKSYNC_PASSPHRASE": "…" }`.
 
 The assistant gets these tools: `search_bookmarks` (title, address, folder or tags; `#tag` filters by
-tag), `list_folders`, `list_folder`, `get_bookmark` and `propose_changes`.
+tag), `list_folders`, `list_folder`, `get_bookmark`, `sorting_context`, `naming_context`, `read_page`
+and `propose_changes`.
+
+**Sorting and naming with your plan.** In Claude Desktop, open the **+** menu → **marksync** and pick
+**Sort bookmarks into folders** or **Give bookmarks clear titles**. In Claude Code, type
+`/mcp__marksync__sort_bookmarks Inbox`. In Codex or any other client, just ask: *"Sort my Inbox folder
+with Marksync."* The assistant reads the pages it is unsure about and proposes moves (with tags) or new
+titles, with the same rules as the extension's AI sorting and naming. Details: [mcp/README.md](mcp/README.md#sort-and-name-with-your-assistant).
 
 **It never edits your bookmarks itself.** The changes it proposes (move, retitle, rename a folder,
-merge folders) wait in Drive. The next time you open Marksync's Settings they appear in the *Tidy up
+merge folders, tags for a bookmark it moves or names) wait in Drive. The next time you open Marksync's Settings they appear in the *Tidy up
 the library* review, where you tick the ones you want, apply them, and can undo each one.
 
 Your bookmarks go from Drive to this server on your computer, and from there to the assistant you

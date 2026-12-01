@@ -397,6 +397,12 @@
   "aiIntro": {
     "message": "Choose an inbox folder. When you add a bookmark to it in this browser, an AI model picks the best matching folder among yours and moves the bookmark there a few seconds later. The model can run on OpenRouter, on a server you run (Ollama, LM Studio, ...) or on this device."
   },
+  "aiPlanHint": {
+    "message": "Have a Claude or ChatGPT plan? Sort and name your bookmarks with it instead: in Claude Desktop, Claude Code or Codex, through the Marksync MCP server. You approve the changes here."
+  },
+  "aiPlanHintLink": {
+    "message": "How to set it up"
+  },
   "aiPrivacy": {
     "message": "Only while this is on: the bookmark's title, its address without the part after \"?\" and the names of your folders are sent to OpenRouter and the model you choose. With web research on, OpenRouter also opens that address and may search the web for it. Other browsers send nothing unless you turn it on there too."
   },

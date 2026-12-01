@@ -80,6 +80,19 @@ export class MarksyncDrive {
     return library;
   }
 
+  /** Proposal kinds waiting for approval, per bookmark or folder ID. */
+  async pending(): Promise<Map<string, string[]>> {
+    const drive = await this.client();
+    const existing = await this.file(PROPOSALS_FILE);
+    const items = existing ? sanitizeProposalsFile(await drive.downloadJson<unknown>(existing.id).catch(() => undefined)) : [];
+    const out = new Map<string, string[]>();
+    for (const p of items) {
+      const id = 'recordId' in p ? p.recordId : p.folderId;
+      out.set(id, [...(out.get(id) ?? []), p.kind]);
+    }
+    return out;
+  }
+
   /** Adds proposals to proposals.json (encrypted when encryption is on). */
   async addProposals(items: ProposalsFile['items']): Promise<number> {
     const drive = await this.client();

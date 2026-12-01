@@ -1,8 +1,9 @@
+import { describeBookmark } from './ai-sort';
 import { childrenByParent, isLive, liveRecords } from './records';
 import { addProposals, readProposal, type AssistantProposal, type ProposalsFile } from './proposals';
 import { flattenBookmarks, isOpenable, searchBookmarks, type SearchNode } from './search';
 import { isRootKey, ROOT_KEYS, type RecordMap, type RootKey, type SyncRecord } from './types';
-import type { TagMap } from './tags';
+import { tagCounts, type TagMap } from './tags';
 
 /**
  * The bookmark library as the MCP tools and the web viewer see it: the records of
@@ -32,6 +33,42 @@ export interface FolderView {
   bookmarks: number;
   folders: number;
 }
+
+/**
+ * A bookmark as an AI assistant sees it when sorting or naming: the address
+ * without the query string and fragment (they can hold session tokens or
+ * personal data), as the extension's own AI sorting sends it.
+ */
+export interface AiBookmark {
+  id: string;
+  title: string;
+  address: string;
+  folder: string;
+  tags?: string[];
+  /** A proposal for this bookmark is already waiting for the user's approval. */
+  pending?: string[];
+}
+
+export interface SortingContext {
+  folder: { id: string; path: string };
+  /** Bookmarks directly in the folder, in folder order. */
+  bookmarks: AiBookmark[];
+  /** Bookmarks still to sort (beyond `limit` too). */
+  total: number;
+  /** Bookmarks left out because a move proposal for them is already waiting. */
+  waiting: number;
+  /** Folders a bookmark may go to: every folder but the one being sorted. */
+  folders: { id: string; path: string }[];
+  /** Tags already in use, most used first, so the assistant reuses their spelling. */
+  tags: { tag: string; count: number }[];
+}
+
+/** Proposal kinds waiting per bookmark or folder ID. */
+export type PendingMap = ReadonlyMap<string, readonly string[]>;
+
+export const MAX_CONTEXT_BOOKMARKS = 200;
+const MAX_CONTEXT_FOLDERS = 1000;
+const MAX_CONTEXT_TAGS = 100;
 
 export class Library {
   private readonly byParent: Map<string, SyncRecord[]>;
@@ -189,6 +226,113 @@ export class Library {
       else ok.push(p);
     });
     return { ok, refused };
+  }
+
+  aiBookmark(r: SyncRecord, pending?: PendingMap): AiBookmark {
+    const tags = this.tagsOf(r.id);
+    const waiting = pending?.get(r.id);
+    return {
+      id: r.id,
+      ...describeBookmark(r.title, r.url),
+      folder: this.path(r.parentId),
+      ...(tags ? { tags } : {}),
+      ...(waiting?.length ? { pending: [...waiting] } : {}),
+    };
+  }
+
+  /**
+   * Bookmarks in a folder (and, with `recursive`, its subfolders), in tree
+   * order. `skip`: leave out bookmarks with a proposal of this kind waiting,
+   * counted in `waiting`, so an assistant does not propose the same thing twice.
+   */
+  bookmarksIn(
+    folderId: string,
+    opts: { recursive?: boolean; limit?: number; pending?: PendingMap; skip?: string } = {},
+  ): { bookmarks: AiBookmark[]; total: number; waiting: number } {
+    const limit = Math.max(1, opts.limit ?? 50);
+    const out: AiBookmark[] = [];
+    let total = 0;
+    let waiting = 0;
+    const visit = (id: string, depth: number) => {
+      for (const r of this.byParent.get(id) ?? []) {
+        if (r.kind === 'folder') {
+          if (opts.recursive && depth < 50) visit(r.id, depth + 1);
+          continue;
+        }
+        if (!isOpenable(r.url ?? '')) continue;
+        if (opts.skip && opts.pending?.get(r.id)?.includes(opts.skip)) {
+          waiting++;
+          continue;
+        }
+        total++;
+        if (out.length < limit) out.push(this.aiBookmark(r, opts.pending));
+      }
+    };
+    visit(folderId, 0);
+    return { bookmarks: out, total, waiting };
+  }
+
+  /** Tags in use, most used first. */
+  tagList(max = MAX_CONTEXT_TAGS): { tag: string; count: number }[] {
+    const lists: string[][] = [];
+    for (const [id, entry] of Object.entries(this.tags)) if (this.live.has(id) && entry.tags.length) lists.push(entry.tags);
+    return tagCounts(lists).slice(0, max);
+  }
+
+  /**
+   * What an assistant needs to sort the bookmarks of one folder (an "inbox"):
+   * the bookmarks, the folders they can go to, and the tags in use. The same
+   * information the extension's AI sorting gives its model.
+   */
+  sortingContext(folderRef: string, opts: { limit?: number; pending?: PendingMap } = {}): SortingContext | undefined {
+    const id = this.resolveFolder(folderRef);
+    if (!id) return undefined;
+    const { bookmarks, total, waiting } = this.bookmarksIn(id, { limit: Math.min(MAX_CONTEXT_BOOKMARKS, opts.limit ?? 50), skip: 'move', ...(opts.pending ? { pending: opts.pending } : {}) });
+    return {
+      folder: { id, path: this.path(id) },
+      bookmarks,
+      total,
+      waiting,
+      folders: this.folders(MAX_CONTEXT_FOLDERS)
+        .filter((f) => f.id !== id)
+        .map((f) => ({ id: f.id, path: f.path })),
+      tags: this.tagList(),
+    };
+  }
+
+  /**
+   * What an assistant needs to name the bookmarks of some folders: their
+   * bookmarks (with `recursive`, those of the subfolders too, each bookmark
+   * once) and the tags in use. Folders that do not exist are listed in `missing`.
+   */
+  namingContext(
+    folderRefs: readonly string[],
+    opts: { recursive?: boolean; limit?: number; pending?: PendingMap } = {},
+  ): { folders: { id: string; path: string }[]; missing: string[]; bookmarks: AiBookmark[]; total: number; waiting: number; tags: { tag: string; count: number }[] } {
+    const limit = Math.min(MAX_CONTEXT_BOOKMARKS, Math.max(1, opts.limit ?? 100));
+    const folders: { id: string; path: string }[] = [];
+    const missing: string[] = [];
+    for (const ref of folderRefs) {
+      const id = this.resolveFolder(ref);
+      if (!id) missing.push(ref);
+      else if (!folders.some((f) => f.id === id)) folders.push({ id, path: this.path(id) });
+    }
+    const seen = new Set<string>();
+    const bookmarks: AiBookmark[] = [];
+    let total = 0;
+    let waiting = 0;
+    for (const f of folders) {
+      // Everything, to count and de-duplicate; only `limit` are returned.
+      const got = this.bookmarksIn(f.id, { recursive: opts.recursive ?? false, limit: MAX_CONTEXT_BOOKMARKS * 50, skip: 'retitle', ...(opts.pending ? { pending: opts.pending } : {}) });
+      waiting += got.waiting;
+      for (const b of got.bookmarks) {
+        if (seen.has(b.id)) continue;
+        seen.add(b.id);
+        total++;
+        if (bookmarks.length < limit) bookmarks.push(b);
+      }
+    }
+    return { folders, missing, bookmarks, total, waiting, tags: this.tagList() };
   }
 
   /** Counts for the server's instructions. */

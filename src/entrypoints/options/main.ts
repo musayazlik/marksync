@@ -50,6 +50,10 @@ const version = browser.runtime.getManifest().version;
 const versionLink = $<HTMLAnchorElement>('#version');
 versionLink.textContent = t('version', version);
 versionLink.href = `${RELEASES_URL}/tag/v${version}`;
+// Sorting and naming with a Claude or ChatGPT plan, through the MCP server: the README in the UI language.
+$<HTMLAnchorElement>('#ai-plan-link').href = uiLanguage().startsWith('tr')
+  ? encodeURI('https://github.com/musayazlik/marksync/blob/main/README.tr.md#yapay-zekâ-asistanları-mcp')
+  : 'https://github.com/musayazlik/marksync#ai-assistants-mcp';
 const actionError = $('#action-error');
 /** The page opened right after installing (see background.ts). */
 const welcome = location.hash === '#welcome';
@@ -1371,13 +1375,14 @@ function tidyRow(p: TidyItem, job: TidyJob): HTMLLIElement {
     path.title = full;
     target.append(el('span', 'bulk-arrow', '→'), path);
   };
+  const tagText = 'tags' in p && p.tags?.length ? p.tags.map((x) => `#${x}`).join(' ') : '';
   if (p.kind === 'retitle') {
-    main.append(el('span', 'bulk-title was', p.title || p.url || ''), el('span', 'bulk-sub', shortPath(p.folderPath)));
+    main.append(el('span', 'bulk-title was', p.title || p.url || ''), el('span', 'bulk-sub', [shortPath(p.folderPath), tagText].filter(Boolean).join(' · ')));
     arrow(p.newTitle);
     tick.setAttribute('aria-label', t('tidyAriaRetitle', p.title, p.newTitle));
   } else if (p.kind === 'move') {
     main.append(el('span', 'bulk-title', p.title || p.url || ''));
-    main.append(el('span', 'bulk-sub', [shortPath(p.folderPath), p.applyError ?? p.reason].filter(Boolean).join(' · ')));
+    main.append(el('span', 'bulk-sub', [shortPath(p.folderPath), p.applyError ?? p.reason, tagText].filter(Boolean).join(' · ')));
     arrow(shortPath(p.intoPath), p.intoPath);
     tick.setAttribute('aria-label', t('tidyAriaMove', p.title, p.intoPath));
   } else {

@@ -64,6 +64,8 @@ jobs:
           out="$(printf '%s\n' "$init" "$ready" "$list" | MARKSYNC_MCP_HOME="$home" timeout 20 node dist/index.js)"
           echo "$out" | grep -q '"search_bookmarks"'
           echo "$out" | grep -q '"propose_changes"'
+          echo "$out" | grep -q '"sorting_context"'
+          echo "$out" | grep -q '"read_page"'
 
   # Release-please reads commit messages to pick the next version, so pull
   # request titles must be Conventional Commits too (they become the commit

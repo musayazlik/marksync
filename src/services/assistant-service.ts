@@ -31,9 +31,11 @@ export function toTidyProposals(
       const id = local(p.recordId);
       const hit = id ? findTreeNode(tree, id) : undefined;
       if (!id || !hit || !hit.parentId || protectedIds.has(id)) continue;
+      // Tags only go with bookmarks: a folder has none.
+      const tags = p.tags?.length && hit.node.url !== undefined ? { tags: p.tags } : {};
       if (p.kind === 'retitle') {
         if (hit.node.url === undefined || hit.node.title === p.title) continue;
-        out.push({ id: p.id, kind: 'retitle', bookmarkId: id, title: hit.node.title, newTitle: p.title, ...(hit.node.url ? { url: hit.node.url } : {}), folderPath: path(hit.parentId) });
+        out.push({ id: p.id, kind: 'retitle', bookmarkId: id, title: hit.node.title, newTitle: p.title, ...(hit.node.url ? { url: hit.node.url } : {}), folderPath: path(hit.parentId), ...tags });
         continue;
       }
       const into = local(p.toFolderId);
@@ -50,6 +52,7 @@ export function toTidyProposals(
         intoId: into,
         intoPath: path(into),
         ...(p.reason ? { reason: p.reason } : {}),
+        ...tags,
       });
       continue;
     }

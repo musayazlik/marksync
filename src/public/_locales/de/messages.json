@@ -392,6 +392,12 @@
   "aiIntro": {
     "message": "Wählen Sie einen Eingangsordner. Wenn Sie in diesem Browser ein Lesezeichen hinzufügen, wählt ein KI-Modell unter Ihren Ordnern den passendsten aus und verschiebt das Lesezeichen wenige Sekunden später dorthin. Das Modell kann bei OpenRouter, auf einem eigenen Server (Ollama, LM Studio, ...) oder auf diesem Gerät laufen."
   },
+  "aiPlanHint": {
+    "message": "Sie haben ein Claude- oder ChatGPT-Abo? Sortieren und benennen Sie Ihre Lesezeichen stattdessen damit: in Claude Desktop, Claude Code oder Codex, über den Marksync-MCP-Server. Die Änderungen bestätigen Sie hier."
+  },
+  "aiPlanHintLink": {
+    "message": "So richten Sie es ein"
+  },
   "aiPrivacy": {
     "message": "Nur solange dies eingeschaltet ist: Der Titel des Lesezeichens, seine Adresse ohne den Teil nach „?“ und die Namen Ihrer Ordner werden an OpenRouter und das gewählte Modell gesendet. Mit Web-Recherche öffnet OpenRouter außerdem diese Adresse und sucht eventuell im Web danach. Andere Browser senden nichts, solange Sie es dort nicht ebenfalls einschalten."
   },

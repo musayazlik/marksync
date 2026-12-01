@@ -1,8 +1,13 @@
 # marksync-mcp
 
 An [MCP](https://modelcontextprotocol.io) server for [Marksync](https://github.com/musayazlik/marksync):
-let AI assistants (Claude Desktop, Claude Code, Cursor, ...) search the bookmarks Marksync syncs
-between your browsers, and propose changes that you approve in the extension.
+let AI assistants (Claude Desktop, Claude Code, Codex, Cursor, ...) search the bookmarks Marksync
+syncs between your browsers, sort and name them, and propose changes that you approve in the extension.
+
+**Use your Claude or ChatGPT plan.** The extension's own AI sorting and naming need an OpenRouter key
+(or a model you run). With this server, the assistant app you already pay for does that work instead:
+Claude Desktop or Claude Code with a Claude plan, Codex with a ChatGPT plan. See
+[Sort and name with your assistant](#sort-and-name-with-your-assistant).
 
 - **Reads** straight from the Marksync folder in your Google Drive (`sync-state.json`, `tags.json`),
   so it works without any browser open. End-to-end encrypted libraries are read with your passphrase.
@@ -19,7 +24,13 @@ between your browsers, and propose changes that you approve in the extension.
 | `list_folders` | Every folder with id, path and counts |
 | `list_folder` | Subfolders and bookmarks of one folder (id, `toolbar`/`menu`/`other`/`mobile`, or path) |
 | `get_bookmark` | One bookmark or folder by id |
-| `propose_changes` | Move, retitle, rename a folder or merge folders; approved by you in Marksync |
+| `sorting_context` | What sorting one folder (your "Inbox") needs: its bookmarks, the folders they can go to, the tags in use |
+| `naming_context` | The bookmarks of some folders (optionally with their subfolders) to give clear titles |
+| `read_page` | A bookmark's page, read from your computer: title, description, headings, a text excerpt |
+| `propose_changes` | Move (sort), retitle (name), rename a folder or merge folders, moves and retitles with 1-3 tags; approved by you in Marksync |
+
+Prompts: `sort_bookmarks` (arguments `folder`, `language`) and `name_bookmarks` (`folders`, `language`)
+walk the assistant through the same steps and rules as the extension's AI sorting and naming.
 
 ## Setup
 
@@ -58,10 +69,35 @@ fork, with your own Google Cloud project), create an OAuth client of type *Deskt
 same project** (`drive.file` lets a project's apps see only the files any of them created) and set
 `MARKSYNC_GOOGLE_CLIENT_ID` and `MARKSYNC_GOOGLE_CLIENT_SECRET` for both `login` and your MCP client.
 
+## Sort and name with your assistant
+
+Start the job in your assistant app:
+
+- **Claude Desktop:** open the **+** menu → **marksync** → **Sort bookmarks into folders** or
+  **Give bookmarks clear titles**, fill in the folder, and send.
+- **Claude Code:** type `/mcp__marksync__sort_bookmarks Inbox` or `/mcp__marksync__name_bookmarks "Bookmarks bar / Dev"`.
+- **Codex, Cursor or any other client:** just ask, e.g. *"Sort my Inbox folder with Marksync"* or
+  *"Give the bookmarks in my Recipes folder clear titles with Marksync"*. The server tells the assistant
+  how.
+
+The assistant reads the folder with `sorting_context` or `naming_context`, opens pages it is unsure about
+with `read_page`, and sends its moves (with tags) or new titles with `propose_changes`. Then open
+Marksync's **Settings**: the proposals are in the *Tidy up the library* review. Tick the ones you want and
+apply them; you can edit any title first, and undo any change later from the AI log. Tags are added
+only to bookmarks that have none, as AI sorting does.
+
+Which folder is your inbox is a setting of each browser, so name the folder when you ask. Large
+folders are done in batches of up to 200 bookmarks; bookmarks with a proposal already waiting are skipped.
+
+`read_page` runs on your computer, sends no cookies, never opens addresses on your computer or local
+network (it checks every address a name resolves to, and every redirect), and reads at most 2 MB.
+
 ## Privacy
 
 Your bookmarks go from Google Drive to this server on your computer, and from there to the AI
-assistant you connect it to (that is the point of it). Nothing goes anywhere else. With encryption
+assistant you connect it to (that is the point of it). Nothing goes anywhere else, except that
+`read_page` opens the web pages the assistant asks for. For sorting and naming, the assistant sees
+addresses without their query string, as the extension's own AI sorting sends them. With encryption
 on, the passphrase stays in your MCP client's configuration; proposals are written encrypted.
 
 ## Development

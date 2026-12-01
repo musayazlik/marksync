@@ -392,6 +392,12 @@
   "aiIntro": {
     "message": "Bir gelen kutusu klasörü seçin. Bu tarayıcıda o klasöre bir yer imi eklediğinizde, bir yapay zekâ modeli klasörleriniz arasından en uygun olanı seçer ve yer imini birkaç saniye sonra oraya taşır. Model OpenRouter'da, kendi çalıştırdığınız bir sunucuda (Ollama, LM Studio, ...) ya da bu cihazda çalışabilir."
   },
+  "aiPlanHint": {
+    "message": "Claude veya ChatGPT planınız mı var? Yer imlerinizi onunla da düzenleyip adlandırabilirsiniz: Claude Desktop, Claude Code veya Codex içinde, Marksync MCP sunucusu üzerinden. Değişiklikleri burada onaylarsınız."
+  },
+  "aiPlanHintLink": {
+    "message": "Nasıl kurulur"
+  },
   "aiPrivacy": {
     "message": "Yalnızca bu açıkken: yer iminin başlığı, \"?\" işaretinden sonraki kısmı olmadan adresi ve klasörlerinizin adları OpenRouter'a ve seçtiğiniz modele gönderilir. Web araştırması açıksa OpenRouter bu adresi de açar ve gerekirse web'de arama yapar. Diğer tarayıcılar, orada da açmadığınız sürece hiçbir şey göndermez."
   },

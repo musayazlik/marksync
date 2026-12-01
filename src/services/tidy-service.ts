@@ -24,6 +24,7 @@ import { aiRunner, assertPermission, type AiRunner } from './ai-client';
 import { createBackup } from './backup-service';
 import { addLog, overBudget, recordSpend, usageSoon } from './sorter-service';
 import { exclusive, localBookmarks, runSync } from './sync-service';
+import { setTags } from './tags-service';
 
 /**
  * "Tidy up the library": one request about the folder structure (merge,
@@ -342,6 +343,10 @@ export async function applyProposals(item: JobItem, ids: string[]): Promise<Tidy
         if (ok) {
           result.done++;
           await addLog({ ...outcome, provider: job.provider } as Parameters<typeof addLog>[0]);
+          // Tags an AI assistant proposed with a move or a new title: only on a bookmark that has none, like AI sorting.
+          if ((proposal.kind === 'move' || proposal.kind === 'retitle') && proposal.tags?.length && proposal.url) {
+            await setTags(proposal.bookmarkId, proposal.tags, { onlyIfEmpty: true }).catch(() => undefined);
+          }
         } else result.failed++;
         await updateJob((j) => {
           const target = j.proposals.find((x) => x.id === p.id);

@@ -39,7 +39,7 @@ Marksync'i tarayıcının araç çubuğundan açın ve bu etikete sahip yer imle
 - Ailenizle ya da ekibinizle paylaşılan klasörler: tek bir klasör, kendi Drive dosyası üzerinden diğer Google hesaplarıyla eşitlenir; düzenleyiciler ve görüntüleyiciler Drive izinlerine göre çalışır
 - Google Drive yerine kendi sunucunuz: herhangi bir WebDAV sunucusu (Nextcloud, ownCloud, NAS) aynı şifreleme ve çakışmaya karşı güvenli yazmayla aynı dosyaları tutar
 - Yer imleriniz her telefonda: Drive'ınızı doğrudan okuyan salt okunur bir web uygulaması (ana ekrana eklenebilir, iOS Safari ve Android'de çalışır); arama, etiketler ve şifreleme desteğiyle ([viewer/](viewer/))
-- Yapay zekâ asistanları: `marksync-mcp` sunucusu Claude, Cursor ve diğer MCP istemcilerinin yer imlerinizde arama yapmasını ve Marksync'te onayladığınız değişiklikler önermesini sağlar ([mcp/](mcp/))
+- Yapay zekâ asistanları: `marksync-mcp` sunucusuyla Claude, Codex, Cursor ve diğer MCP istemcileri yer imlerinizde arama yapar, bir gelen kutusu klasörünü düzenler ve yer imlerine açıklayıcı başlıklar verir; OpenRouter anahtarı yerine kendi Claude veya ChatGPT planınızla. Her değişikliği Marksync'te siz onaylarsınız ([mcp/](mcp/))
 - Anlamla arama: hiçbir kelime eşleşmese bile yer imlerini konusuna göre bulun (isteğe bağlı; OpenRouter'da ya da kendi sunucunuzda embedding, indeks Drive üzerinden paylaşılır)
 - Yeniden keşfet: günde ya da haftada bir, popup unuttuğunuz birkaç yer imini (bazıları son kaydettiklerinizle ilgili) açmanız, tutmanız, arşivlemeniz ya da silmeniz için getirir; varsayılan kapalı, hiçbir şey tarayıcıdan çıkmaz
 - Tarayıcılar arasında eşitlenen etiketler: yapay zekâ önerir, popup'ta düzenlersiniz, popup aramasında `#etiket` ile süzersiniz
@@ -78,9 +78,11 @@ her tarayıcıda Marksync'i güncel tutun.
 
 ## Yapay zekâ asistanları (MCP)
 
-`marksync-mcp` sunucusu Claude Desktop, Claude Code, Cursor gibi MCP istemcilerinin yer imlerinizde
-arama yapmasını ve değişiklik önermesini sağlar. Bilgisayarınızda çalışır ve yer imlerini doğrudan
-Drive'daki Marksync klasöründen okur; açık bir tarayıcıya gerek yoktur. Node.js 20 veya üstü gerekir.
+`marksync-mcp` sunucusu Claude Desktop, Claude Code, Codex, Cursor gibi MCP istemcilerinin yer
+imlerinizde arama yapmasını, onları klasörlere yerleştirmesini ve açıklayıcı başlıklar vermesini sağlar.
+Böylece yapay zekâ işi, eklentideki OpenRouter anahtarlı düzenleme yerine kendi asistan uygulamanızda,
+Claude veya ChatGPT planınızla yapılır. Sunucu bilgisayarınızda çalışır ve yer imlerini doğrudan Drive'daki
+Marksync klasöründen okur; açık bir tarayıcıya gerek yoktur. Node.js 20 veya üstü gerekir.
 
 1. **Bir kez giriş yapın**, Marksync eklentisinde kullandığınız Google hesabıyla:
 
@@ -119,10 +121,18 @@ Drive'daki Marksync klasöründen okur; açık bir tarayıcıya gerek yoktur. No
    `"env": { "MARKSYNC_PASSPHRASE": "…" }`.
 
 Asistan şu araçları kullanır: `search_bookmarks` (başlık, adres, klasör veya etiketle arama; `#etiket`
-etikete göre süzer), `list_folders`, `list_folder`, `get_bookmark` ve `propose_changes`.
+etikete göre süzer), `list_folders`, `list_folder`, `get_bookmark`, `sorting_context`, `naming_context`,
+`read_page` ve `propose_changes`.
+
+**Planınızla düzenleme ve adlandırma.** Claude Desktop'ta **+** menüsü → **marksync** altından
+**Sort bookmarks into folders** (klasörlere yerleştir) veya **Give bookmarks clear titles** (açıklayıcı
+başlık ver) seçin. Claude Code'da `/mcp__marksync__sort_bookmarks "Gelen Kutusu"` yazın. Codex veya başka
+bir istemcide doğrudan isteyin: *"Marksync ile Gelen Kutusu klasörümü düzenle."* Asistan emin olmadığı
+sayfaları okur ve eklentideki yapay zekâ düzenleme ve adlandırma kurallarıyla taşıma (etiketleriyle) veya
+yeni başlık önerir. Ayrıntılar: [mcp/README.md](mcp/README.md#sort-and-name-with-your-assistant).
 
 **Yer imlerinize kendisi dokunmaz.** Önerdiği değişiklikler (taşıma, başlık değiştirme, klasörü yeniden
-adlandırma, klasörleri birleştirme) Drive'da bekler. Marksync'in Ayarlar sayfasını bir sonraki
+adlandırma, klasörleri birleştirme, taşıdığı veya adlandırdığı yer imi için etiketler) Drive'da bekler. Marksync'in Ayarlar sayfasını bir sonraki
 açışınızda *Kütüphaneyi toparla* incelemesinde görünür; istediklerinizi işaretleyip uygularsınız ve her
 birini geri alabilirsiniz.
 

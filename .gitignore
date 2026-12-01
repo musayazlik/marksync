@@ -13,3 +13,26 @@ web-ext.config.ts
 
 # Claude working files: screenshots, drafts; never pushed
 Claude outputs/
+
+# AI assistant settings, instructions and memory: local to each developer, never pushed
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+AGENTS.md
+GEMINI.md
+.gemini/
+.codex/
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.clinerules
+.roo/
+.kiro/
+.junie/
+.continue/
+.aider*
+.specstory/
+.github/copilot-instructions.md

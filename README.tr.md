@@ -76,6 +76,60 @@ her tarayıcıda Marksync'i güncel tutun.
 | Safari | mümkün değil | Safari eklentilerinde yer imi API'si yok. Safari'den HTML dışa aktarıp başka tarayıcıda içe aktarın |
 | Mobil tarayıcılar | mümkün değil | Android ve iOS'ta eklentiler için yer imi API'si yok |
 
+## Yapay zekâ asistanları (MCP)
+
+`marksync-mcp` sunucusu Claude Desktop, Claude Code, Cursor gibi MCP istemcilerinin yer imlerinizde
+arama yapmasını ve değişiklik önermesini sağlar. Bilgisayarınızda çalışır ve yer imlerini doğrudan
+Drive'daki Marksync klasöründen okur; açık bir tarayıcıya gerek yoktur. Node.js 20 veya üstü gerekir.
+
+1. **Bir kez giriş yapın**, Marksync eklentisinde kullandığınız Google hesabıyla:
+
+   ```sh
+   npx marksync-mcp login
+   ```
+
+   Tarayıcıda Google'ın izin sayfası açılır. Yalnızca `drive.file` izni istenir: Marksync'in
+   oluşturduğu dosyalar dışında Drive'ınızdaki hiçbir şeyi göremez. Giriş bilgisi yalnızca sizin
+   okuyabildiğiniz bir dosyada saklanır (Windows'ta `%APPDATA%\marksync-mcp`, macOS ve Linux'ta
+   `~/.config/marksync-mcp`). `npx marksync-mcp logout` bu dosyayı siler.
+
+2. **MCP istemcinize ekleyin.**
+
+   Claude Code:
+
+   ```sh
+   claude mcp add marksync -- npx -y marksync-mcp
+   ```
+
+   Claude Desktop (`claude_desktop_config.json`) veya Cursor (`~/.cursor/mcp.json`):
+
+   ```json
+   {
+     "mcpServers": {
+       "marksync": {
+         "command": "npx",
+         "args": ["-y", "marksync-mcp"]
+       }
+     }
+   }
+   ```
+
+   Uçtan uca şifreleme açıksa parolanızı da verin: Claude Code'da
+   `claude mcp add marksync -e MARKSYNC_PASSPHRASE=… -- npx -y marksync-mcp`, JSON'da
+   `"env": { "MARKSYNC_PASSPHRASE": "…" }`.
+
+Asistan şu araçları kullanır: `search_bookmarks` (başlık, adres, klasör veya etiketle arama; `#etiket`
+etikete göre süzer), `list_folders`, `list_folder`, `get_bookmark` ve `propose_changes`.
+
+**Yer imlerinize kendisi dokunmaz.** Önerdiği değişiklikler (taşıma, başlık değiştirme, klasörü yeniden
+adlandırma, klasörleri birleştirme) Drive'da bekler. Marksync'in Ayarlar sayfasını bir sonraki
+açışınızda *Kütüphaneyi toparla* incelemesinde görünür; istediklerinizi işaretleyip uygularsınız ve her
+birini geri alabilirsiniz.
+
+Yer imleriniz Drive'dan bilgisayarınızdaki bu sunucuya, oradan da bağladığınız asistana gider;
+başka hiçbir yere gitmez. Kendi derlediğiniz bir eklentiyle (fork) kullanım için:
+[mcp/README.md](mcp/README.md).
+
 ## Gizlilik
 
 - İstenen Google izinleri: `drive.file` (yalnızca Marksync'in oluşturduğu dosyalar), `openid`, `email`.

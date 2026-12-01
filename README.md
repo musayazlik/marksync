@@ -79,6 +79,59 @@ up to date in every browser you sync.
 | Safari | not possible | Safari extensions have no bookmarks API. Export an HTML file from Safari and import it in another browser |
 | Mobile browsers | not possible | No extension bookmarks API on Android or iOS |
 
+## AI assistants (MCP)
+
+The `marksync-mcp` server lets MCP clients such as Claude Desktop, Claude Code and Cursor search your
+bookmarks and propose changes. It runs on your computer and reads straight from the Marksync folder
+in your Drive, so no browser needs to be open. It needs Node.js 20 or later.
+
+1. **Sign in once**, with the Google account your Marksync extension uses:
+
+   ```sh
+   npx marksync-mcp login
+   ```
+
+   Google's consent page opens in your browser. Only `drive.file` is requested: it cannot see
+   anything in your Drive except the files Marksync created. The sign-in is kept in a file only you
+   can read (`%APPDATA%\marksync-mcp` on Windows, `~/.config/marksync-mcp` on macOS and Linux).
+   `npx marksync-mcp logout` removes it.
+
+2. **Add it to your MCP client.**
+
+   Claude Code:
+
+   ```sh
+   claude mcp add marksync -- npx -y marksync-mcp
+   ```
+
+   Claude Desktop (`claude_desktop_config.json`) or Cursor (`~/.cursor/mcp.json`):
+
+   ```json
+   {
+     "mcpServers": {
+       "marksync": {
+         "command": "npx",
+         "args": ["-y", "marksync-mcp"]
+       }
+     }
+   }
+   ```
+
+   With end-to-end encryption on, pass your passphrase too: in Claude Code
+   `claude mcp add marksync -e MARKSYNC_PASSPHRASE=… -- npx -y marksync-mcp`, in JSON
+   `"env": { "MARKSYNC_PASSPHRASE": "…" }`.
+
+The assistant gets these tools: `search_bookmarks` (title, address, folder or tags; `#tag` filters by
+tag), `list_folders`, `list_folder`, `get_bookmark` and `propose_changes`.
+
+**It never edits your bookmarks itself.** The changes it proposes (move, retitle, rename a folder,
+merge folders) wait in Drive. The next time you open Marksync's Settings they appear in the *Tidy up
+the library* review, where you tick the ones you want, apply them, and can undo each one.
+
+Your bookmarks go from Drive to this server on your computer, and from there to the assistant you
+connect; nowhere else. Using it with your own build of the extension (a fork):
+[mcp/README.md](mcp/README.md).
+
 The sync rules are tested against simulated Chrome (with and without a Google
 account), Opera and Firefox bookmark trees (`tests/`). Vivaldi and Arc have not
 been tested yet; reports are welcome.

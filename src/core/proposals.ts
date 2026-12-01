@@ -1,3 +1,4 @@
+import { aiTags } from './tags';
 import { isRootKey } from './types';
 
 /**
@@ -9,9 +10,14 @@ import { isRootKey } from './types';
  * key ("toolbar", "other", ...). Pure logic, shared by both sides.
  */
 
+/**
+ * A move ("sort this bookmark into that folder") or a retitle ("name this
+ * bookmark") can carry 1-3 topic tags, which the extension adds when the
+ * bookmark has none yet, as AI sorting does.
+ */
 export type AssistantProposal =
-  | { id: string; kind: 'move'; recordId: string; toFolderId: string; reason?: string }
-  | { id: string; kind: 'retitle'; recordId: string; title: string; reason?: string }
+  | { id: string; kind: 'move'; recordId: string; toFolderId: string; reason?: string; tags?: string[] }
+  | { id: string; kind: 'retitle'; recordId: string; title: string; reason?: string; tags?: string[] }
   | { id: string; kind: 'rename'; folderId: string; name: string; reason?: string }
   | { id: string; kind: 'merge'; folderId: string; intoId: string; reason?: string };
 
@@ -43,8 +49,10 @@ export function readProposal(raw: unknown): (AssistantProposal & { at: number; f
   const reason = text(o.reason);
   const from = text(o.from, 60);
   const extra = { at, ...(reason ? { reason } : {}), ...(from ? { from } : {}) };
-  if (o.kind === 'move' && isId(o.recordId) && isFolderRef(o.toFolderId)) return { id, kind: 'move', recordId: o.recordId, toFolderId: o.toFolderId, ...extra };
-  if (o.kind === 'retitle' && isId(o.recordId) && text(o.title, 120).length >= 2) return { id, kind: 'retitle', recordId: o.recordId, title: text(o.title, 120), ...extra };
+  const tags = aiTags(o.tags);
+  const tagged = { ...extra, ...(tags.length ? { tags } : {}) };
+  if (o.kind === 'move' && isId(o.recordId) && isFolderRef(o.toFolderId)) return { id, kind: 'move', recordId: o.recordId, toFolderId: o.toFolderId, ...tagged };
+  if (o.kind === 'retitle' && isId(o.recordId) && text(o.title, 120).length >= 2) return { id, kind: 'retitle', recordId: o.recordId, title: text(o.title, 120), ...tagged };
   if (o.kind === 'rename' && isId(o.folderId) && text(o.name, 60).length >= 2) return { id, kind: 'rename', folderId: o.folderId, name: text(o.name, 60), ...extra };
   if (o.kind === 'merge' && isId(o.folderId) && isFolderRef(o.intoId) && o.folderId !== o.intoId) return { id, kind: 'merge', folderId: o.folderId, intoId: o.intoId, ...extra };
   return undefined;

@@ -397,6 +397,54 @@
   "aiIntro": {
     "message": "Choose an inbox folder. When you add a bookmark to it in this browser, an AI model picks the best matching folder among yours and moves the bookmark there a few seconds later. The model can run on OpenRouter, on a server you run (Ollama, LM Studio, ...) or on this device."
   },
+  "aiProviderAnthropic": {
+    "message": "Claude (Anthropic API key)"
+  },
+  "aiProviderHelpAnthropic": {
+    "message": "Claude straight from Anthropic, with web research. Pay as you go with an Anthropic API key. A Claude Pro or Max plan cannot be connected here (Anthropic does not allow it); use it through the Marksync MCP server instead."
+  },
+  "aiPrivacyAnthropic": {
+    "message": "Only while this is on: the bookmark's title, its address without the part after \"?\" and the names of your folders are sent to Anthropic and the Claude model you choose. With web research on, Claude also opens that address and may search the web for it. Other browsers send nothing unless you turn it on there too."
+  },
+  "aiAnthropicKeyLabel": {
+    "message": "Anthropic API key"
+  },
+  "aiAnthropicKeyPlaceholder": {
+    "message": "sk-ant-…"
+  },
+  "aiAnthropicKeyNone": {
+    "message": "No key saved. You can create one at console.anthropic.com (Settings → API keys)."
+  },
+  "aiAnthropicKeyHelp": {
+    "message": "The key is stored only in this browser and is never uploaded to Google Drive. Requests go straight from this browser to Anthropic."
+  },
+  "aiAnthropicKeyInvalid": {
+    "message": "That does not look like an Anthropic API key (it starts with sk-ant-)."
+  },
+  "aiNoAnthropicKey": {
+    "message": "Save an Anthropic API key first."
+  },
+  "aiAnthropicKeyRejected": {
+    "message": "Anthropic rejected the key."
+  },
+  "aiAnthropicTestOk": {
+    "message": "Anthropic accepted the key. Claude models available: {1}."
+  },
+  "aiAnthropicModelLabel": {
+    "message": "Claude model"
+  },
+  "aiAnthropicModelHelp": {
+    "message": "Default: {1}, the most thorough. claude-sonnet-5-5 and claude-haiku-5-5 are faster and cheaper. \"Test\" above lists the models your key can use."
+  },
+  "aiAnthropicModelInvalid": {
+    "message": "Not a Claude model ID (for example claude-opus-5-5)."
+  },
+  "aiPermissionMissingAnthropic": {
+    "message": "Marksync is not allowed to contact api.anthropic.com. Save the key again to allow it."
+  },
+  "semNoAnthropic": {
+    "message": "The Anthropic API makes no embeddings for search by meaning. Save an OpenRouter key too (it is used only for this), or choose your own server above."
+  },
   "aiPrivacy": {
     "message": "Only while this is on: the bookmark's title, its address without the part after \"?\" and the names of your folders are sent to OpenRouter and the model you choose. With web research on, OpenRouter also opens that address and may search the web for it. Other browsers send nothing unless you turn it on there too."
   },
@@ -2220,5 +2268,11 @@
   },
   "shareKeepMine": {
     "message": "Keep my copies"
+  },
+  "aiPlanHint": {
+    "message": "Have a Claude or ChatGPT plan? Sort and name your bookmarks with it instead: in Claude Desktop, Claude Code or Codex, through the Marksync MCP server. You approve the changes here."
+  },
+  "aiPlanHintLink": {
+    "message": "How to set it up"
   }
 }

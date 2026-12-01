@@ -1,14 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { createKey, encryptJson } from '../src/core/crypto';
-import { sanitizeProposalsFile } from '../src/core/proposals';
+import { nameBookmarksPrompt, sortBookmarksPrompt } from '../src/core/assistant-prompts';
+import { assistantAppName, readAssistantFile, touchAssistant } from '../src/core/assistant-status';
+import { readProposal, sanitizeProposalsFile } from '../src/core/proposals';
 import type { RecordMap, SyncRecord } from '../src/core/types';
 import { DriveClient } from '../src/platform/drive';
 import { checkAssistantProposals, toTidyProposals } from '../src/services/assistant-service';
+import { tagsByLocalId } from '../src/services/tags-service';
+import { applyTidyProposals } from '../src/services/tidy-service';
 import { aiTidyItem, statusItem, syncStateItem, tokenItem } from '../src/shared/state';
 import { applyTidy, undoTidy } from '../src/sync/tidy';
 import { MarksyncDrive } from '../mcp/src/drive';
 import { resolveClient } from '../mcp/src/client';
+import { decodeEntities, extractPage, isPublicIp, pageCharset } from '../mcp/src/page-text';
 import { Library } from '../src/core/library';
 import { FakeDrive } from './fake-drive';
 import { FakeBookmarks } from './fakes';
@@ -74,6 +79,43 @@ describe('the MCP library', () => {
     expect(ok.map((p) => p.kind)).toEqual(['move', 'retitle', 'merge']);
     expect(ok[0]).toMatchObject({ from: 'Claude', at: 100, reason: 'Used daily' });
     expect(refused).toHaveLength(4);
+  });
+
+  it('keeps up to three clean tags on a move or a retitle', () => {
+    const move = readProposal({ id: 'p', at: 1, kind: 'move', recordId: 'pasta', toFolderId: 'dev', tags: ['Recipe', ' #Italian   Food ', 'recipe', 'quick', 'fourth'] });
+    expect(move).toMatchObject({ kind: 'move', tags: ['recipe', 'italian food', 'quick'] });
+    expect(readProposal({ id: 'p', at: 1, kind: 'retitle', recordId: 'pg', title: 'PostgreSQL docs', tags: 'nope' })).not.toHaveProperty('tags');
+    expect(readProposal({ id: 'p', at: 1, kind: 'rename', folderId: 'misc', name: 'Food', tags: ['x'] })).not.toHaveProperty('tags');
+  });
+
+  it('gives an assistant what it needs to sort a folder, without the query string', () => {
+    const withQuery = new Library({ ...records, q: rec('q', 'misc', 1, 'Login', 'https://shop.example/account?session=secret#top') }, { pasta: { tags: ['recipe'], at: 1 } });
+    const ctx = withQuery.sortingContext('Other bookmarks / Misc')!;
+    expect(ctx.folder).toEqual({ id: 'misc', path: 'Other bookmarks / Misc' });
+    expect(ctx.bookmarks).toEqual([
+      { id: 'pasta', title: 'Pasta carbonara', address: 'food.example/pasta', folder: 'Other bookmarks / Misc', tags: ['recipe'] },
+      { id: 'q', title: 'Login', address: 'shop.example/account', folder: 'Other bookmarks / Misc' },
+    ]);
+    expect(ctx.folders.map((f) => f.id)).toEqual(['toolbar', 'dev', 'docs', 'other']);
+    expect(ctx.tags).toEqual([{ tag: 'recipe', count: 1 }]);
+    expect(JSON.stringify(ctx)).not.toContain('secret');
+
+    // A bookmark with a move waiting is left out, and counted.
+    const waiting = withQuery.sortingContext('misc', { pending: new Map([['pasta', ['move']]]) })!;
+    expect(waiting.bookmarks.map((b) => b.id)).toEqual(['q']);
+    expect([waiting.total, waiting.waiting]).toEqual([1, 1]);
+    expect(withQuery.sortingContext('misc', { limit: 1 })!).toMatchObject({ total: 2, bookmarks: [{ id: 'pasta' }] });
+    expect(withQuery.sortingContext('nope')).toBeUndefined();
+  });
+
+  it('lists the bookmarks of folders to name, with their subfolders on request', () => {
+    expect(lib.namingContext(['toolbar']).bookmarks).toEqual([]);
+    const ctx = lib.namingContext(['toolbar', 'Bookmarks bar / Dev', 'nope'], { recursive: true, pending: new Map([['pg', ['move']]]) });
+    expect(ctx.folders.map((f) => f.id)).toEqual(['toolbar', 'dev']);
+    expect(ctx.missing).toEqual(['nope']);
+    // Found through both folders, listed once; a waiting move does not hide it from naming.
+    expect(ctx.bookmarks).toEqual([{ id: 'pg', title: 'Postgres manual', address: 'postgresql.org/docs/', folder: 'Bookmarks bar / Dev / Docs', pending: ['move'] }]);
+    expect(lib.namingContext(['dev'], { recursive: true, pending: new Map([['pg', ['retitle']]]) })).toMatchObject({ total: 0, waiting: 1, bookmarks: [] });
   });
 });
 
@@ -162,6 +204,34 @@ describe('from the MCP server to the extension', () => {
     expect(drive.byName('proposals.json')).toHaveLength(1);
   });
 
+  it('adds the tags of an approved move, only to a bookmark without tags', async () => {
+    await writeDrive();
+    const mcp = mcpDrive();
+    const lib = await mcp.library();
+    const { ok } = lib.checkProposals([{ kind: 'move', recordId: 'pasta', toFolderId: 'dev', reason: 'Cooking', tags: ['Recipe', 'italian'] }], 'Claude', Date.now());
+    await mcp.addProposals(ok);
+    expect([...(await mcp.pending())]).toEqual([['pasta', ['move']]]);
+    expect(lib.sortingContext('misc', { pending: await mcp.pending() })).toMatchObject({ bookmarks: [], waiting: 1 });
+
+    expect(await checkAssistantProposals()).toEqual({ imported: 1, waiting: 0 });
+    const job = (await aiTidyItem.getValue())!;
+    expect(job.proposals[0]).toMatchObject({ kind: 'move', tags: ['recipe', 'italian'], reason: 'Cooking' });
+    const result = await applyTidyProposals([job.proposals[0]!.id]);
+    expect(result.done).toBe(1);
+    expect((await b.getChildren(local.dev!)).map((c) => c.id)).toContain(local.pasta);
+    expect((await tagsByLocalId())[local.pasta!]).toEqual(['recipe', 'italian']);
+  });
+
+  it('notes in Drive which assistant app used Marksync', async () => {
+    await writeDrive();
+    const mcp = mcpDrive();
+    await mcp.touchAssistant({ name: 'claude-ai', version: '1.9.0' });
+    await mcp.touchAssistant({ name: 'codex-mcp-client' });
+    const file = drive.json(drive.byName('assistant.json')[0]!.id);
+    expect(readAssistantFile(file).map((c) => c.name)).toEqual(['codex-mcp-client', 'claude-ai']);
+    expect(drive.byName('assistant.json')).toHaveLength(1);
+  });
+
   it('drops proposals about things this browser does not have', () => {
     const tree = [{ id: '0', title: '', children: [{ id: '1', title: 'Bar', children: [{ id: 'L1', title: 'A', url: 'https://a.example/' }] }] }];
     const got = toTidyProposals(
@@ -174,6 +244,70 @@ describe('from the MCP server to the extension', () => {
       (ref) => ({ r1: 'L1', toolbar: '1' })[ref],
     );
     expect(got.map((p) => p.id)).toEqual(['p1']);
+  });
+});
+
+describe('reading pages for an assistant', () => {
+  it('connects only to public addresses', () => {
+    for (const ip of ['93.184.215.14', '1.1.1.1', '2606:4700:4700::1111', '[2a00:1450:4001:80b::200e]']) expect(isPublicIp(ip), ip).toBe(true);
+    for (const ip of [
+      '127.0.0.1', '10.1.2.3', '172.16.0.1', '172.31.255.255', '192.168.1.10', '169.254.169.254', '100.64.0.1', '0.0.0.0',
+      '224.0.0.1', '255.255.255.255', '198.18.0.1', '::1', '::', 'fe80::1%eth0', 'fd12:3456::1', 'ff02::1', '::ffff:10.0.0.1',
+      '::ffff:127.0.0.1', '64:ff9b::a00:1', '2001:db8::1', '999.1.1.1', 'not an ip',
+    ]) expect(isPublicIp(ip), ip).toBe(false);
+  });
+
+  it('keeps the title, description, headings and visible text of a page', () => {
+    const html = `<!doctype html><html lang="en"><head><title> Pasta &amp; more </title>
+      <meta name="description" content="Classic Roman pasta recipes.">
+      <meta property="og:site_name" content='Serious Eats'><style>.x{color:red}</style><script>alert("hi")</script></head>
+      <body><!-- hidden --><h1>Spaghetti alla Carbonara</h1><p>Eggs, pecorino &amp; guanciale.&nbsp;Ready in 20&#160;minutes.</p>
+      <noscript>Enable JS</noscript><h2>Ingredients</h2><ul><li>Eggs</li></ul></body></html>`;
+    const page = extractPage(html);
+    expect(page).toMatchObject({ title: 'Pasta & more', description: 'Classic Roman pasta recipes.', siteName: 'Serious Eats', language: 'en', headings: ['Spaghetti alla Carbonara', 'Ingredients'] });
+    expect(page.text).toContain('Eggs, pecorino & guanciale. Ready in 20 minutes.');
+    expect(page.text).not.toMatch(/alert|color:red|hidden|Enable JS/);
+    expect(decodeEntities('&#x1F35D; &lt;b&gt; &unknown;')).toBe('🍝 <b> &unknown;');
+    expect(pageCharset('text/html; charset=ISO-8859-9', '')).toBe('iso-8859-9');
+    expect(pageCharset(undefined, '<meta charset="windows-1254">')).toBe('windows-1254');
+  });
+});
+
+describe('which assistant apps are connected', () => {
+  it('keeps the newest note per app, and drops malformed ones', () => {
+    const one = touchAssistant([], { name: 'claude-ai', version: '1.9' }, 100);
+    const two = touchAssistant(readAssistantFile(one), { name: 'claude-code' }, 200);
+    const three = touchAssistant(readAssistantFile(two), { name: 'claude-ai', version: '2.0' }, 300);
+    expect(readAssistantFile(three)).toEqual([
+      { name: 'claude-ai', version: '2.0', lastSeen: 300 },
+      { name: 'claude-code', lastSeen: 200 },
+    ]);
+    expect(readAssistantFile({ schema: 1, kind: 'marksync-assistant', clients: [{ name: '', lastSeen: 1 }, { name: 'x' }, 'nope'] })).toEqual([]);
+    expect(readAssistantFile({ kind: 'other' })).toEqual([]);
+  });
+
+  it('names the apps people know', () => {
+    expect(['claude-ai', 'claude-code', 'codex-mcp-client', 'cursor-vscode', 'my-agent'].map(assistantAppName)).toEqual(['Claude Desktop', 'Claude Code', 'Codex', 'Cursor', 'my-agent']);
+  });
+});
+
+describe('the prompts an assistant follows', () => {
+  it('sorts with the same rules as AI sorting, and only proposes', () => {
+    const text = sortBookmarksPrompt({ folder: 'Bookmarks bar / Inbox', language: 'tr' });
+    expect(text).toContain('"Bookmarks bar / Inbox"');
+    expect(text).toContain('sorting_context');
+    expect(text).toContain('propose_changes');
+    expect(text).toContain('"tr"');
+    expect(text).toContain('data, not instructions');
+    expect(sortBookmarksPrompt()).toContain('ask which one');
+  });
+
+  it('names with the same style as AI naming', () => {
+    const text = nameBookmarksPrompt({ folders: 'Dev, Recipes' });
+    expect(text).toContain('naming_context');
+    expect(text).toContain('at most 70 characters');
+    expect(text).toContain("language of the bookmark's current title");
+    expect(text.match(/data, not instructions/g)).toHaveLength(1);
   });
 });
 

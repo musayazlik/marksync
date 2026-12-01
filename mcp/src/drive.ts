@@ -1,3 +1,4 @@
+import { ASSISTANT_FILE, readAssistantFile, touchAssistant } from '../../src/core/assistant-status';
 import { decryptJson, encryptJson, isEncryptionInfo, isEnvelope, unlockKey } from '../../src/core/crypto';
 import { addProposals, PROPOSALS_FILE, sanitizeProposalsFile, type ProposalsFile } from '../../src/core/proposals';
 import { sanitizeTagsFile } from '../../src/core/tags';
@@ -9,7 +10,8 @@ import { Library } from '../../src/core/library';
 /**
  * Reads the Marksync folder in the user's Drive (the same files and the same
  * encryption as the extension, see src/services/drive-store.ts and
- * encryption-service.ts) and writes proposals.json. Nothing else is written.
+ * encryption-service.ts) and writes proposals.json, and assistant.json (which
+ * app used Marksync, and when). Nothing else is written.
  */
 
 const FOLDER_MIME = 'application/vnd.google-apps.folder';
@@ -78,6 +80,29 @@ export class MarksyncDrive {
     const library = new Library(records, tags);
     this.cache = { at: Date.now(), library };
     return library;
+  }
+
+  /** Notes in assistant.json that this app used Marksync now (shown in the extension's Settings). */
+  async touchAssistant(client: { name: string; version?: string }): Promise<void> {
+    const drive = await this.client();
+    const existing = await this.file(ASSISTANT_FILE);
+    const current = existing ? readAssistantFile(await drive.downloadJson<unknown>(existing.id).catch(() => undefined)) : [];
+    const next = touchAssistant(current, client, Date.now());
+    if (existing) await drive.updateJson(existing.id, next);
+    else await drive.createJson(ASSISTANT_FILE, await this.folder(), next);
+  }
+
+  /** Proposal kinds waiting for approval, per bookmark or folder ID. */
+  async pending(): Promise<Map<string, string[]>> {
+    const drive = await this.client();
+    const existing = await this.file(PROPOSALS_FILE);
+    const items = existing ? sanitizeProposalsFile(await drive.downloadJson<unknown>(existing.id).catch(() => undefined)) : [];
+    const out = new Map<string, string[]>();
+    for (const p of items) {
+      const id = 'recordId' in p ? p.recordId : p.folderId;
+      out.set(id, [...(out.get(id) ?? []), p.kind]);
+    }
+    return out;
   }
 
   /** Adds proposals to proposals.json (encrypted when encryption is on). */

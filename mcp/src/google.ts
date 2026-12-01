@@ -51,8 +51,13 @@ export function clientFromEnv(): ClientConfig {
 const b64url = (buf: Buffer) => buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
 function openBrowser(url: string) {
+  // Windows: not through cmd.exe, which cuts the address at the first "&" (Google then sees no response_type).
   const [cmd, args] =
-    process.platform === 'win32' ? ['cmd', ['/c', 'start', '""', url]] : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
+    process.platform === 'win32'
+      ? ['rundll32', ['url.dll,FileProtocolHandler', url]]
+      : process.platform === 'darwin'
+        ? ['open', [url]]
+        : ['xdg-open', [url]];
   try {
     spawn(cmd, args as string[], { stdio: 'ignore', detached: true }).unref();
   } catch {

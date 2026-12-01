@@ -52,7 +52,11 @@ interface Embedder {
   run(input: string[]): Promise<{ vectors: number[][]; cost?: number }>;
 }
 
-/** Embeddings go to OpenRouter or the user's own server; the on-device model has none. */
+/**
+ * Embeddings go to OpenRouter or the user's own server; the on-device model
+ * has none, and neither has the Anthropic API (with Claude chosen, an
+ * OpenRouter key saved in this browser is used for embeddings).
+ */
 async function embedder(s: Settings): Promise<Embedder> {
   if (s.aiProvider === 'builtin') throw new Error(t('semNoBuiltin'));
   if (s.aiProvider === 'custom') {
@@ -63,7 +67,7 @@ async function embedder(s: Settings): Promise<Embedder> {
     return { model: s.semanticModel, budgeted: false, run: (input) => embed({ endpoint, apiKey, model: s.semanticModel, input }) };
   }
   const apiKey = await openRouterKeyItem.getValue();
-  if (!apiKey) throw new Error(t('aiNoKey'));
+  if (!apiKey) throw new Error(t(s.aiProvider === 'anthropic' ? 'semNoAnthropic' : 'aiNoKey'));
   const model = s.semanticModel || DEFAULT_EMBEDDING_MODEL;
   return { model, budgeted: true, run: (input) => embed({ apiKey, model, input }) };
 }
@@ -112,7 +116,8 @@ export interface SemanticStatus {
 /** For Settings: how much is indexed, what an update would embed and cost. */
 export async function semanticStatus(): Promise<SemanticStatus> {
   const s = await getSettings();
-  const model = s.semanticModel || (s.aiProvider === 'openrouter' ? DEFAULT_EMBEDDING_MODEL : '');
+  const viaOpenRouter = s.aiProvider === 'openrouter' || s.aiProvider === 'anthropic';
+  const model = s.semanticModel || (viaOpenRouter ? DEFAULT_EMBEDDING_MODEL : '');
   const [index, texts, job] = await Promise.all([semanticIndexItem.getValue(), indexTexts(), semanticJobItem.getValue()]);
   const items = index?.model === model ? index.items : {};
   const pending = texts.filter((x) => items[x.recordId]?.h !== hashText(x.text));
@@ -124,7 +129,7 @@ export async function semanticStatus(): Promise<SemanticStatus> {
     problem = friendly(err).message;
   }
   const tokens = textTokens(pending.map((x) => x.text));
-  if (!problem && s.aiProvider === 'openrouter') {
+  if (!problem && viaOpenRouter) {
     const price = (await fetchEmbeddingModels().catch(() => [])).find((m) => m.id === model)?.prompt;
     if (price !== undefined) usd = Math.round((tokens * price) / 1e6 * 1e6) / 1e6;
   } else if (!problem) usd = 0;

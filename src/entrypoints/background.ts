@@ -50,6 +50,7 @@ import {
   onBookmarkRemoved,
   sortInboxNow,
   testOpenRouter,
+  listAnthropicModels,
   listEndpointModels,
   builtinStatus,
   undoSortEntry,
@@ -290,6 +291,8 @@ export default defineBackground(() => {
         return testOpenRouter();
       case 'aiEndpointModels':
         return listEndpointModels();
+      case 'aiAnthropicModels':
+        return listAnthropicModels();
       case 'aiBuiltinStatus':
         return builtinStatus();
       case 'semStatus':
@@ -407,7 +410,7 @@ export default defineBackground(() => {
     'shareList', 'shareCreate', 'shareInvite', 'shareJoin', 'shareLeave', 'sharePeople', 'shareSyncNow', 'shareResolve', 'syncNow', 'checkNow', 'resyncFromDrive', 'keepLocal', 'backupNow', 'listBackups',
     'restoreBackup', 'deleteBackup', 'historyCompare', 'historyRestore', 'historySearch', 'listBrowsers', 'removeBrowser', 'importFromBrowser', 'importHtml',
     'exportHtml', 'getRedirectUrl', 'settingsChanged', 'aiListFolders', 'aiTestKey', 'aiSortNow', 'aiUndo',
-    'aiClearLog', 'aiListModels', 'aiUsage', 'aiEndpointModels', 'aiBuiltinStatus', 'tagsGet', 'tagsSet', 'digestGet', 'digestAct', 'semStatus', 'semBuild', 'semStop', 'semDelete', 'semSearch', 'semReady', 'aiBulkStart', 'aiBulkCancel', 'aiBulkApply', 'aiBulkDiscard',
+    'aiClearLog', 'aiListModels', 'aiUsage', 'aiEndpointModels', 'aiAnthropicModels', 'aiBuiltinStatus', 'tagsGet', 'tagsSet', 'digestGet', 'digestAct', 'semStatus', 'semBuild', 'semStop', 'semDelete', 'semSearch', 'semReady', 'aiBulkStart', 'aiBulkCancel', 'aiBulkApply', 'aiBulkDiscard',
     'aiTidyEstimate', 'aiTidyStart', 'aiTidyCancel', 'aiTidyApply', 'aiTidyDiscard',
     'aiNamingEstimate', 'aiNamingStart', 'aiNamingCancel', 'aiNamingEdit', 'aiNamingApply', 'aiNamingDiscard', 'aiAssistantCheck',
     'dupScan', 'dupRemove', 'linkScan', 'linkStop', 'linkFix', 'linkFixAll',

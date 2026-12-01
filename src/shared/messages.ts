@@ -56,6 +56,7 @@ export type Request =
   | { type: 'aiListModels'; refresh?: boolean }
   | { type: 'aiUsage' }
   | { type: 'aiEndpointModels' }
+  | { type: 'aiAnthropicModels' }
   | { type: 'tagsGet' }
   | { type: 'digestGet' }
   | { type: 'semStatus' }
@@ -135,6 +136,8 @@ export interface ResponseData {
   aiListModels: ModelInfo[];
   aiUsage: KeyUsage;
   aiEndpointModels: string[];
+  /** The Claude models the saved Anthropic key can use; asking also checks the key. */
+  aiAnthropicModels: { id: string; name: string }[];
   tagsGet: { byId: Record<string, string[]>; all: { tag: string; count: number }[] };
   tagsSet: string[];
   digestGet: DigestEntry[] | null;

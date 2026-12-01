@@ -1,6 +1,7 @@
 import { browser } from 'wxt/browser';
 import type { ChatMessage } from '../core/ai-sort';
 import {
+  ANTHROPIC_ENDPOINT,
   BUILTIN_MAX_FOLDERS,
   BUILTIN_MODEL_NAME,
   builtinLanguage,
@@ -10,10 +11,11 @@ import {
   type AiProvider,
   type Endpoint,
 } from '../core/ai-provider';
+import { anthropicComplete } from '../platform/anthropic';
 import { builtinComplete } from '../platform/builtin-ai';
 import { chatCompletion } from '../platform/openrouter';
 import { t, uiLanguage as currentUiLanguage } from '../shared/i18n';
-import { aiModelsItem, endpointKeyItem, openRouterKeyItem, type Settings } from '../shared/state';
+import { aiModelsItem, anthropicKeyItem, endpointKeyItem, openRouterKeyItem, type Settings } from '../shared/state';
 import type { ModelReply } from '../sync/sorter';
 
 /**
@@ -47,6 +49,7 @@ export function customEndpoint(s: Settings): Endpoint | undefined {
 /** The host permission AI sorting needs with these settings; undefined for the on-device model. */
 export function providerOrigin(s: Settings): string | undefined {
   if (s.aiProvider === 'openrouter') return OPENROUTER_ENDPOINT.origin;
+  if (s.aiProvider === 'anthropic') return ANTHROPIC_ENDPOINT.origin;
   if (s.aiProvider === 'custom') return customEndpoint(s)?.origin;
   return undefined;
 }
@@ -54,7 +57,13 @@ export function providerOrigin(s: Settings): string | undefined {
 /** Throws the message for the user when the runner's host is not allowed yet. */
 export async function assertPermission(runner: AiRunner, s: Settings): Promise<void> {
   if (!runner.origin || (await browser.permissions.contains({ origins: [runner.origin] }))) return;
-  throw new Error(runner.provider === 'custom' ? t('aiPermissionMissingHost', customEndpoint(s)?.label ?? '') : t('aiPermissionMissing'));
+  throw new Error(
+    runner.provider === 'custom'
+      ? t('aiPermissionMissingHost', customEndpoint(s)?.label ?? '')
+      : runner.provider === 'anthropic'
+        ? t('aiPermissionMissingAnthropic')
+        : t('aiPermissionMissing'),
+  );
 }
 
 /**
@@ -77,6 +86,24 @@ export async function aiRunner(s: Settings, pin?: { provider?: AiProvider; model
       language,
       parallel: parallelFor(provider),
       complete: async (messages, { schema }) => ({ text: await builtinComplete({ messages, language, schema }) }),
+    };
+  }
+
+  if (provider === 'anthropic') {
+    const apiKey = await anthropicKeyItem.getValue();
+    if (!apiKey) throw new Error(t('aiNoAnthropicKey'));
+    const model = pin?.model ?? s.aiAnthropicModel;
+    return {
+      provider,
+      model,
+      // Claude's own web search (and, on current models, page fetching) runs on Anthropic's servers.
+      canResearch: true,
+      // No per-request cost from this API, so the monthly cap does not apply.
+      budgeted: false,
+      language: uiLanguage,
+      parallel: parallelFor(provider),
+      origin: ANTHROPIC_ENDPOINT.origin,
+      complete: (messages, { research }) => anthropicComplete({ apiKey, model, messages, research }),
     };
   }
 

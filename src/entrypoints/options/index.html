@@ -369,6 +369,15 @@
                 <option value="builtin" data-i18n="aiProviderBuiltin"></option>
               </select>
             </div>
+            <!-- Claude with the user's subscription (Pro/Max), through the MCP server:
+                 the connection is set up in the Claude app, Settings shows its status. -->
+            <div class="setting">
+              <div class="setting-text">
+                <label data-i18n="aiAssistantPlanLabel"></label>
+                <p id="ai-assistant-status" class="muted small" role="status"></p>
+              </div>
+              <a id="ai-assistant-connect" class="button" target="_blank" rel="noopener" data-i18n="aiAssistantConnect"></a>
+            </div>
             <!-- Claude through the Anthropic API, with the user's own key. -->
             <div class="setting stacked" data-provider="anthropic">
               <div class="setting-text">

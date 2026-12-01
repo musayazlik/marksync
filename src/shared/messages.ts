@@ -12,7 +12,7 @@ import type { SortNowResult } from '../services/sorter-service';
 import type { BulkJob, EncryptionStatus, TidyJob } from './state';
 import type { TidyApplyResult, TidyEstimate } from '../services/tidy-service';
 import type { NamingEstimate, NamingOptions } from '../services/naming-service';
-import type { AssistantCheck } from '../services/assistant-service';
+import type { AssistantCheck, AssistantStatusResult } from '../services/assistant-service';
 import type { ShareView } from '../services/share-service';
 import type { DigestAction, DigestEntry } from '../services/digest-service';
 import type { SemanticStatus } from '../services/semantic-service';
@@ -79,6 +79,7 @@ export type Request =
   | { type: 'aiNamingApply'; ids: string[] }
   | { type: 'aiNamingDiscard' }
   | { type: 'aiAssistantCheck' }
+  | { type: 'aiAssistantStatus' }
   | { type: 'aiTidyEstimate'; scopeId: string }
   | { type: 'aiTidyStart'; scopeId: string }
   | { type: 'aiTidyCancel' }
@@ -160,6 +161,7 @@ export interface ResponseData {
   aiNamingApply: TidyApplyResult;
   aiNamingDiscard: void;
   aiAssistantCheck: AssistantCheck;
+  aiAssistantStatus: AssistantStatusResult;
   aiTidyEstimate: TidyEstimate;
   aiTidyStart: TidyJob;
   aiTidyCancel: void;

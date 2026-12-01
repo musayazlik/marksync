@@ -6,7 +6,7 @@ import { assistantAppName, readAssistantFile, touchAssistant } from '../src/core
 import { readProposal, sanitizeProposalsFile } from '../src/core/proposals';
 import type { RecordMap, SyncRecord } from '../src/core/types';
 import { DriveClient } from '../src/platform/drive';
-import { checkAssistantProposals, toTidyProposals } from '../src/services/assistant-service';
+import { assistantStatus, checkAssistantProposals, toTidyProposals } from '../src/services/assistant-service';
 import { tagsByLocalId } from '../src/services/tags-service';
 import { applyTidyProposals } from '../src/services/tidy-service';
 import { aiTidyItem, statusItem, syncStateItem, tokenItem } from '../src/shared/state';
@@ -202,6 +202,25 @@ describe('from the MCP server to the extension', () => {
     await aiTidyItem.setValue({ id: 'x', scopeId: '', scopePath: '', model: 'm', provider: 'openrouter', state: 'ready', step: 1, steps: 1, proposals: [{ id: 'p', kind: 'remove', folderId: 'f', title: 'F', folderPath: 'F' }], startedAt: 1, cost: 0 });
     expect(await checkAssistantProposals()).toEqual({ imported: 0, waiting: 1 });
     expect(drive.byName('proposals.json')).toHaveLength(1);
+  });
+
+  it('shows which assistant apps are connected, from assistant.json', async () => {
+    // Nothing in Drive yet: no apps.
+    await writeDrive();
+    expect(await assistantStatus()).toEqual({ apps: [] });
+
+    const client = new DriveClient(async () => 'token', async () => undefined);
+    const folder = await client.ensureFolder('Marksync');
+    const now = Date.now();
+    const file = touchAssistant(
+      touchAssistant([], { name: 'codex-mcp-client' }, now - 5 * 60_000).clients,
+      { name: 'claude-ai', version: '1.2' },
+      now,
+    );
+    await client.createJson('assistant.json', folder, file);
+    const r = await assistantStatus();
+    expect(r.apps.map((a) => a.app)).toEqual(['Claude Desktop', 'Codex']);
+    expect(r.apps[0]).toEqual({ app: 'Claude Desktop', lastSeen: now });
   });
 
   it('adds the tags of an approved move, only to a bookmark without tags', async () => {

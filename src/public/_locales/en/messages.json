@@ -2274,5 +2274,32 @@
   },
   "aiPlanHintLink": {
     "message": "How to set it up"
+  },
+  "aiAssistantPlanLabel": {
+    "message": "Claude with my subscription (Pro/Max)"
+  },
+  "aiAssistantConnect": {
+    "message": "Set up"
+  },
+  "aiAssistantStatusChecking": {
+    "message": "Checking the connection…"
+  },
+  "aiAssistantStatusNone": {
+    "message": "Not connected yet. Set up the Marksync MCP server in your Claude app, then just ask Claude there."
+  },
+  "aiAssistantStatusConnected": {
+    "message": "Connected: {1}"
+  },
+  "aiAssistantLastNow": {
+    "message": "just now"
+  },
+  "aiAssistantLastMin": {
+    "message": "{1} min ago"
+  },
+  "aiAssistantLastHour": {
+    "message": "{1} h ago"
+  },
+  "aiAssistantLastDay": {
+    "message": "{1} d ago"
   }
 }

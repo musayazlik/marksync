@@ -65,6 +65,8 @@ versionLink.href = `${RELEASES_URL}/tag/v${version}`;
 $<HTMLAnchorElement>('#ai-plan-link').href = uiLanguage().startsWith('tr')
   ? encodeURI('https://github.com/musayazlik/marksync/blob/main/README.tr.md#yapay-zekâ-asistanları-mcp')
   : 'https://github.com/musayazlik/marksync#ai-assistants-mcp';
+// "Claude with my subscription": the same setup guide, for the MCP connect button.
+$<HTMLAnchorElement>('#ai-assistant-connect').href = $<HTMLAnchorElement>('#ai-plan-link').href;
 const actionError = $('#action-error');
 /** The page opened right after installing (see background.ts). */
 const welcome = location.hash === '#welcome';
@@ -668,6 +670,7 @@ async function initAi() {
   ]);
   void renderTidyEstimate();
   void renderSemantic();
+  void renderAssistantStatus();
   // Proposals an AI assistant (MCP) left in Drive come into the tidy-up review.
   void send({ type: 'aiAssistantCheck' })
     .then((r) => {
@@ -675,6 +678,29 @@ async function initAi() {
       else if (r.waiting) showToast($('#action-ok'), tn('assistantWaiting', r.waiting));
     })
     .catch(() => undefined);
+}
+
+/** How long ago an assistant app last used Marksync, in words. */
+const assistantLastLabel = (ms: number) => {
+  const m = Math.round(ms / 60_000);
+  if (m < 1) return t('aiAssistantLastNow');
+  if (m < 60) return t('aiAssistantLastMin', m);
+  const h = Math.round(m / 60);
+  return h < 24 ? t('aiAssistantLastHour', h) : t('aiAssistantLastDay', Math.round(h / 24));
+};
+
+/** The "Claude with my subscription" row: which assistant apps are connected through the MCP server. */
+async function renderAssistantStatus() {
+  const el = $('#ai-assistant-status');
+  el.textContent = t('aiAssistantStatusChecking');
+  try {
+    const r = await send({ type: 'aiAssistantStatus' });
+    el.textContent = r.apps.length
+      ? t('aiAssistantStatusConnected', r.apps.map((a) => `${a.app} · ${assistantLastLabel(Date.now() - a.lastSeen)}`).join(', '))
+      : t('aiAssistantStatusNone');
+  } catch {
+    el.textContent = t('aiAssistantStatusNone');
+  }
 }
 
 aiEnabled.addEventListener('change', () => {

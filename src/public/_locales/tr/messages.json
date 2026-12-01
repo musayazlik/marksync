@@ -2269,5 +2269,32 @@
   },
   "aiPlanHintLink": {
     "message": "Nasıl kurulur"
+  },
+  "aiAssistantPlanLabel": {
+    "message": "Claude (aboneliğimle — Pro/Max)"
+  },
+  "aiAssistantConnect": {
+    "message": "Bağlantıyı kur"
+  },
+  "aiAssistantStatusChecking": {
+    "message": "Bağlantı kontrol ediliyor…"
+  },
+  "aiAssistantStatusNone": {
+    "message": "Henüz bağlanmadı. Claude uygulamanızda Marksync MCP sunucusunu kurun, sonra Claude’a orada söylemeniz yeterli."
+  },
+  "aiAssistantStatusConnected": {
+    "message": "Bağlı: {1}"
+  },
+  "aiAssistantLastNow": {
+    "message": "az önce"
+  },
+  "aiAssistantLastMin": {
+    "message": "{1} dk önce"
+  },
+  "aiAssistantLastHour": {
+    "message": "{1} sa önce"
+  },
+  "aiAssistantLastDay": {
+    "message": "{1} gün önce"
   }
 }

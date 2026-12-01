@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.3.0](https://github.com/musayazlik/marksync/compare/v1.2.0...v1.3.0) (2026-12-01)
+
+
+### Features
+
+* **ai:** Claude straight from Anthropic with your own API key ([18d53d5](https://github.com/musayazlik/marksync/commit/18d53d567b5a1645585d4dbcaadc6ec4826b3096)), closes [#61](https://github.com/musayazlik/marksync/issues/61)
+* **ai:** connect Claude with your subscription through MCP, with a status row in Settings ([#64](https://github.com/musayazlik/marksync/issues/64)) ([483db60](https://github.com/musayazlik/marksync/commit/483db608c03c29dcdb1a6d190ad05813d782bda3))
+* **mcp:** note which assistant app uses Marksync, for Settings ([933d360](https://github.com/musayazlik/marksync/commit/933d360edd84ff495c0e08c0a367c33a8df88e24))
+* **mcp:** sort and name bookmarks with your Claude or ChatGPT plan ([5a4433b](https://github.com/musayazlik/marksync/commit/5a4433bb875e83be46c8934c52a495902cf17748)), closes [#58](https://github.com/musayazlik/marksync/issues/58)
+
+
+### Bug Fixes
+
+* **mcp:** open the Google sign-in page with its whole address on Windows ([2fe38c5](https://github.com/musayazlik/marksync/commit/2fe38c50133b84619c9a435e683f145d95873d2a))
+
 ## [1.2.0](https://github.com/musayazlik/marksync/compare/v1.1.0...v1.2.0) (2026-12-01)
 
 

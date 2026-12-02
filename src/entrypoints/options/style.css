@@ -1063,15 +1063,52 @@ input[type='checkbox'].tick:indeterminate::after {
   gap: 8px 18px;
 }
 
+/* A naming row puts the proposed title first, at full width, and the old
+   title with its address and folder below it, quieter. */
+.naming-row {
+  grid-template-columns: 18px minmax(0, 1fr);
+  row-gap: 6px;
+  padding: 10px 12px;
+}
+
+.naming-row .tick {
+  grid-row: 1;
+  align-self: center;
+}
+
+.naming-row .bulk-target {
+  grid-column: 2;
+  grid-row: 1;
+  justify-content: flex-start;
+  max-width: none;
+}
+
+.naming-row .bulk-main {
+  grid-column: 2;
+  grid-row: 2;
+  gap: 1px;
+}
+
+.naming-row .bulk-title.was {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.naming-row .bulk-path {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .naming-input {
   width: 100%;
   min-width: 0;
-  padding: 5px 8px;
-  font-size: 13px;
-}
-
-.bulk-row .bulk-target:has(.naming-input) {
-  flex: 1 1 260px;
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--paper);
 }
 
 /* Storage: WebDAV sign-in. */

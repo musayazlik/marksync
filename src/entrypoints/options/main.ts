@@ -1946,7 +1946,7 @@ function namingEstimateText(e: NamingEstimate): string {
 const namingOpen = (p: TidyItem) => p.kind === 'retitle' && !p.appliedAt;
 
 function namingRow(p: TidyItem, job: TidyJob): HTMLLIElement {
-  const li = el('li', 'bulk-row');
+  const li = el('li', 'bulk-row naming-row');
   li.dataset.kind = p.appliedAt ? 'applied' : p.applyError ? 'failed' : 'move';
   if (p.kind !== 'retitle') return li;
   const tick = document.createElement('input');
@@ -1969,6 +1969,7 @@ function namingRow(p: TidyItem, job: TidyJob): HTMLLIElement {
   const target = el('div', 'bulk-target');
   if (namingOpen(p) && job.state === 'ready') {
     const input = document.createElement('input');
+    input.type = 'text';
     input.className = 'naming-input';
     input.value = p.newTitle;
     input.maxLength = 120;

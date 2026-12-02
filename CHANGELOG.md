@@ -1,5 +1,25 @@
 # Changelog
 
+## [2.0.0](https://github.com/musayazlik/markunify/compare/v1.2.0...v2.0.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* Markunify does not read data written by Marksync. It creates a new "Markunify" folder in Drive or WebDAV; connect every browser again, and sign in to markunify-mcp again.
+
+### Features
+
+* **ai:** Claude straight from Anthropic with your own API key ([18d53d5](https://github.com/musayazlik/markunify/commit/18d53d567b5a1645585d4dbcaadc6ec4826b3096)), closes [#61](https://github.com/musayazlik/markunify/issues/61)
+* **ai:** connect Claude with your subscription through MCP, with a status row in Settings ([#64](https://github.com/musayazlik/markunify/issues/64)) ([483db60](https://github.com/musayazlik/markunify/commit/483db608c03c29dcdb1a6d190ad05813d782bda3))
+* **mcp:** note which assistant app uses Marksync, for Settings ([933d360](https://github.com/musayazlik/markunify/commit/933d360edd84ff495c0e08c0a367c33a8df88e24))
+* **mcp:** sort and name bookmarks with your Claude or ChatGPT plan ([5a4433b](https://github.com/musayazlik/markunify/commit/5a4433bb875e83be46c8934c52a495902cf17748)), closes [#58](https://github.com/musayazlik/markunify/issues/58)
+* rename Marksync to Markunify ([#67](https://github.com/musayazlik/markunify/issues/67)) ([ef267d9](https://github.com/musayazlik/markunify/commit/ef267d98fa432234e082d77be004113ee2b31c54))
+
+
+### Bug Fixes
+
+* **mcp:** open the Google sign-in page with its whole address on Windows ([2fe38c5](https://github.com/musayazlik/markunify/commit/2fe38c50133b84619c9a435e683f145d95873d2a))
+
 ## [1.2.0](https://github.com/musayazlik/markunify/compare/v1.1.0...v1.2.0) (2026-12-01)
 
 

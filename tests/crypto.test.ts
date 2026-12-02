@@ -49,7 +49,7 @@ describe('encryption', () => {
     const { info } = await createKey('correct horse battery', FAST);
     expect(isEncryptionInfo({ ...info, kdf: { ...info.kdf, iterations: 10 } })).toBe(false);
     expect(isEncryptionInfo({ ...info, schema: 2 })).toBe(false);
-    expect(isEnvelope({ marksyncEncrypted: 1, keyId: 'k', iv: 'x' })).toBe(false);
+    expect(isEnvelope({ markunifyEncrypted: 1, keyId: 'k', iv: 'x' })).toBe(false);
     expect(isEnvelope({ schema: 1, records: {} })).toBe(false);
   });
 });

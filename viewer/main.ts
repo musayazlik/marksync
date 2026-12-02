@@ -9,7 +9,7 @@ import './style.css';
 
 /**
  * The read-only web viewer (PWA): signs in with Google (drive.file, through
- * Google Identity Services), reads Marksync's files from the user's Drive,
+ * Google Identity Services), reads Markunify's files from the user's Drive,
  * decrypts them on this device when encryption is on, and shows the tree
  * with search. No server of our own; nothing is written.
  */
@@ -116,7 +116,7 @@ let folderId = '';
 let library: Library | undefined;
 
 async function folder(): Promise<string | undefined> {
-  const found = await drive.list(`name = 'Marksync' and mimeType = '${FOLDER_MIME}' and 'root' in parents`);
+  const found = await drive.list(`name = 'Markunify' and mimeType = '${FOLDER_MIME}' and 'root' in parents`);
   return found[0]?.id;
 }
 

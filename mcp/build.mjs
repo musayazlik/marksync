@@ -17,10 +17,10 @@ await build({
   define: {
     __VERSION__: JSON.stringify(pkg.version),
     // The "Desktop app" OAuth client built into the published package (optional;
-    // without it users set MARKSYNC_GOOGLE_CLIENT_ID themselves).
-    __DEFAULT_CLIENT_ID__: JSON.stringify(process.env.MARKSYNC_DEFAULT_GOOGLE_CLIENT_ID?.trim() ?? ''),
-    __DEFAULT_CLIENT_SECRET__: JSON.stringify(process.env.MARKSYNC_DEFAULT_GOOGLE_CLIENT_SECRET?.trim() ?? ''),
+    // without it users set MARKUNIFY_GOOGLE_CLIENT_ID themselves).
+    __DEFAULT_CLIENT_ID__: JSON.stringify(process.env.MARKUNIFY_DEFAULT_GOOGLE_CLIENT_ID?.trim() ?? ''),
+    __DEFAULT_CLIENT_SECRET__: JSON.stringify(process.env.MARKUNIFY_DEFAULT_GOOGLE_CLIENT_SECRET?.trim() ?? ''),
   },
   legalComments: 'none',
 });
-console.log(`Built dist/index.js (marksync-mcp ${pkg.version}).`);
+console.log(`Built dist/index.js (markunify-mcp ${pkg.version}).`);

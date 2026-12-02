@@ -54,7 +54,7 @@ beforeEach(() => {
 
 describe('shared folders', () => {
   it('reads invitation codes and e-mail lists', () => {
-    expect(parseShareCode('https://u.github.io/marksync/join.html#1AbCdEfGhIjK_lm-no')).toBe('1AbCdEfGhIjK_lm-no');
+    expect(parseShareCode('https://u.github.io/markunify/join.html#1AbCdEfGhIjK_lm-no')).toBe('1AbCdEfGhIjK_lm-no');
     expect(parseShareCode(' 1AbCdEfGhIjK_lm-no ')).toBe('1AbCdEfGhIjK_lm-no');
     expect(parseShareCode('nope')).toBeUndefined();
     expect(parseEmails('a@x.org, B@x.org;a@x.org\nc@y.org')).toEqual(['a@x.org', 'b@x.org', 'c@y.org']);
@@ -157,7 +157,7 @@ describe('shared folders', () => {
     expect((await kid.bookmarks.getChildren(kidFolder)).length).toBeGreaterThan(20);
   });
 
-  it('refuses files that are not Marksync shared folders, or that it cannot open', async () => {
+  it('refuses files that are not Markunify shared folders, or that it cannot open', async () => {
     await newBrowser();
     await expect(joinShare('1AbCdEfGhIjKlmnop')).rejects.toThrow('shareNoAccess');
   });

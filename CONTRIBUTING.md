@@ -48,7 +48,7 @@ Releases are made by [release-please](https://github.com/googleapis/release-plea
    Release with the changelog.
 3. The workflow then builds the store packages from the tag and attaches them
    to the release, with `SHA256SUMS.txt`:
-   `marksync-X.Y.Z-chrome.zip` (Chrome Web Store), `-edge.zip`, `-opera.zip`,
+   `markunify-X.Y.Z-chrome.zip` (Chrome Web Store), `-edge.zip`, `-opera.zip`,
    `-sources.zip` (the source code, for store reviewers) and, when
    `WXT_GECKO_ID` is set, `-firefox.zip` for Firefox Add-ons.
 4. Upload the packages to the stores. Store submission is manual for now.
@@ -64,7 +64,7 @@ secrets):
 
 - `WXT_GOOGLE_CLIENT_ID`: the production OAuth client (docs/GOOGLE_SETUP.md). Required.
 - `WXT_GECKO_ID`: a Firefox add-on ID you own. Without it the release has no Firefox package.
-- `VIEWER_URL`: the web viewer's address (e.g. `https://<user>.github.io/marksync`). Without it,
+- `VIEWER_URL`: the web viewer's address (e.g. `https://<user>.github.io/markunify`). Without it,
   shared folders cannot be offered (invitations need the viewer's join page).
 - For the web viewer workflow (`.github/workflows/viewer.yml`): `VIEWER_GOOGLE_CLIENT_ID`
   (required to publish it), `VIEWER_GOOGLE_API_KEY` and `GOOGLE_PROJECT_NUMBER` (for the

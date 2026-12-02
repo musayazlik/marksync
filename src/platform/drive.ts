@@ -137,7 +137,7 @@ export class DriveClient implements FileStore {
     appProperties?: Record<string, string>,
   ): Promise<DriveFile> {
     const content = this.codec ? await this.codec.encode(data) : data;
-    const boundary = `marksync-${crypto.randomUUID()}`;
+    const boundary = `markunify-${crypto.randomUUID()}`;
     const meta = { name, parents: [parentId], mimeType: 'application/json', ...(appProperties ? { appProperties } : {}) };
     const body =
       `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n` +

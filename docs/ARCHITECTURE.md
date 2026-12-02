@@ -69,7 +69,7 @@ contract against a fake Drive and a fake WebDAV server.
 ## Files in Google Drive
 
 ```
-My Drive/Marksync/
+My Drive/Markunify/
   sync-state.json   { schema, records: { [id]: SyncRecord }, updatedAt, updatedBy, epoch? }
   backups/          one JSON file per backup, newest N kept
   browsers/         <device id>.json: each browser's own tree, for importing
@@ -156,7 +156,7 @@ whose clock is behind still produces newer timestamps than what it has seen.
 
 ### Browser differences
 
-| Browser | What is special | How Marksync handles it |
+| Browser | What is special | How Markunify handles it |
 |---|---|---|
 | Chrome 134+ signed in to Google | Two copies of each top-level folder: account (`syncing: true`) and "only on this device" | Both are read as one folder, account copy first. New items go to the account copy. Items are never moved between the copies. |
 | Opera | Extra roots found with `getRootByName`: Unsorted, Trash, Speed Dial | Unsorted counts as "other"; Trash and Speed Dial are never synced, so moving a bookmark to Trash deletes it everywhere |
@@ -173,7 +173,7 @@ created, are remembered in `keep` so they are not deleted everywhere.
 
 ## Triggers ("instant" sync)
 
-Drive can only push change notifications to a web server, and Marksync has
+Drive can only push change notifications to a web server, and Markunify has
 none, so other browsers learn about changes by asking. Asking is made cheap:
 each browser remembers the Drive version of `sync-state.json` after its last
 sync, and a check is one small metadata request. A full sync runs only when
@@ -229,7 +229,7 @@ contains the search.
 
 An extension cannot read another browser's bookmarks directly, so there are two sources:
 
-- **Another browser with Marksync.** Every connected browser uploads its own
+- **Another browser with Markunify.** Every connected browser uploads its own
   tree to `browsers/<device id>.json` (only when it changed), even with sync
   turned off. Settings → Import lists these browsers.
 - **An HTML file** exported by any browser (Chrome, Edge, Firefox, Safari...).
@@ -376,14 +376,14 @@ click) and stops at the first key, credit or permission error.
 
 Every Drive read and write goes through the codec that `DriveClient` gets
 from `drive-store.ts`. With the key, file contents become envelopes
-`{ marksyncEncrypted: 1, keyId, iv, data }` (AES-256-GCM, key ID as
+`{ markunifyEncrypted: 1, keyId, iv, data }` (AES-256-GCM, key ID as
 additional data); without encryption they stay plain JSON. Plain files are
 always readable, so old backups restore and turning encryption on or off is
 a rewrite of each file, not a schema change.
 
 - **On**: `encryption.json` is created (two browsers at once: the older file
   wins), the key is kept in `local:encryptionKey`, and every file in the
-  Marksync folder is rewritten encrypted.
+  Markunify folder is rewritten encrypted.
 - **Other browsers** read an envelope or find `encryption.json` and become
   *locked* (`LockedError`, status code `locked`, amber badge): they write
   nothing until the passphrase is entered. They never fall back to writing
@@ -488,19 +488,19 @@ and logs each rename as a "Tidied" entry with Undo.
 ## Shared folders (`services/share-service.ts`)
 
 A shared folder has its own sync file in the owner's Drive,
-`Marksync/shared/shared-<uuid>.json` (a normal `SyncState`; its name and
-`kind: marksync-shared` are Drive appProperties), shared with Drive
+`Markunify/shared/shared-<uuid>.json` (a normal `SyncState`; its name and
+`kind: markunify-shared` are Drive appProperties), shared with Drive
 permissions (`writer` or `reader`, Google sends the invitation e-mail).
-There is no Marksync server and no new scope.
+There is no Markunify server and no new scope.
 
-- **Locally** shared folders live in a "Marksync Shared" folder under Other
+- **Locally** shared folders live in a "Markunify Shared" folder under Other
   bookmarks. The personal sync leaves that folder out (`SyncDeps.exclude`,
   like Opera's Trash); each shared folder is synced by the ordinary engine
   through `sync/scoped-bookmarks.ts`, a view in which the folder is the
   whole tree (its "Bookmarks bar") and writes outside it are refused. Its
   sync history is kept per folder in `local:shares`. The engine's merge
   rules and mass-delete guard therefore apply per shared folder.
-- **Sharing** moves the folder into "Marksync Shared", creates the file,
+- **Sharing** moves the folder into "Markunify Shared", creates the file,
   invites people, and runs the personal sync with the deletion confirmed:
   the folder leaves the personal file (the owner's other browsers join it
   like everyone else).
@@ -528,7 +528,7 @@ A static, read-only PWA for phones (Firefox for Android and Safari have no
 bookmarks API for extensions). It signs in with Google Identity Services
 (`drive.file`, a "Web application" client in the same Google Cloud project,
 so it sees the folder the extension created), reads `sync-state.json` and
-`tags.json` from the Marksync folder, and shows the tree with breadcrumbs,
+`tags.json` from the Markunify folder, and shows the tree with breadcrumbs,
 search and `#tag` filters (`core/library.ts`, shared with the MCP server).
 With end-to-end encryption on it asks for the passphrase and decrypts on the
 device; the key lives only in the page's memory. Nothing is written. The
@@ -540,11 +540,11 @@ only. The "Web viewer" workflow publishes it to GitHub Pages when
 
 ## AI assistants (MCP, `mcp/`)
 
-`marksync-mcp` is a separate npm package: an MCP server that reads
-`sync-state.json` and `tags.json` from the Marksync folder in Drive (with a
+`markunify-mcp` is a separate npm package: an MCP server that reads
+`sync-state.json` and `tags.json` from the Markunify folder in Drive (with a
 "Desktop app" OAuth client in the same Google Cloud project, built into
-the published package and replaceable with `MARKSYNC_GOOGLE_CLIENT_ID`, scope
-`drive.file`; decrypting with `MARKSYNC_PASSPHRASE` when encryption is on)
+the published package and replaceable with `MARKUNIFY_GOOGLE_CLIENT_ID`, scope
+`drive.file`; decrypting with `MARKUNIFY_PASSPHRASE` when encryption is on)
 and offers `search_bookmarks`, `list_folders`, `list_folder`, `get_bookmark`,
 `sorting_context`, `naming_context`, `read_page` and `propose_changes`, plus
 the prompts `sort_bookmarks` and `name_bookmarks`
@@ -565,7 +565,7 @@ there between the check and the connection), and each redirect is checked
 again. A move or retitle proposal can carry 1-3 tags, which the extension adds
 after applying it when the bookmark has none (like AI sorting).
 
-marksync-mcp also notes in `Marksync/assistant.json` which MCP client used it
+markunify-mcp also notes in `Markunify/assistant.json` which MCP client used it
 and when (`core/assistant-status.ts`; at most every 10 minutes, when a tool
 is used), so Settings can show that the user's assistant app is connected.
 It holds only the app names and times. It reuses the extension's core (records, search,
@@ -573,7 +573,7 @@ validation, crypto, the Drive client) through one bundled file.
 
 It never edits the sync file. Proposals (move, retitle, rename folder, merge
 folders; `core/proposals.ts`), checked against the library, go to
-`Marksync/proposals.json`. When Settings opens, the extension takes them
+`Markunify/proposals.json`. When Settings opens, the extension takes them
 over (`services/assistant-service.ts`): IDs are mapped to this browser's
 bookmarks, anything that no longer applies is dropped, and the rest becomes
 an ordinary *Tidy up the library* review (moves are a tidy-up kind of their
@@ -582,8 +582,8 @@ tidy-up review is open, the proposals wait in Drive.
 
 ## Tags
 
-Browsers have no synced tags, so Marksync keeps its own: `local:tags` in
-each browser (by shared record ID), merged with `Marksync/tags.json` in
+Browsers have no synced tags, so Markunify keeps its own: `local:tags` in
+each browser (by shared record ID), merged with `Markunify/tags.json` in
 Drive after every sync and a few seconds after an edit
 (`services/tags-service.ts`). They are deliberately not in
 `sync-state.json`: older versions drop unknown record fields and would wipe

@@ -98,7 +98,7 @@ button.wide {
   animation: fade-up 300ms var(--ease-out);
 }
 
-/* The bookmark ribbon at the top-left corner, as everywhere in Marksync. */
+/* The bookmark ribbon at the top-left corner, as everywhere in Markunify. */
 .usage::before {
   content: '';
   position: absolute;
@@ -202,7 +202,7 @@ button.wide {
   height: 5px;
 }
 
-/* Marksync's monthly budget, under the key's numbers. */
+/* Markunify's monthly budget, under the key's numbers. */
 .budget {
   display: grid;
   gap: 6px;

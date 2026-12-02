@@ -10,12 +10,12 @@ import { exclusive, localBookmarks, sharedContainer } from './sync-service';
 
 /**
  * Every connected browser keeps a copy of its own bookmark tree in
- * `Marksync/browsers/<device id>.json`. Any other browser can import it,
+ * `Markunify/browsers/<device id>.json`. Any other browser can import it,
  * even when sync is turned off in one of them.
  */
 export interface BrowserSnapshotFile {
   schema: 1;
-  kind: 'marksync-browser';
+  kind: 'markunify-browser';
   deviceId: string;
   label: string;
   updatedAt: number;
@@ -61,7 +61,7 @@ export async function publishSnapshot(): Promise<void> {
   const count = countSource(source);
   const file: BrowserSnapshotFile = {
     schema: 1,
-    kind: 'marksync-browser',
+    kind: 'markunify-browser',
     deviceId,
     label,
     updatedAt: Date.now(),
@@ -137,7 +137,7 @@ export async function importFromBrowser(fileId: string, mode: ImportMode): Promi
   const drive = driveClient();
   await assertInFolder(drive, fileId, 'browsers');
   const file = await drive.downloadJson<BrowserSnapshotFile>(fileId);
-  if (typeof file !== 'object' || file === null || file.kind !== 'marksync-browser' || file.schema !== 1) {
+  if (typeof file !== 'object' || file === null || file.kind !== 'markunify-browser' || file.schema !== 1) {
     throw new Error(t('errNotSnapshot'));
   }
   const label = typeof file.label === 'string' && file.label.trim() ? file.label.slice(0, 60) : t('anotherBrowser');

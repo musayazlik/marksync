@@ -13,7 +13,7 @@ export interface DigestCandidate {
   path: string;
   /** When it was bookmarked (ms). */
   addedAt?: number;
-  /** When it was last opened (Chromium's `dateLastUsed`, or opened from Marksync). */
+  /** When it was last opened (Chromium's `dateLastUsed`, or opened from Markunify). */
   usedAt?: number;
   tags?: string[];
   /** Site category from AI sorting, e.g. "Recipe". */

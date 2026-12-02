@@ -54,7 +54,7 @@ describe('tag rules', () => {
     const now = 1_000;
     expect(sanitizeTagsFile({ kind: 'other', schema: 1, items: {} }, now)).toEqual({});
     const items = JSON.parse('{"__proto__": {"tags": ["x"], "at": 1}, "a": {"tags": ["OK", 5, "ok"], "at": 99999999999}, "b": {"tags": "x", "at": 1}}');
-    expect(sanitizeTagsFile({ kind: 'marksync-tags', schema: 1, items }, now)).toEqual({ a: { tags: ['ok'], at: now + 86_400_000 } });
+    expect(sanitizeTagsFile({ kind: 'markunify-tags', schema: 1, items }, now)).toEqual({ a: { tags: ['ok'], at: now + 86_400_000 } });
   });
 
   it('counts tags, most used first', () => {

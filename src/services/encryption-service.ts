@@ -31,10 +31,10 @@ import {
 } from '../shared/state';
 
 /**
- * Optional end-to-end encryption of everything Marksync keeps in Drive
+ * Optional end-to-end encryption of everything Markunify keeps in Drive
  * (sync-state.json, backups, browser snapshots). See core/crypto.ts.
  *
- *   My Drive/Marksync/encryption.json   salt, iteration count, key ID and a check
+ *   My Drive/Markunify/encryption.json   salt, iteration count, key ID and a check
  *                                        value: what a browser needs to turn the
  *                                        passphrase into the key. Not secret.
  *
@@ -56,7 +56,7 @@ function rawDrive(): FileStore {
 }
 
 /**
- * Tied to the account's Marksync folder and the storage in use: after
+ * Tied to the account's Markunify folder and the storage in use: after
  * switching accounts, servers or backends it is not used.
  */
 let infoCache: { at: number; folderId?: string; backend: string; info: EncryptionInfo | null } | undefined;
@@ -154,7 +154,7 @@ export async function encryptionStatus(): Promise<EncryptionStatus> {
   return next;
 }
 
-/** Every Marksync file in Drive except encryption.json: the sync file, backups and browser snapshots. */
+/** Every Markunify file in Drive except encryption.json: the sync file, backups and browser snapshots. */
 async function dataFiles(drive: FileStore): Promise<{ id: string; name: string }[]> {
   return withFolders(drive, async (f) => {
     const [top, backups, browsers] = await Promise.all([

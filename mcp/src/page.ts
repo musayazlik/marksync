@@ -110,7 +110,7 @@ function decode(body: Buffer, contentType: string | undefined): string {
 /** Reads a public web page: title, description, headings and a text excerpt. */
 export async function readPage(raw: string, version: string): Promise<PageResult> {
   const signal = AbortSignal.timeout(TIMEOUT_MS);
-  const userAgent = `Mozilla/5.0 (compatible; marksync-mcp/${version}; +https://github.com/musayazlik/marksync)`;
+  const userAgent = `Mozilla/5.0 (compatible; markunify-mcp/${version}; +https://github.com/musayazlik/markunify)`;
   let u = checkUrl(raw);
   for (let hop = 0; ; hop++) {
     let res: IncomingMessage;

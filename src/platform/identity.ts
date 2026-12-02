@@ -139,7 +139,7 @@ export async function invalidateToken(): Promise<void> {
  * access token and everything tied to the account.
  *
  * The token is deliberately not sent to Google's revoke endpoint. Revoking
- * removes Marksync's whole grant for the account, so every other connected
+ * removes Markunify's whole grant for the account, so every other connected
  * browser would fail its silent token refresh and have to reconnect. The
  * forgotten token expires on its own within an hour. Users who want to
  * remove access everywhere can do so at https://myaccount.google.com/permissions.

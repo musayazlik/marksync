@@ -73,7 +73,7 @@ describe('sync with a tampered or corrupt sync file', () => {
     await syncOnce(firefox.deps);
   });
 
-  /** Simulates a writer other than a Marksync browser changing the file. */
+  /** Simulates a writer other than a Markunify browser changing the file. */
   const tamper = (fn: (records: RecordMap) => void) => {
     fn(remote.state!.records);
     remote.version++;

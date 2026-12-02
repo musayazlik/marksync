@@ -189,7 +189,7 @@ describe('sync between Brave and Firefox', () => {
 });
 
 describe('when the sync file is created again', () => {
-  // Happens when the Marksync folder is deleted in Drive, or after an
+  // Happens when the Markunify folder is deleted in Drive, or after an
   // encryption reset: browsers that remember the old file must not upload
   // their bookmarks a second time under new IDs.
   it('matches instead of duplicating, whichever browser comes first', async () => {

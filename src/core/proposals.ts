@@ -2,9 +2,9 @@ import { aiTags } from './tags';
 import { isRootKey } from './types';
 
 /**
- * Changes an AI assistant proposed through the Marksync MCP server
- * (`marksync-mcp`, see mcp/). The server never edits the bookmarks: it adds
- * proposals to `Marksync/proposals.json` in Drive, and the extension shows
+ * Changes an AI assistant proposed through the Markunify MCP server
+ * (`markunify-mcp`, see mcp/). The server never edits the bookmarks: it adds
+ * proposals to `Markunify/proposals.json` in Drive, and the extension shows
  * them in the tidy-up review, where the user approves them. IDs are shared
  * record IDs (the same in every browser); a folder can also be a top-level
  * key ("toolbar", "other", ...). Pure logic, shared by both sides.
@@ -23,7 +23,7 @@ export type AssistantProposal =
 
 export interface ProposalsFile {
   schema: 1;
-  kind: 'marksync-proposals';
+  kind: 'markunify-proposals';
   items: (AssistantProposal & { at: number; from?: string })[];
   updatedAt: number;
 }
@@ -60,7 +60,7 @@ export function readProposal(raw: unknown): (AssistantProposal & { at: number; f
 
 export function sanitizeProposalsFile(input: unknown): ProposalsFile['items'] {
   const f = input as Partial<ProposalsFile> | null;
-  if (!f || f.kind !== 'marksync-proposals' || f.schema !== 1 || !Array.isArray(f.items)) return [];
+  if (!f || f.kind !== 'markunify-proposals' || f.schema !== 1 || !Array.isArray(f.items)) return [];
   const seen = new Set<string>();
   const out: ProposalsFile['items'] = [];
   for (const raw of f.items.slice(0, MAX_PROPOSALS)) {
@@ -78,5 +78,5 @@ export function addProposals(current: ProposalsFile['items'], added: ProposalsFi
   const byKey = new Map(current.map((p) => [keyOf(p), p]));
   for (const p of added) byKey.set(keyOf(p), p);
   const items = [...byKey.values()].sort((a, b) => a.at - b.at).slice(-MAX_PROPOSALS);
-  return { schema: 1, kind: 'marksync-proposals', items, updatedAt: now };
+  return { schema: 1, kind: 'markunify-proposals', items, updatedAt: now };
 }

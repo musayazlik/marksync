@@ -13,7 +13,7 @@ import { type ClientConfig, resolveClient } from './client';
  *
  * The OAuth client must be a "Desktop app" client in the same Google Cloud
  * project as the extension's client: `drive.file` gives access to the files
- * the project's apps created, so this client sees the Marksync folder.
+ * the project's apps created, so this client sees the Markunify folder.
  */
 
 const AUTH = 'https://accounts.google.com/o/oauth2/v2/auth';
@@ -28,16 +28,16 @@ interface Stored {
 }
 
 export function configDir(): string {
-  if (process.env.MARKSYNC_MCP_HOME) return process.env.MARKSYNC_MCP_HOME;
-  if (process.platform === 'win32') return join(process.env.APPDATA ?? join(homedir(), 'AppData', 'Roaming'), 'marksync-mcp');
-  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), '.config'), 'marksync-mcp');
+  if (process.env.MARKUNIFY_MCP_HOME) return process.env.MARKUNIFY_MCP_HOME;
+  if (process.platform === 'win32') return join(process.env.APPDATA ?? join(homedir(), 'AppData', 'Roaming'), 'markunify-mcp');
+  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), '.config'), 'markunify-mcp');
 }
 
 const credentialsFile = () => join(configDir(), 'credentials.json');
 
 // The published package's own "Desktop app" client, in the same Google Cloud
 // project as the store builds of the extension (set at build time from
-// MARKSYNC_DEFAULT_GOOGLE_CLIENT_ID / _SECRET, see build.mjs). Google treats an
+// MARKUNIFY_DEFAULT_GOOGLE_CLIENT_ID / _SECRET, see build.mjs). Google treats an
 // installed app's client secret as public, so it may ship inside the package.
 declare const __DEFAULT_CLIENT_ID__: string;
 declare const __DEFAULT_CLIENT_SECRET__: string;
@@ -76,7 +76,7 @@ async function tokenRequest(client: ClientConfig, params: Record<string, string>
   return { access_token: body.access_token, expires_in: body.expires_in ?? 3600, ...(body.refresh_token ? { refresh_token: body.refresh_token } : {}) };
 }
 
-/** Interactive sign-in (`marksync-mcp login`): opens the browser, waits for Google's redirect, stores the refresh token. */
+/** Interactive sign-in (`markunify-mcp login`): opens the browser, waits for Google's redirect, stores the refresh token. */
 export async function login(client: ClientConfig, log: (line: string) => void): Promise<void> {
   const verifier = b64url(randomBytes(32));
   const challenge = b64url(createHash('sha256').update(verifier).digest());
@@ -90,7 +90,7 @@ export async function login(client: ClientConfig, log: (line: string) => void): 
         res.writeHead(400).end('Unexpected request.');
         return;
       }
-      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }).end(err ? `Sign-in failed: ${err}` : 'Marksync MCP is signed in. You can close this tab.');
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }).end(err ? `Sign-in failed: ${err}` : 'Markunify MCP is signed in. You can close this tab.');
       server.close();
       if (err) reject(new Error(`Google sign-in failed: ${err}`));
       else resolve({ code: got!, redirectUri });
@@ -142,9 +142,9 @@ export async function accessToken(client: ClientConfig): Promise<string> {
   try {
     stored = JSON.parse(await readFile(credentialsFile(), 'utf8')) as Stored;
   } catch {
-    throw new Error('Not signed in. Run `npx marksync-mcp login` once.');
+    throw new Error('Not signed in. Run `npx markunify-mcp login` once.');
   }
-  if (stored.clientId !== client.clientId) throw new Error('Signed in with another OAuth client. Run `npx marksync-mcp login` again.');
+  if (stored.clientId !== client.clientId) throw new Error('Signed in with another OAuth client. Run `npx markunify-mcp login` again.');
   const tokens = await tokenRequest(client, { refresh_token: stored.refreshToken, grant_type: 'refresh_token' });
   cached = { token: tokens.access_token, expiresAt: Date.now() + tokens.expires_in * 1000 };
   return cached.token;

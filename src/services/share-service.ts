@@ -15,9 +15,9 @@ import { afterSyncHooks, describeError, exclusive, localBookmarks, runSync } fro
 
 /**
  * Shared folders: a folder synced with other Google accounts through its own
- * file in the owner's Drive (`Marksync/shared/shared-<id>.json`), shared with
- * Drive permissions; there is no Marksync server. Locally a shared folder
- * lives in the "Marksync Shared" folder, which the personal sync leaves out,
+ * file in the owner's Drive (`Markunify/shared/shared-<id>.json`), shared with
+ * Drive permissions; there is no Markunify server. Locally a shared folder
+ * lives in the "Markunify Shared" folder, which the personal sync leaves out,
  * and the ordinary sync engine syncs it through a view that shows only that
  * folder (sync/scoped-bookmarks.ts). Editors' changes reach everyone; a
  * viewer's own changes are put back at every sync. The mass-delete guard
@@ -25,7 +25,7 @@ import { afterSyncHooks, describeError, exclusive, localBookmarks, runSync } fro
  * other members could not read them); Settings says so.
  */
 
-export const SHARED_KIND = 'marksync-shared';
+export const SHARED_KIND = 'markunify-shared';
 const SHARED_DRIVE_FOLDER = 'shared';
 
 /** The invitation link, through the web viewer's join page (Google's file picker gives the access). */
@@ -64,7 +64,7 @@ function update(change: (s: SharesStore) => SharesStore): Promise<SharesStore> {
 const patchShare = (fileId: string, patch: Partial<ShareEntry>) =>
   update((s) => ({ ...s, shares: s.shares.map((x) => (x.fileId === fileId ? { ...x, ...patch } : x)) }));
 
-/** The local "Marksync Shared" folder (under Other bookmarks), created on first use. */
+/** The local "Markunify Shared" folder (under Other bookmarks), created on first use. */
 async function container(): Promise<string> {
   const api = localBookmarks();
   const { containerId } = await sharesItem.getValue();
@@ -226,7 +226,7 @@ export async function invite(fileId: string, emails: string[], role: 'writer' | 
 }
 
 /**
- * Shares a folder of this browser: it moves into "Marksync Shared", gets its
+ * Shares a folder of this browser: it moves into "Markunify Shared", gets its
  * own file in Drive, and leaves the personal sync (so it disappears from
  * this account's other browsers until they join it too).
  */
@@ -259,7 +259,7 @@ export async function createShare(folderId: string, emails: string[], role: 'wri
   return (await listShares()).find((s) => s.fileId === file.id)!;
 }
 
-/** Joins a folder someone shared (after their invitation link gave Marksync access to it). */
+/** Joins a folder someone shared (after their invitation link gave Markunify access to it). */
 export async function joinShare(code: string): Promise<ShareView> {
   const fileId = parseShareCode(code);
   if (!fileId) throw new Error(t('shareBadCode'));
@@ -272,7 +272,7 @@ export async function joinShare(code: string): Promise<ShareView> {
     if (err instanceof DriveError && (err.status === 403 || err.status === 404)) throw new Error(t('shareNoAccess'));
     throw err;
   }
-  if (access.appProperties.kind !== SHARED_KIND) throw new Error(t('shareNotMarksync'));
+  if (access.appProperties.kind !== SHARED_KIND) throw new Error(t('shareNotMarkunify'));
   const name = (access.appProperties.name || t('sharedFolderDefault')).slice(0, 100);
   const local = await localBookmarks().create({ parentId: await container(), title: name });
   const entry: ShareEntry = {

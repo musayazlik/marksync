@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Marksync"
+    "message": "Markunify"
   },
   "extDescription": {
     "message": "Yer imlerinizi Chrome, Brave, Edge ve Firefox'ta aynı tutar; yedekleri kendi Google Drive'ınızda saklar."
@@ -12,10 +12,10 @@
     "message": "Yedekler ve ayarlar"
   },
   "popupIntro": {
-    "message": "Yer imlerinizi Marksync kurulu her tarayıcıda aynı tutmak için Google hesabınızı bağlayın."
+    "message": "Yer imlerinizi Markunify kurulu her tarayıcıda aynı tutmak için Google hesabınızı bağlayın."
   },
   "privacyNote": {
-    "message": "Yer imleri yalnızca kendi Google Drive'ınızdaki Marksync klasöründe saklanır. Marksync oradaki başka hiçbir dosyayı göremez."
+    "message": "Yer imleri yalnızca kendi Google Drive'ınızdaki Markunify klasöründe saklanır. Markunify oradaki başka hiçbir dosyayı göremez."
   },
   "connectDrive": {
     "message": "Google Drive'ı bağla"
@@ -90,7 +90,7 @@
     "message": "{2} yer iminin {1} tanesi bu tarayıcıda kaldırıldı. Yanlışlıkla her yerden silinmesinler diye eşitleme duraklatıldı."
   },
   "errNetwork": {
-    "message": "Google Drive'a ulaşılamadı. Marksync yeniden deneyecek."
+    "message": "Google Drive'a ulaşılamadı. Markunify yeniden deneyecek."
   },
   "badgePaused": {
     "message": "eşitleme duraklatıldı, karar vermek için açın"
@@ -108,7 +108,7 @@
     "message": "{1} sa önce"
   },
   "optionsTitle": {
-    "message": "Marksync ayarları"
+    "message": "Markunify ayarları"
   },
   "version": {
     "message": "Sürüm {1}"
@@ -117,10 +117,10 @@
     "message": "Bu sürümdeki yenilikler"
   },
   "welcomeHeading": {
-    "message": "Marksync'e hoş geldiniz"
+    "message": "Markunify'a hoş geldiniz"
   },
   "welcomeConnect": {
-    "message": "Başlamak için aşağıdan Google hesabınızı bağlayın. Marksync'i kurduğunuz her tarayıcıda aynı Google hesabıyla aynısını yapın."
+    "message": "Başlamak için aşağıdan Google hesabınızı bağlayın. Markunify'ı kurduğunuz her tarayıcıda aynı Google hesabıyla aynısını yapın."
   },
   "welcomeNoDuplicates": {
     "message": "Birden fazla tarayıcıda zaten bulunan yer imleri eşleştirilir, kopyalanmaz."
@@ -138,7 +138,7 @@
     "message": "Dil"
   },
   "languageHelp": {
-    "message": "Marksync'in bu tarayıcıdaki dili. Eklentinin tarayıcı listesindeki adı tarayıcının dilini izler."
+    "message": "Markunify'ın bu tarayıcıdaki dili. Eklentinin tarayıcı listesindeki adı tarayıcının dilini izler."
   },
   "languageAuto": {
     "message": "Tarayıcı dili"
@@ -240,7 +240,7 @@
     "message": "Bu yedek Google Drive'dan silinsin mi?"
   },
   "confirmDisconnect": {
-    "message": "Bu tarayıcıda eşitleme durdurulsun mu? Yer imleriniz, Drive dosyalarınız ve bağlı diğer tarayıcılarınız olduğu gibi kalır.\n\nMarksync'in Google hesabınıza erişimini tüm tarayıcılarda kaldırmak için myaccount.google.com/permissions adresini ziyaret edin."
+    "message": "Bu tarayıcıda eşitleme durdurulsun mu? Yer imleriniz, Drive dosyalarınız ve bağlı diğer tarayıcılarınız olduğu gibi kalır.\n\nMarkunify'ın Google hesabınıza erişimini tüm tarayıcılarda kaldırmak için myaccount.google.com/permissions adresini ziyaret edin."
   },
   "importHeading": {
     "message": "Yer imlerini içe aktar"
@@ -258,10 +258,10 @@
     "message": "Yeni bir klasöre koy"
   },
   "importFromBrowserHeading": {
-    "message": "Marksync kurulu başka bir tarayıcıdan"
+    "message": "Markunify kurulu başka bir tarayıcıdan"
   },
   "browsersEmpty": {
-    "message": "Henüz başka tarayıcı yok. Orada Marksync'i kurup aynı Google hesabını bağlayın. O tarayıcıda eşitleme kapalı olsa bile çalışır."
+    "message": "Henüz başka tarayıcı yok. Orada Markunify'ı kurup aynı Google hesabını bağlayın. O tarayıcıda eşitleme kapalı olsa bile çalışır."
   },
   "browsersOffline": {
     "message": "Diğer tarayıcılarınızı görmek için Google hesabınızı bağlayın."
@@ -270,7 +270,7 @@
     "message": "HTML dosyasından"
   },
   "importFileHelp": {
-    "message": "Marksync olmayan tarayıcılar için. Önce dosyayı orada dışa aktarın:"
+    "message": "Markunify olmayan tarayıcılar için. Önce dosyayı orada dışa aktarın:"
   },
   "importFileChromium": {
     "message": "Chrome, Brave, Edge: Yer işareti yöneticisi → ⋮ → Yer işaretlerini dışa aktar."
@@ -363,13 +363,13 @@
     "message": "Google farklı bir hesap döndürdü ({1}). Devam etmek için yeniden bağlanın."
   },
   "errNewerSyncFile": {
-    "message": "Google Drive'daki eşitleme dosyası daha yeni bir Marksync sürümüyle yazılmış. Eklentiyi güncelleyin."
+    "message": "Google Drive'daki eşitleme dosyası daha yeni bir Markunify sürümüyle yazılmış. Eklentiyi güncelleyin."
   },
   "errNotBackup": {
-    "message": "Bu dosya bir Marksync yedeği değil."
+    "message": "Bu dosya bir Markunify yedeği değil."
   },
   "errNotSnapshot": {
-    "message": "Bu dosya bir Marksync tarayıcı kopyası değil."
+    "message": "Bu dosya bir Markunify tarayıcı kopyası değil."
   },
   "errNothingToImport": {
     "message": "İçe aktarılacak yer imi bulunamadı."
@@ -396,7 +396,7 @@
     "message": "Claude (Anthropic API anahtarı)"
   },
   "aiProviderHelpAnthropic": {
-    "message": "Claude doğrudan Anthropic'ten, web araştırmasıyla. Anthropic API anahtarıyla kullandıkça ödenir. Claude Pro veya Max planı buraya bağlanamaz (Anthropic izin vermiyor); onu bunun yerine Marksync MCP sunucusu üzerinden kullanın."
+    "message": "Claude doğrudan Anthropic'ten, web araştırmasıyla. Anthropic API anahtarıyla kullandıkça ödenir. Claude Pro veya Max planı buraya bağlanamaz (Anthropic izin vermiyor); onu bunun yerine Markunify MCP sunucusu üzerinden kullanın."
   },
   "aiPrivacyAnthropic": {
     "message": "Yalnızca bu açıkken: yer iminin başlığı, \"?\" işaretinden sonraki kısmı olmadan adresi ve klasörlerinizin adları Anthropic'e ve seçtiğiniz Claude modeline gönderilir. Web araştırması açıksa Claude bu adresi de açar ve gerekirse web'de arama yapar. Diğer tarayıcılar, orada da açmadığınız sürece hiçbir şey göndermez."
@@ -435,7 +435,7 @@
     "message": "Bu bir Claude model kimliği değil (örneğin claude-opus-5-5)."
   },
   "aiPermissionMissingAnthropic": {
-    "message": "Marksync'in api.anthropic.com ile iletişim kurma izni yok. İzin vermek için anahtarı yeniden kaydedin."
+    "message": "Markunify'ın api.anthropic.com ile iletişim kurma izni yok. İzin vermek için anahtarı yeniden kaydedin."
   },
   "semNoAnthropic": {
     "message": "Anthropic API anlama göre arama için embedding üretmez. Ayrıca bir OpenRouter anahtarı kaydedin (yalnızca bunun için kullanılır) ya da yukarıdan kendi sunucunuzu seçin."
@@ -519,7 +519,7 @@
     "message": "Önce yapay zekâ ile düzenlemeyi açın, gelen kutusu klasörünü seçin ve yapay zekâ sağlayıcısının kurulumunu tamamlayın."
   },
   "aiPermissionMissing": {
-    "message": "Marksync'in openrouter.ai ile bağlantı kurma izni yok. İzin vermek için düzenlemeyi kapatıp yeniden açın."
+    "message": "Markunify'ın openrouter.ai ile bağlantı kurma izni yok. İzin vermek için düzenlemeyi kapatıp yeniden açın."
   },
   "aiPermissionDenied": {
     "message": "Yapay zekâ ile düzenleme için openrouter.ai ile bağlantı izni gerekiyor."
@@ -708,10 +708,10 @@
     "message": "Eklenme: {1}"
   },
   "dupConfirm": {
-    "message": "{1} yer imi kaldırılsın mı? Marksync ile eşitlenen tüm tarayıcılardan kaldırılırlar. Önce Google Drive'a bir yedek kaydedilir."
+    "message": "{1} yer imi kaldırılsın mı? Markunify ile eşitlenen tüm tarayıcılardan kaldırılırlar. Önce Google Drive'a bir yedek kaydedilir."
   },
   "dupConfirmNoBackup": {
-    "message": "{1} yer imi bu tarayıcıdan kaldırılsın mı? Marksync Google Drive'a bağlı değil, bu yüzden önce yedek alınamaz."
+    "message": "{1} yer imi bu tarayıcıdan kaldırılsın mı? Markunify Google Drive'a bağlı değil, bu yüzden önce yedek alınamaz."
   },
   "dupDone_one": {
     "message": "1 yer imi kaldırıldı."
@@ -750,7 +750,7 @@
     "message": "Bağlantıları denetle"
   },
   "linkStartText": {
-    "message": "Marksync her yer iminin adresini arka planda, birkaçını aynı anda açar; kaybolmuş, taşınmış ya da net yanıt vermemiş olanları listeler. Siz bir düzeltme seçene kadar hiçbir şey değişmez."
+    "message": "Markunify her yer iminin adresini arka planda, birkaçını aynı anda açar; kaybolmuş, taşınmış ya da net yanıt vermemiş olanları listeler. Siz bir düzeltme seçene kadar hiçbir şey değişmez."
   },
   "linkHintSignIn": {
     "message": "Sayfalar çerezleriniz olmadan açılır; oturum açmanızı gerektiren bir sayfa yok gibi görünebilir. Kaldırmadan önce açıp bakın."
@@ -888,7 +888,7 @@
     "message": "{1} yer iminin hepsini güncelle"
   },
   "linkConfirmRemoveAll": {
-    "message": "Sayfası kaybolmuş {1} yer imi kaldırılsın mı? Tüm tarayıcılardan kaldırılırlar. Marksync bağlıysa önce Google Drive'a yedek kaydedilir."
+    "message": "Sayfası kaybolmuş {1} yer imi kaldırılsın mı? Tüm tarayıcılardan kaldırılırlar. Markunify bağlıysa önce Google Drive'a yedek kaydedilir."
   },
   "linkConfirmUpdateAll": {
     "message": "{1} yer imi, sayfalarının taşındığı yeni adreslerle güncellensin mi?"
@@ -909,7 +909,7 @@
     "message": "Bağlantıları denetlemek için tüm sitelere erişim gerekiyor."
   },
   "linkPermissionMissing": {
-    "message": "Marksync'in diğer siteleri açma izni yok. İzin vermek için denetimi bağlantı denetimi sayfasından başlatın."
+    "message": "Markunify'ın diğer siteleri açma izni yok. İzin vermek için denetimi bağlantı denetimi sayfasından başlatın."
   },
   "linkGone": {
     "message": "Bu yer imi artık yok."
@@ -1062,7 +1062,7 @@
     "message": "Durdu: aylık bütçe doldu."
   },
   "usageBudgetLabel": {
-    "message": "Marksync bu ay"
+    "message": "Markunify bu ay"
   },
   "usageBudgetOf": {
     "message": "{2} içinden {1}"
@@ -1299,7 +1299,7 @@
     "message": "Şifreleme açık: bu tarayıcıyı eşitlemek için Ayarlar'da parolayı girin."
   },
   "errDecrypt": {
-    "message": "Drive'daki bir dosyanın şifresi çözülemedi. Marksync dışında değiştirilmiş olabilir."
+    "message": "Drive'daki bir dosyanın şifresi çözülemedi. Markunify dışında değiştirilmiş olabilir."
   },
   "errEncryptionFile": {
     "message": "Drive'daki şifreleme ayarları (encryption.json) bozuk."
@@ -1338,7 +1338,7 @@
     "message": "Sunucu adresi"
   },
   "aiEndpointHelp": {
-    "message": "OpenAI uyumlu API'nin temel adresi; ör. Ollama için http://localhost:11434/v1, LM Studio için http://localhost:1234/v1. Marksync yalnızca bu adrese bağlanmak için izin ister."
+    "message": "OpenAI uyumlu API'nin temel adresi; ör. Ollama için http://localhost:11434/v1, LM Studio için http://localhost:1234/v1. Markunify yalnızca bu adrese bağlanmak için izin ister."
   },
   "aiEndpointNone": {
     "message": "Kayıtlı adres yok."
@@ -1350,7 +1350,7 @@
     "message": "Kayıtlı: {1}. Bu adres şifrelenmemiş (http) ve ağınızda değil: internetteki bir sunucu için https kullanın."
   },
   "aiEndpointSavedToast": {
-    "message": "Adres kaydedildi. Marksync artık {1} adresine bağlanabilir."
+    "message": "Adres kaydedildi. Markunify artık {1} adresine bağlanabilir."
   },
   "aiEndpointInvalid": {
     "message": "Kullanıcı adı, \"?\" ya da \"#\" içermeyen bir http veya https adresi girin; ör. http://localhost:11434/v1."
@@ -1422,7 +1422,7 @@
     "message": "Önce sunucunuzdaki modeli seçin."
   },
   "aiPermissionMissingHost": {
-    "message": "Marksync'in {1} adresine bağlanma izni yok. İzin vermek için adresi yeniden kaydedin."
+    "message": "Markunify'ın {1} adresine bağlanma izni yok. İzin vermek için adresi yeniden kaydedin."
   },
   "aiPermissionDeniedHost": {
     "message": "Yapay zekâ ile düzenleme için {1} adresine bağlanma izni gerekiyor."
@@ -1437,7 +1437,7 @@
     "message": "Model hata verdi ya da isteği reddetti. Ayarlar'daki model adını kontrol edin."
   },
   "aiErrPermissionEndpoint": {
-    "message": "Marksync'in bu sunucuya bağlanma izni yok. Ayarlar'da adresini yeniden kaydedin."
+    "message": "Markunify'ın bu sunucuya bağlanma izni yok. Ayarlar'da adresini yeniden kaydedin."
   },
   "aiErrNetworkEndpoint": {
     "message": "Model yanıt vermedi: sunucu çalışmıyor, erişilemiyor ya da çok yavaş."
@@ -1737,7 +1737,7 @@
     "message": "Durduruldu. Şimdiye kadarki öneriler yine de uygulanabilir."
   },
   "tidyInterrupted": {
-    "message": "Tarayıcı planlama sırasında Marksync'i durdurdu. Şimdiye kadarki öneriler yine de uygulanabilir."
+    "message": "Tarayıcı planlama sırasında Markunify'ı durdurdu. Şimdiye kadarki öneriler yine de uygulanabilir."
   },
   "tidyFailures_one": {
     "message": "1 istek başarısız oldu; önerileri eksik."
@@ -1914,7 +1914,7 @@
     "message": "Model farklı boyutta bir vektörle yanıt verdi. İndeksi silip yeniden oluşturun."
   },
   "semInterrupted": {
-    "message": "Tarayıcı indeksleme sırasında Marksync'i durdurdu. Devam etmek için indeksi güncelleyin."
+    "message": "Tarayıcı indeksleme sırasında Markunify'ı durdurdu. Devam etmek için indeksi güncelleyin."
   },
   "semNoIndex": {
     "message": "Henüz indeks yok. Ayarlar → Yapay zekâ ile düzenleme → Anlamla arama bölümünden oluşturun."
@@ -2055,7 +2055,7 @@
     "message": "Depolama"
   },
   "storageDrive": {
-    "message": "Google Drive (kendi Drive'ınız, Marksync klasörü)."
+    "message": "Google Drive (kendi Drive'ınız, Markunify klasörü)."
   },
   "storageWebdav": {
     "message": "WebDAV: {1}"
@@ -2064,7 +2064,7 @@
     "message": "Bunun yerine bir WebDAV sunucusu kullan (Nextcloud, ownCloud, NAS…)"
   },
   "webdavHelp": {
-    "message": "Marksync orada da Drive'dakiyle aynı dosyaları tutar (eşitleme dosyası, yedekler ve tarayıcı listeleriyle bir Marksync klasörü); açarsanız uçtan uca şifrelemeyle. Size ait bir klasörün WebDAV adresini kullanın; ör. Nextcloud'da https://cloud.example.org/remote.php/dav/files/KULLANICI/. Eşitlenecek her tarayıcıda aynı adres gerekir."
+    "message": "Markunify orada da Drive'dakiyle aynı dosyaları tutar (eşitleme dosyası, yedekler ve tarayıcı listeleriyle bir Markunify klasörü); açarsanız uçtan uca şifrelemeyle. Size ait bir klasörün WebDAV adresini kullanın; ör. Nextcloud'da https://cloud.example.org/remote.php/dav/files/KULLANICI/. Eşitlenecek her tarayıcıda aynı adres gerekir."
   },
   "webdavUrl": {
     "message": "WebDAV adresi"
@@ -2109,7 +2109,7 @@
     "message": "Paylaşılan klasörler"
   },
   "sharedIntro": {
-    "message": "Bir yer imi klasörünü ailenizle ya da ekibinizle paylaşın. Klasörün Google Drive'ınızda kendi eşitleme dosyası olur ve onların Google hesaplarıyla paylaşılır; onların değişiklikleri size, sizinkiler onlara ulaşır. Marksync'in sunucusu yok."
+    "message": "Bir yer imi klasörünü ailenizle ya da ekibinizle paylaşın. Klasörün Google Drive'ınızda kendi eşitleme dosyası olur ve onların Google hesaplarıyla paylaşılır; onların değişiklikleri size, sizinkiler onlara ulaşır. Markunify'ın sunucusu yok."
   },
   "sharedPrivacy": {
     "message": "Kendi yer imleriniz şifreli olsa bile paylaşılan klasörler uçtan uca şifrelenmez (diğerleri okuyamazdı). Düzenleyebilenler klasörü değiştirebilir; görüntüleyebilenler yalnızca görür."
@@ -2118,7 +2118,7 @@
     "message": "Henüz paylaşılan klasör yok."
   },
   "sharedContainer": {
-    "message": "Marksync Shared"
+    "message": "Markunify Shared"
   },
   "sharedFolderDefault": {
     "message": "Paylaşılan klasör"
@@ -2127,7 +2127,7 @@
     "message": "Bir klasörü paylaş"
   },
   "sharedCreateHelp": {
-    "message": "Klasör “Marksync Shared” içine taşınır ve kişisel eşitlemenizden çıkar: diğer tarayıcılarınızda da diğerleri gibi katılın."
+    "message": "Klasör “Markunify Shared” içine taşınır ve kişisel eşitlemenizden çıkar: diğer tarayıcılarınızda da diğerleri gibi katılın."
   },
   "sharedFolderLabel": {
     "message": "Paylaşılacak klasörü seçin"
@@ -2151,7 +2151,7 @@
     "message": "Paylaş"
   },
   "sharedConfirmCreate": {
-    "message": "“{1}” paylaşılsın mı? “Marksync Shared” içine taşınır ve kişisel eşitleme dosyanız üzerinden eşitlenmez."
+    "message": "“{1}” paylaşılsın mı? “Markunify Shared” içine taşınır ve kişisel eşitleme dosyanız üzerinden eşitlenmez."
   },
   "sharedCreated": {
     "message": "“{1}” paylaşıldı."
@@ -2160,7 +2160,7 @@
     "message": "Paylaşılan bir klasöre katıl"
   },
   "sharedJoinHelp": {
-    "message": "Önce davet e-postasındaki bağlantıyı açın (Marksync'in klasörü okumasını sağlar), sonra orada gösterilen kodu buraya yapıştırın."
+    "message": "Önce davet e-postasındaki bağlantıyı açın (Markunify'ın klasörü okumasını sağlar), sonra orada gösterilen kodu buraya yapıştırın."
   },
   "sharedCodePlaceholder": {
     "message": "Kod ya da davet bağlantısı"
@@ -2169,7 +2169,7 @@
     "message": "Katıl"
   },
   "sharedJoined": {
-    "message": "“{1}” klasörüne katıldınız: “Marksync Shared” içinde."
+    "message": "“{1}” klasörüne katıldınız: “Markunify Shared” içinde."
   },
   "sharedOwner": {
     "message": "Paylaşan: {1}"
@@ -2220,10 +2220,10 @@
     "message": "Bu bir paylaşım kodu ya da davet bağlantısı değil."
   },
   "shareNoAccess": {
-    "message": "Marksync bu paylaşılan klasörü henüz açamıyor. Önce davet bağlantısını açıp dosyayı orada seçin, sonra yeniden deneyin."
+    "message": "Markunify bu paylaşılan klasörü henüz açamıyor. Önce davet bağlantısını açıp dosyayı orada seçin, sonra yeniden deneyin."
   },
-  "shareNotMarksync": {
-    "message": "Bu dosya bir Marksync paylaşılan klasörü değil."
+  "shareNotMarkunify": {
+    "message": "Bu dosya bir Markunify paylaşılan klasörü değil."
   },
   "shareUnknown": {
     "message": "Bu paylaşılan klasör bu tarayıcıda yok."
@@ -2235,10 +2235,10 @@
     "message": "Bu paylaşılan klasöre artık erişiminiz yok."
   },
   "shareEmailMessage": {
-    "message": "“{1}” yer imi klasörünü Marksync üzerinden sizinle paylaştım. Katılmak için bu bağlantıyı açın: {2}"
+    "message": "“{1}” yer imi klasörünü Markunify üzerinden sizinle paylaştım. Katılmak için bu bağlantıyı açın: {2}"
   },
   "shareEmailMessageCode": {
-    "message": "“{1}” yer imi klasörünü Marksync üzerinden sizinle paylaştım. Marksync Ayarlar → Paylaşılan klasörler → Katıl bölümünde {2} kodunu kullanın."
+    "message": "“{1}” yer imi klasörünü Markunify üzerinden sizinle paylaştım. Markunify Ayarlar → Paylaşılan klasörler → Katıl bölümünde {2} kodunu kullanın."
   },
   "sharedNeedsViewer": {
     "message": "Paylaşım için web görüntüleyicisi gerekir (katılma sayfası, davet edilenlerin paylaşılan klasörü açmasını sağlar). Bu derlemede görüntüleyici adresi ayarlı değil."
@@ -2265,7 +2265,7 @@
     "message": "Kopyalarımı koru"
   },
   "aiPlanHint": {
-    "message": "Claude veya ChatGPT planınız mı var? Yer imlerinizi onunla da düzenleyip adlandırabilirsiniz: Claude Desktop, Claude Code veya Codex içinde, Marksync MCP sunucusu üzerinden. Değişiklikleri burada onaylarsınız."
+    "message": "Claude veya ChatGPT planınız mı var? Yer imlerinizi onunla da düzenleyip adlandırabilirsiniz: Claude Desktop, Claude Code veya Codex içinde, Markunify MCP sunucusu üzerinden. Değişiklikleri burada onaylarsınız."
   },
   "aiPlanHintLink": {
     "message": "Nasıl kurulur"
@@ -2280,7 +2280,7 @@
     "message": "Bağlantı kontrol ediliyor…"
   },
   "aiAssistantStatusNone": {
-    "message": "Henüz bağlanmadı. Claude uygulamanızda Marksync MCP sunucusunu kurun, sonra Claude’a orada söylemeniz yeterli."
+    "message": "Henüz bağlanmadı. Claude uygulamanızda Markunify MCP sunucusunu kurun, sonra Claude’a orada söylemeniz yeterli."
   },
   "aiAssistantStatusConnected": {
     "message": "Bağlı: {1}"

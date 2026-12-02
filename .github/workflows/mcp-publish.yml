@@ -1,6 +1,6 @@
 name: Publish MCP
 
-# Publishes the MCP server (mcp/, the npm package marksync-mcp) when the
+# Publishes the MCP server (mcp/, the npm package markunify-mcp) when the
 # version in mcp/package.json is not on npm yet. Bump that version to release.
 #
 # npm trusted publishing (OIDC): no npm token is stored anywhere. On npmjs.com,
@@ -53,8 +53,8 @@ jobs:
         run: |
           version=$(node -p "require('./package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          if npm view "marksync-mcp@$version" version >/dev/null 2>&1; then
-            echo "marksync-mcp $version is already on npm; nothing to publish."
+          if npm view "markunify-mcp@$version" version >/dev/null 2>&1; then
+            echo "markunify-mcp $version is already on npm; nothing to publish."
             echo "publish=false" >> "$GITHUB_OUTPUT"
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"
@@ -78,8 +78,8 @@ jobs:
       - name: Build with the project's OAuth client
         if: steps.version.outputs.publish == 'true'
         env:
-          MARKSYNC_DEFAULT_GOOGLE_CLIENT_ID: ${{ vars.MCP_GOOGLE_CLIENT_ID }}
-          MARKSYNC_DEFAULT_GOOGLE_CLIENT_SECRET: ${{ secrets.MCP_GOOGLE_CLIENT_SECRET }}
+          MARKUNIFY_DEFAULT_GOOGLE_CLIENT_ID: ${{ vars.MCP_GOOGLE_CLIENT_ID }}
+          MARKUNIFY_DEFAULT_GOOGLE_CLIENT_SECRET: ${{ secrets.MCP_GOOGLE_CLIENT_SECRET }}
         run: npm run build
       - name: Pack
         if: steps.version.outputs.publish == 'true'
@@ -112,5 +112,5 @@ jobs:
         with:
           name: mcp-package
           path: package
-      - name: Publish marksync-mcp ${{ needs.build.outputs.version }}
+      - name: Publish markunify-mcp ${{ needs.build.outputs.version }}
         run: npm publish package/*.tgz --access public --ignore-scripts

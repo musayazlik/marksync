@@ -60,8 +60,8 @@ import type { Envelope, Request } from '../shared/messages';
 import { initI18n, t } from '../shared/i18n';
 import { getSettings, patchStatus, settingsItem, statusItem } from '../shared/state';
 
-const SYNC_ALARM = 'marksync-sync';
-const BACKUP_ALARM = 'marksync-backup';
+const SYNC_ALARM = 'markunify-sync';
+const BACKUP_ALARM = 'markunify-backup';
 /** Short wait after a bookmark change, so the star dialog's follow-up edits go in one upload. */
 const EVENT_DEBOUNCE_MS = 1000;
 /** After switching to this browser: check now, and again in case the other browser is still uploading. */
@@ -94,11 +94,11 @@ export default defineBackground(() => {
       try {
         await (mode === 'check' ? syncIfRemoteChanged() : runSync());
       } catch (err) {
-        console.warn('[marksync] sync failed', err);
+        console.warn('[markunify] sync failed', err);
         return;
       }
     }
-    await publishSnapshot().catch((err) => console.warn('[marksync] snapshot upload failed', err));
+    await publishSnapshot().catch((err) => console.warn('[markunify] snapshot upload failed', err));
   }
 
   /** The user came to this browser: pull what they just added in another one. */
@@ -134,7 +134,7 @@ export default defineBackground(() => {
   /** Keeps the toolbar icon's badge and tooltip in step with the sync status. */
   async function refreshBadge() {
     const [status, settings] = await Promise.all([statusItem.getValue(), getSettings()]);
-    await updateBadge(status, settings).catch((err) => console.warn('[marksync] badge update failed', err));
+    await updateBadge(status, settings).catch((err) => console.warn('[markunify] badge update failed', err));
   }
   statusItem.watch(() => void refreshBadge());
   settingsItem.watch(() => void refreshBadge());
@@ -142,10 +142,10 @@ export default defineBackground(() => {
   // folder names, notifications) follow it once it is loaded.
   void initI18n(() => void refreshBadge()).then(() => refreshBadge());
   // Every start of the service worker: a bulk sorting run that was cut off carries on.
-  void resumeBulk().catch((err) => console.warn('[marksync] bulk sorting could not resume', err));
-  void resumeTidy().catch((err) => console.warn('[marksync] tidy-up could not resume', err));
-  void resumeNaming().catch((err) => console.warn('[marksync] naming could not resume', err));
-  void resumeIndex().catch((err) => console.warn('[marksync] indexing could not resume', err));
+  void resumeBulk().catch((err) => console.warn('[markunify] bulk sorting could not resume', err));
+  void resumeTidy().catch((err) => console.warn('[markunify] tidy-up could not resume', err));
+  void resumeNaming().catch((err) => console.warn('[markunify] naming could not resume', err));
+  void resumeIndex().catch((err) => console.warn('[markunify] indexing could not resume', err));
   browser.runtime.onStartup.addListener(() => {
     void scheduleAlarms();
     void syncAndPublish();
@@ -156,7 +156,7 @@ export default defineBackground(() => {
     if (alarm.name === BACKUP_ALARM) {
       const status = await statusItem.getValue();
       if (!status.connected) return;
-      await backupIfDue(status.lastBackupAt).catch((err) => console.warn('[marksync] backup failed', err));
+      await backupIfDue(status.lastBackupAt).catch((err) => console.warn('[markunify] backup failed', err));
     }
   });
 
@@ -173,10 +173,10 @@ export default defineBackground(() => {
   // sync or an import writes (see services/sorter-service.ts).
   const local = () => !isApplying() && !browserImporting;
   browser.bookmarks.onCreated.addListener((id, node) => {
-    if (local()) void onBookmarkCreated(id, node).catch((err) => console.warn('[marksync] AI sorting', err));
+    if (local()) void onBookmarkCreated(id, node).catch((err) => console.warn('[markunify] AI sorting', err));
   });
   browser.bookmarks.onMoved.addListener((id, info) => {
-    if (local()) void onBookmarkMoved(id, info).catch((err) => console.warn('[marksync] AI sorting', err));
+    if (local()) void onBookmarkMoved(id, info).catch((err) => console.warn('[markunify] AI sorting', err));
   });
   browser.bookmarks.onChanged.addListener((id) => onBookmarkChanged(id));
   browser.bookmarks.onRemoved.addListener((id) => onBookmarkRemoved(id));

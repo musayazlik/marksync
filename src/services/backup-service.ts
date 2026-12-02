@@ -37,10 +37,10 @@ export async function createBackup(reason: BackupFile['reason'], opts: { protect
   const source = await deviceLabel();
   const createdAt = Date.now();
   const count = liveRecords(records).length;
-  const backup: BackupFile = { schema: 1, kind: 'marksync-backup', createdAt, source, reason, count, records };
+  const backup: BackupFile = { schema: 1, kind: 'markunify-backup', createdAt, source, reason, count, records };
   const stamp = new Date(createdAt).toISOString().replace(/[:.]/g, '-');
   const file = await withFolders(drive, (f) =>
-    drive.createJson(`marksync-backup-${stamp}-${slug(source)}.json`, f.backupsFolderId, backup, {
+    drive.createJson(`markunify-backup-${stamp}-${slug(source)}.json`, f.backupsFolderId, backup, {
       count: String(count),
       source,
       reason,
@@ -106,7 +106,7 @@ export async function loadBackup(id: string): Promise<{ records: RecordMap; crea
   const drive = driveClient();
   await assertInFolder(drive, id, 'backups');
   const backup = await drive.downloadJson<BackupFile>(id);
-  if (typeof backup !== 'object' || backup === null || backup.kind !== 'marksync-backup' || backup.schema !== 1) {
+  if (typeof backup !== 'object' || backup === null || backup.kind !== 'markunify-backup' || backup.schema !== 1) {
     throw new Error(t('errNotBackup'));
   }
   const { records } = sanitizeRemoteRecords(backup.records, Date.now());

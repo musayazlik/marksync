@@ -1,14 +1,14 @@
 import { StdioServerTransport } from '@modelcontextprotocol/server/stdio';
-import { MarksyncDrive } from './drive';
+import { MarkunifyDrive } from './drive';
 import { accessToken, clientFromEnv, forgetAccessToken, login, logout } from './google';
 import { createServer } from './server';
 
 /**
- * marksync-mcp: an MCP server over the bookmarks Marksync keeps in Google Drive.
+ * markunify-mcp: an MCP server over the bookmarks Markunify keeps in Google Drive.
  *
- *   marksync-mcp login    sign in with Google once (opens the browser)
- *   marksync-mcp logout   forget the stored sign-in
- *   marksync-mcp          run the server on stdio (what an MCP client starts)
+ *   markunify-mcp login    sign in with Google once (opens the browser)
+ *   markunify-mcp logout   forget the stored sign-in
+ *   markunify-mcp          run the server on stdio (what an MCP client starts)
  *
  * stdout belongs to the MCP protocol; messages go to stderr.
  */
@@ -31,7 +31,7 @@ async function main() {
   const client = clientFromEnv();
   if (command === 'login') {
     await login(client, log);
-    log('Signed in. Add marksync-mcp to your MCP client (see the README).');
+    log('Signed in. Add markunify-mcp to your MCP client (see the README).');
     return;
   }
   if (command && command !== 'serve') {
@@ -39,10 +39,10 @@ async function main() {
     process.exitCode = 2;
     return;
   }
-  const drive = new MarksyncDrive(
+  const drive = new MarkunifyDrive(
     () => accessToken(client),
     async () => forgetAccessToken(),
-    process.env.MARKSYNC_PASSPHRASE || undefined,
+    process.env.MARKUNIFY_PASSPHRASE || undefined,
   );
   const server = createServer(drive, version);
   await server.connect(new StdioServerTransport());

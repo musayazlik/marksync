@@ -11,7 +11,7 @@ import { tagsByLocalId } from '../src/services/tags-service';
 import { applyTidyProposals } from '../src/services/tidy-service';
 import { aiTidyItem, statusItem, syncStateItem, tokenItem } from '../src/shared/state';
 import { applyTidy, undoTidy } from '../src/sync/tidy';
-import { MarksyncDrive } from '../mcp/src/drive';
+import { MarkunifyDrive } from '../mcp/src/drive';
 import { resolveClient } from '../mcp/src/client';
 import { decodeEntities, extractPage, isPublicIp, pageCharset } from '../mcp/src/page-text';
 import { Library } from '../src/core/library';
@@ -143,11 +143,11 @@ describe('from the MCP server to the extension', () => {
     await syncStateItem.setValue({ mapping: Object.fromEntries(Object.entries(local).map(([rid, lid]) => [lid, rid])), mirror: records, keep: [] });
   });
 
-  const mcpDrive = (passphrase?: string) => new MarksyncDrive(async () => 'token', async () => undefined, passphrase);
+  const mcpDrive = (passphrase?: string) => new MarkunifyDrive(async () => 'token', async () => undefined, passphrase);
 
   async function writeDrive(encryptWith?: string) {
     const client = new DriveClient(async () => 'token', async () => undefined);
-    const folder = await client.ensureFolder('Marksync');
+    const folder = await client.ensureFolder('Markunify');
     const state = { schema: 2, records, updatedAt: 1, updatedBy: 'Test' };
     if (!encryptWith) {
       await client.createJson('sync-state.json', folder, state);
@@ -184,7 +184,7 @@ describe('from the MCP server to the extension', () => {
 
   it('needs the passphrase when encryption is on, and writes proposals encrypted', async () => {
     await writeDrive('mavi kedi bulut ucuyor');
-    await expect(mcpDrive().library()).rejects.toThrow('MARKSYNC_PASSPHRASE');
+    await expect(mcpDrive().library()).rejects.toThrow('MARKUNIFY_PASSPHRASE');
     await expect(mcpDrive('wrong passphrase!!').library()).rejects.toThrow();
     const mcp = mcpDrive('mavi kedi bulut ucuyor');
     const lib = await mcp.library();
@@ -192,7 +192,7 @@ describe('from the MCP server to the extension', () => {
     await mcp.addProposals(ok);
     const stored = drive.files.get(drive.byName('proposals.json')[0]!.id)!.content;
     expect(stored).not.toContain('Recipes');
-    expect(stored).toContain('marksyncEncrypted');
+    expect(stored).toContain('markunifyEncrypted');
   });
 
   it('keeps proposals in Drive while a tidy-up review is open', async () => {
@@ -210,7 +210,7 @@ describe('from the MCP server to the extension', () => {
     expect(await assistantStatus()).toEqual({ apps: [] });
 
     const client = new DriveClient(async () => 'token', async () => undefined);
-    const folder = await client.ensureFolder('Marksync');
+    const folder = await client.ensureFolder('Markunify');
     const now = Date.now();
     const file = touchAssistant(
       touchAssistant([], { name: 'codex-mcp-client' }, now - 5 * 60_000).clients,
@@ -241,7 +241,7 @@ describe('from the MCP server to the extension', () => {
     expect((await tagsByLocalId())[local.pasta!]).toEqual(['recipe', 'italian']);
   });
 
-  it('notes in Drive which assistant app used Marksync', async () => {
+  it('notes in Drive which assistant app used Markunify', async () => {
     await writeDrive();
     const mcp = mcpDrive();
     await mcp.touchAssistant({ name: 'claude-ai', version: '1.9.0' });
@@ -301,7 +301,7 @@ describe('which assistant apps are connected', () => {
       { name: 'claude-ai', version: '2.0', lastSeen: 300 },
       { name: 'claude-code', lastSeen: 200 },
     ]);
-    expect(readAssistantFile({ schema: 1, kind: 'marksync-assistant', clients: [{ name: '', lastSeen: 1 }, { name: 'x' }, 'nope'] })).toEqual([]);
+    expect(readAssistantFile({ schema: 1, kind: 'markunify-assistant', clients: [{ name: '', lastSeen: 1 }, { name: 'x' }, 'nope'] })).toEqual([]);
     expect(readAssistantFile({ kind: 'other' })).toEqual([]);
   });
 
@@ -337,14 +337,14 @@ describe('the MCP server OAuth client', () => {
     expect(resolveClient({}, built)).toEqual(built);
   });
 
-  it('uses MARKSYNC_GOOGLE_CLIENT_ID instead, and never sends the built-in secret with it', () => {
-    expect(resolveClient({ MARKSYNC_GOOGLE_CLIENT_ID: 'fork.apps.googleusercontent.com' }, built)).toEqual({ clientId: 'fork.apps.googleusercontent.com' });
+  it('uses MARKUNIFY_GOOGLE_CLIENT_ID instead, and never sends the built-in secret with it', () => {
+    expect(resolveClient({ MARKUNIFY_GOOGLE_CLIENT_ID: 'fork.apps.googleusercontent.com' }, built)).toEqual({ clientId: 'fork.apps.googleusercontent.com' });
     expect(
-      resolveClient({ MARKSYNC_GOOGLE_CLIENT_ID: ' fork ', MARKSYNC_GOOGLE_CLIENT_SECRET: ' s ' }, built),
+      resolveClient({ MARKUNIFY_GOOGLE_CLIENT_ID: ' fork ', MARKUNIFY_GOOGLE_CLIENT_SECRET: ' s ' }, built),
     ).toEqual({ clientId: 'fork', clientSecret: 's' });
   });
 
   it('asks for a client when the build has none', () => {
-    expect(() => resolveClient({}, { clientId: '', clientSecret: '' })).toThrow(/MARKSYNC_GOOGLE_CLIENT_ID/);
+    expect(() => resolveClient({}, { clientId: '', clientSecret: '' })).toThrow(/MARKUNIFY_GOOGLE_CLIENT_ID/);
   });
 });

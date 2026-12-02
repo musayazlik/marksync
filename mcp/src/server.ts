@@ -2,7 +2,7 @@ import { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import { nameBookmarksPrompt, SERVER_INSTRUCTIONS, sortBookmarksPrompt } from '../../src/core/assistant-prompts';
 import { ASSISTANT_BEAT_MS } from '../../src/core/assistant-status';
-import type { MarksyncDrive } from './drive';
+import type { MarkunifyDrive } from './drive';
 import { readPage } from './page';
 
 /**
@@ -21,10 +21,10 @@ const fail = (err: unknown) => ({
   isError: true,
 });
 
-export function createServer(drive: MarksyncDrive, version: string): McpServer {
-  const server = new McpServer({ name: 'marksync', version }, { instructions: SERVER_INSTRUCTIONS });
+export function createServer(drive: MarkunifyDrive, version: string): McpServer {
+  const server = new McpServer({ name: 'markunify', version }, { instructions: SERVER_INSTRUCTIONS });
 
-  // Notes in Drive which app uses Marksync (at most every few minutes), so the
+  // Notes in Drive which app uses Markunify (at most every few minutes), so the
   // extension's Settings can show the assistant is connected.
   let lastBeat = 0;
   const seen = () => {
@@ -42,7 +42,7 @@ export function createServer(drive: MarksyncDrive, version: string): McpServer {
     'search_bookmarks',
     {
       description:
-        "Search the user's bookmarks (synced by Marksync across their browsers) by words in the title, address, folder or tags. A word starting with # filters by tag. Returns ids, titles, addresses, folders and tags.",
+        "Search the user's bookmarks (synced by Markunify across their browsers) by words in the title, address, folder or tags. A word starting with # filters by tag. Returns ids, titles, addresses, folders and tags.",
       inputSchema: z.object({
         query: z.string().min(1).max(200).describe('Words to look for, e.g. "postgres docs" or "#recipe pasta".'),
         limit: z.number().int().min(1).max(100).optional().describe('Results at most (default 20).'),
@@ -191,7 +191,7 @@ export function createServer(drive: MarksyncDrive, version: string): McpServer {
     'propose_changes',
     {
       description:
-        "Propose changes to the user's bookmarks: move a bookmark or folder (sorting), retitle a bookmark (naming), rename a folder, or merge one folder into another. A move or a retitle of a bookmark can carry 1-3 tags. Nothing changes now: the proposals wait until the user opens Marksync's Settings, where they review, edit and approve each one (and can undo it later). Use ids from the other tools.",
+        "Propose changes to the user's bookmarks: move a bookmark or folder (sorting), retitle a bookmark (naming), rename a folder, or merge one folder into another. A move or a retitle of a bookmark can carry 1-3 tags. Nothing changes now: the proposals wait until the user opens Markunify's Settings, where they review, edit and approve each one (and can undo it later). Use ids from the other tools.",
       inputSchema: z.object({
         changes: z.array(change).min(1).max(200),
         assistant: z.string().max(60).optional().describe('Your name, shown to the user next to the proposals (e.g. "Claude").'),
@@ -207,7 +207,7 @@ export function createServer(drive: MarksyncDrive, version: string): McpServer {
           saved: ok.length,
           refused,
           waiting,
-          next: ok.length ? 'The user sees the proposals the next time they open Marksync Settings, and approves them there.' : 'Nothing was saved.',
+          next: ok.length ? 'The user sees the proposals the next time they open Markunify Settings, and approves them there.' : 'Nothing was saved.',
         });
       } catch (err) {
         return fail(err);
@@ -220,7 +220,7 @@ export function createServer(drive: MarksyncDrive, version: string): McpServer {
     'sort_bookmarks',
     {
       title: 'Sort bookmarks into folders',
-      description: 'Sort the bookmarks of one folder (e.g. your Inbox) into the right folders, with tags. You approve the moves in Marksync.',
+      description: 'Sort the bookmarks of one folder (e.g. your Inbox) into the right folders, with tags. You approve the moves in Markunify.',
       argsSchema: z.object({
         folder: z.string().optional().describe('The folder to sort, e.g. "Inbox" or "Bookmarks bar / Inbox".'),
         language: z.string().optional().describe('Language for the reasons, e.g. "tr" or "en". Default: the language you write in.'),
@@ -235,7 +235,7 @@ export function createServer(drive: MarksyncDrive, version: string): McpServer {
     'name_bookmarks',
     {
       title: 'Give bookmarks clear titles',
-      description: 'Give the bookmarks of some folders clear, descriptive titles. You review and edit them in Marksync before they are applied.',
+      description: 'Give the bookmarks of some folders clear, descriptive titles. You review and edit them in Markunify before they are applied.',
       argsSchema: z.object({
         folders: z.string().optional().describe('The folders, e.g. "Bookmarks bar / Dev, Recipes".'),
         language: z.string().optional().describe('Language for the titles, e.g. "tr" or "en". Default: the language of each current title.'),

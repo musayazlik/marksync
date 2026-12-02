@@ -16,12 +16,12 @@ let tail: Promise<unknown> = Promise.resolve();
 let queuedSync: Promise<SyncResult> | null = null;
 let ignoreEventsUntil = 0;
 
-/** True while (or just after) Marksync writes bookmarks, so its own events are ignored. */
+/** True while (or just after) Markunify writes bookmarks, so its own events are ignored. */
 /** Run after every successful sync (shared folders register here, to avoid an import cycle). */
 export const afterSyncHooks: (() => Promise<unknown> | void)[] = [];
 
 /**
- * Folders the personal sync leaves out: the "Marksync Shared" container and
+ * Folders the personal sync leaves out: the "Markunify Shared" container and
  * every shared folder, wherever the user moved it.
  */
 export async function sharedContainer(): Promise<string[]> {
@@ -129,8 +129,8 @@ async function doSync(opts: SyncOptions): Promise<SyncResult> {
       error: undefined,
     });
     // Tags are a separate file: merged after the bookmarks, never blocking them.
-    void syncTags().catch((err) => console.warn('[marksync] tags sync failed', err));
-    for (const hook of afterSyncHooks) void Promise.resolve().then(hook).catch((err) => console.warn('[marksync] after-sync task failed', err));
+    void syncTags().catch((err) => console.warn('[markunify] tags sync failed', err));
+    for (const hook of afterSyncHooks) void Promise.resolve().then(hook).catch((err) => console.warn('[markunify] after-sync task failed', err));
     return result;
   } catch (err) {
     await patchStatus({ syncing: false, error: describeError(err) });

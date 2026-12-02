@@ -206,7 +206,7 @@ function mergeIndex(model: string, dims: number, parts: (SemanticIndexFile | und
       if (!items[id] || (items[id]!.h !== want && e.h === want)) items[id] = e;
     }
   }
-  return { schema: 1, kind: 'marksync-semantic', model, dims, items, updatedAt: Date.now() };
+  return { schema: 1, kind: 'markunify-semantic', model, dims, items, updatedAt: Date.now() };
 }
 
 // ---------- indexing ----------
@@ -250,7 +250,7 @@ export async function buildIndex(): Promise<void> {
         await semanticJobItem.setValue({ ...job });
       }
       await semanticIndexItem.setValue(index);
-      await uploadIndex(index).catch((err) => console.warn('[marksync] semantic index upload failed', err));
+      await uploadIndex(index).catch((err) => console.warn('[markunify] semantic index upload failed', err));
       const last = await semanticJobItem.getValue();
       await semanticJobItem.setValue({ ...job, state: last?.state === 'stopped' ? 'stopped' : 'done' });
     } catch (err) {

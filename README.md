@@ -1,29 +1,29 @@
-<img src="docs/logo.svg" alt="" width="72" height="72">
+<img src="docs/logo.png" alt="" width="72" height="72">
 
-# Marksync
+# Markunify
 
-[![CI](https://github.com/musayazlik/marksync/actions/workflows/ci.yml/badge.svg)](https://github.com/musayazlik/marksync/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/musayazlik/marksync)](https://github.com/musayazlik/marksync/releases)
+[![CI](https://github.com/musayazlik/markunify/actions/workflows/ci.yml/badge.svg)](https://github.com/musayazlik/markunify/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/musayazlik/markunify)](https://github.com/musayazlik/markunify/releases)
 
 Open-source bookmark sync for **Chrome, Brave, Edge and Firefox**, with
 backups in **your own Google Drive**.
 
 Add a bookmark in Brave, open Firefox, and it is there, in the same folder
 and position. No account on a third-party server: everything is stored in a
-`Marksync` folder in your Google Drive, and the extension cannot see any
+`Markunify` folder in your Google Drive, and the extension cannot see any
 other file there.
 
 [Türkçe](README.tr.md)
 
-![Two browser windows showing matching bookmarks connected through cloud storage](docs/images/marksync-cover.jpg)
+![Two browser windows showing matching bookmarks connected through cloud storage](docs/images/markunify-cover.jpg)
 
 ## Screenshots
 
 ### Search bookmarks by tag
 
-Open Marksync from the browser toolbar and type `#css` to find bookmarks with that tag.
+Open Markunify from the browser toolbar and type `#css` to find bookmarks with that tag.
 
-<img src="docs/images/bookmark-search-en.png" alt="Marksync popup showing four bookmarks tagged css, with their folder paths and tags" width="340">
+<img src="docs/images/bookmark-search-en.png" alt="Markunify popup showing four bookmarks tagged css, with their folder paths and tags" width="340">
 
 ### Review changes and restore a bookmark
 
@@ -42,12 +42,12 @@ In **Settings**, open **History** next to the backup you want to compare. Select
 - Shared folders with family or a team: one folder synced with other Google accounts through its own Drive file; editors and viewers follow Drive's permissions
 - Your own server instead of Google Drive: any WebDAV server (Nextcloud, ownCloud, a NAS) holds the same files, with the same encryption and conflict-safe writes
 - Your bookmarks on any phone: a read-only web app (installable, works on iOS Safari and Android) that reads your Drive directly, with search, tags and encryption support ([viewer/](viewer/))
-- AI assistants: the `marksync-mcp` server lets Claude, Codex, Cursor and other MCP clients search your bookmarks, sort an inbox folder and give bookmarks clear titles, with your own Claude or ChatGPT plan instead of an OpenRouter key; you approve every change in Marksync ([mcp/](mcp/))
+- AI assistants: the `markunify-mcp` server lets Claude, Codex, Cursor and other MCP clients search your bookmarks, sort an inbox folder and give bookmarks clear titles, with your own Claude or ChatGPT plan instead of an OpenRouter key; you approve every change in Markunify ([mcp/](mcp/))
 - Search by meaning: find bookmarks by what they are about, even when no word matches (opt-in, embeddings on OpenRouter or your own server, index shared through Drive)
 - Rediscover: once a day or a week, the popup brings back a few bookmarks you forgot (some related to what you saved lately) to open, keep, archive or delete; off by default, nothing leaves the browser
 - Tags, synced between browsers: AI sorting proposes them, you edit them in the popup, and `#tag` in the popup search filters by them
 - Version history: compare any backup with your bookmarks now (removed, moved, renamed, added, grouped by folder), bring back a single bookmark or folder, and find the backup that still had a bookmark
-- Import from another browser (with Marksync, or from any browser's HTML export), merged without duplicates or into a new folder
+- Import from another browser (with Markunify, or from any browser's HTML export), merged without duplicates or into a new folder
 - Export to a standard HTML bookmarks file
 - Interface in English, Turkish and German (follows the browser, or pick one in Settings); a badge on the toolbar icon when sync needs you
 - Duplicate finder: pages bookmarked more than once (even with http/https, a trailing slash or `utm_` parameters as the only difference); keep one copy, with a backup taken first
@@ -64,9 +64,9 @@ In **Settings**, open **History** next to the backup you want to compare. Select
 
 ## Stability
 
-Marksync 1.0 is stable. From 1.0 on, versions follow [semantic versioning](https://semver.org):
+Markunify 1.0 is stable. From 1.0 on, versions follow [semantic versioning](https://semver.org):
 a change that needs you to act (for example a new sync file format that older versions cannot
-read) only comes with a new major version, and is called out in the release notes. Keep Marksync
+read) only comes with a new major version, and is called out in the release notes. Keep Markunify
 up to date in every browser you sync.
 
 ## Supported browsers
@@ -82,29 +82,29 @@ up to date in every browser you sync.
 
 ## AI assistants (MCP)
 
-The `marksync-mcp` server lets MCP clients such as Claude Desktop, Claude Code, Codex and Cursor search
+The `markunify-mcp` server lets MCP clients such as Claude Desktop, Claude Code, Codex and Cursor search
 your bookmarks, sort them into folders and give them clear titles. The AI work then runs in your own
 assistant app, on your Claude or ChatGPT plan, instead of the extension's AI sorting with an OpenRouter
-key. It runs on your computer and reads straight from the Marksync folder in your Drive, so no browser
+key. It runs on your computer and reads straight from the Markunify folder in your Drive, so no browser
 needs to be open. It needs Node.js 20 or later.
 
-1. **Sign in once**, with the Google account your Marksync extension uses:
+1. **Sign in once**, with the Google account your Markunify extension uses:
 
    ```sh
-   npx marksync-mcp login
+   npx markunify-mcp login
    ```
 
    Google's consent page opens in your browser. Only `drive.file` is requested: it cannot see
-   anything in your Drive except the files Marksync created. The sign-in is kept in a file only you
-   can read (`%APPDATA%\marksync-mcp` on Windows, `~/.config/marksync-mcp` on macOS and Linux).
-   `npx marksync-mcp logout` removes it.
+   anything in your Drive except the files Markunify created. The sign-in is kept in a file only you
+   can read (`%APPDATA%\markunify-mcp` on Windows, `~/.config/markunify-mcp` on macOS and Linux).
+   `npx markunify-mcp logout` removes it.
 
 2. **Add it to your MCP client.**
 
    Claude Code:
 
    ```sh
-   claude mcp add marksync -- npx -y marksync-mcp
+   claude mcp add markunify -- npx -y markunify-mcp
    ```
 
    Claude Desktop (`claude_desktop_config.json`) or Cursor (`~/.cursor/mcp.json`):
@@ -112,30 +112,30 @@ needs to be open. It needs Node.js 20 or later.
    ```json
    {
      "mcpServers": {
-       "marksync": {
+       "markunify": {
          "command": "npx",
-         "args": ["-y", "marksync-mcp"]
+         "args": ["-y", "markunify-mcp"]
        }
      }
    }
    ```
 
    With end-to-end encryption on, pass your passphrase too: in Claude Code
-   `claude mcp add marksync -e MARKSYNC_PASSPHRASE=… -- npx -y marksync-mcp`, in JSON
-   `"env": { "MARKSYNC_PASSPHRASE": "…" }`.
+   `claude mcp add markunify -e MARKUNIFY_PASSPHRASE=… -- npx -y markunify-mcp`, in JSON
+   `"env": { "MARKUNIFY_PASSPHRASE": "…" }`.
 
 The assistant gets these tools: `search_bookmarks` (title, address, folder or tags; `#tag` filters by
 tag), `list_folders`, `list_folder`, `get_bookmark`, `sorting_context`, `naming_context`, `read_page`
 and `propose_changes`.
 
-**Sorting and naming with your plan.** In Claude Desktop, open the **+** menu → **marksync** and pick
+**Sorting and naming with your plan.** In Claude Desktop, open the **+** menu → **markunify** and pick
 **Sort bookmarks into folders** or **Give bookmarks clear titles**. In Claude Code, type
-`/mcp__marksync__sort_bookmarks Inbox`. In Codex or any other client, just ask: *"Sort my Inbox folder
-with Marksync."* The assistant reads the pages it is unsure about and proposes moves (with tags) or new
+`/mcp__markunify__sort_bookmarks Inbox`. In Codex or any other client, just ask: *"Sort my Inbox folder
+with Markunify."* The assistant reads the pages it is unsure about and proposes moves (with tags) or new
 titles, with the same rules as the extension's AI sorting and naming. Details: [mcp/README.md](mcp/README.md#sort-and-name-with-your-assistant).
 
 **It never edits your bookmarks itself.** The changes it proposes (move, retitle, rename a folder,
-merge folders, tags for a bookmark it moves or names) wait in Drive. The next time you open Marksync's Settings they appear in the *Tidy up
+merge folders, tags for a bookmark it moves or names) wait in Drive. The next time you open Markunify's Settings they appear in the *Tidy up
 the library* review, where you tick the ones you want, apply them, and can undo each one.
 
 Your bookmarks go from Drive to this server on your computer, and from there to the assistant you
@@ -168,7 +168,7 @@ pnpm zip:all              # store packages (+ sources zip for Firefox Add-ons)
 
 Releases are automated: see [CONTRIBUTING.md](CONTRIBUTING.md#releases). Every version's
 changes are in [CHANGELOG.md](CHANGELOG.md), and its store packages are attached to the
-[GitHub release](https://github.com/musayazlik/marksync/releases).
+[GitHub release](https://github.com/musayazlik/markunify/releases).
 
 Load the build manually:
 
@@ -184,11 +184,11 @@ You need a Google Cloud project with the Drive API and an OAuth client of type
 
 ## Privacy
 
-- Requested Google scopes: `drive.file` (only files Marksync creates), `openid`, `email`.
-- Bookmarks go straight from your browser to Google Drive; there is no Marksync server.
+- Requested Google scopes: `drive.file` (only files Markunify creates), `openid`, `email`.
+- Bookmarks go straight from your browser to Google Drive; there is no Markunify server.
 - Access tokens are kept in session storage and cleared when the browser closes.
 - *Disconnect* unlinks only the browser you click it in; your other browsers stay connected.
-  To remove Marksync's access everywhere, use https://myaccount.google.com/permissions.
+  To remove Markunify's access everywhere, use https://myaccount.google.com/permissions.
 - AI sorting is off by default. Only when you turn it on in a browser (which asks for permission
   to contact `openrouter.ai`, `api.anthropic.com` or the address of your own server), that browser sends the title and
   address (without the query string) of each bookmark you add to the inbox, plus your folder names,
@@ -205,15 +205,15 @@ You need a Google Cloud project with the Drive API and an OAuth client of type
 
 ## Free, and staying free
 
-Marksync has no server and no account of its own, and it stays that way:
+Markunify has no server and no account of its own, and it stays that way:
 
 - Everything is free. AI features run with your own key (OpenRouter), on your own server
-  (Ollama, LM Studio, ...) or on the browser's built-in model, so Marksync never pays for your
+  (Ollama, LM Studio, ...) or on the browser's built-in model, so Markunify never pays for your
   requests and never sees them.
 - There are no paid tiers or "Pro" features, and no hosted AI proxy: it would need a server and
   break the promise that your data only goes between your browsers, your Drive and the AI provider
   you chose.
-- If Marksync is useful to you, a star, a bug report, a translation or a pull request helps the
+- If Markunify is useful to you, a star, a bug report, a translation or a pull request helps the
   most.
 
 ## Contributing

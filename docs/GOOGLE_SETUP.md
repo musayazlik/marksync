@@ -1,13 +1,13 @@
 # Google Cloud setup
 
-Marksync signs in with Google and stores files in the user's own Drive. Each
+Markunify signs in with Google and stores files in the user's own Drive. Each
 build of the extension needs an OAuth client ID. The client ID is public (it
 ships inside the extension), so it is fine to commit it in a fork's release
 pipeline. There is no client secret.
 
 ## 1. Create the project
 
-1. Open <https://console.cloud.google.com/> and create a project, e.g. "Marksync".
+1. Open <https://console.cloud.google.com/> and create a project, e.g. "Markunify".
 2. **APIs & Services → Library** → enable **Google Drive API**.
 
 ## 2. Consent screen
@@ -84,7 +84,7 @@ The client ID is compiled into the extension. End users only click
 
 The Firefox redirect URI is computed from the add-on ID, so the ID must be one
 nobody else can claim. Set `WXT_GECKO_ID` to an address on a domain you
-control (`marksync@yourdomain.com`) or to the UUID addons.mozilla.org assigns,
+control (`markunify@yourdomain.com`) or to the UUID addons.mozilla.org assigns,
 and register that add-on on AMO under your account before adding its redirect
 URI to the production client. A production Firefox build **fails** when
 `WXT_GECKO_ID` is empty or a placeholder (`@example.org`, `.invalid`, ...).
@@ -110,12 +110,12 @@ ID's redirect URI in the development client only.
 
 `drive.file` gives a project's apps access to the files any of them created,
 so these clients must be in the **same project** as the extension's: then
-they see the Marksync folder the extension created.
+they see the Markunify folder the extension created.
 
 | For | Client type | Settings |
 |---|---|---|
 | The web viewer (`viewer/`, the PWA for phones) | Web application | **Authorized JavaScript origins**: the viewer's origin, e.g. `https://<user>.github.io` |
-| The MCP server (`mcp/`, `marksync-mcp`) | Desktop app | none (it signs in through `http://127.0.0.1`) |
+| The MCP server (`mcp/`, `markunify-mcp`) | Desktop app | none (it signs in through `http://127.0.0.1`) |
 
 The web viewer's client ID goes into the repository variable
 `VIEWER_GOOGLE_CLIENT_ID` (Settings → Secrets and variables → Actions →
@@ -126,7 +126,7 @@ Google's file picker: also create an **API key** restricted to the *Google
 Picker API* and the viewer's origin, enable the Picker API, and set the
 variables `VIEWER_GOOGLE_API_KEY` and `GOOGLE_PROJECT_NUMBER` (the
 project number from the Cloud console's dashboard). Set `VIEWER_URL` (e.g.
-`https://<user>.github.io/marksync`) so store builds of the extension put
+`https://<user>.github.io/markunify`) so store builds of the extension put
 the invitation link into the e-mails. Without it, Settings does not offer
 sharing: an invited person can only open the shared file after confirming
 it in the join page's file picker (that is how `drive.file` grants access).
@@ -140,5 +140,5 @@ variable `MCP_GOOGLE_CLIENT_ID` and the secret `MCP_GOOGLE_CLIENT_SECRET`,
 which the "Publish MCP" workflow builds in. A Desktop client's secret is not
 confidential (Google treats installed apps as public clients), but it is kept
 out of the repository all the same. A fork's users set
-`MARKSYNC_GOOGLE_CLIENT_ID` and `MARKSYNC_GOOGLE_CLIENT_SECRET` to a Desktop
+`MARKUNIFY_GOOGLE_CLIENT_ID` and `MARKUNIFY_GOOGLE_CLIENT_SECRET` to a Desktop
 client in the fork's project instead (see [mcp/README.md](../mcp/README.md)).

@@ -82,7 +82,7 @@ export class FakeWebDav {
           if (p && p !== path && (path ? p.startsWith(`${path}/`) : true) && !p.slice(path ? path.length + 1 : 0).includes('/')) list.push(this.entry(p, n));
         }
       }
-      return new Response(`<?xml version="1.0"?><D:multistatus xmlns:D="DAV:" xmlns:x="https://github.com/musayazlik/marksync">${list.join('')}</D:multistatus>`, {
+      return new Response(`<?xml version="1.0"?><D:multistatus xmlns:D="DAV:" xmlns:x="https://github.com/musayazlik/markunify">${list.join('')}</D:multistatus>`, {
         status: 207,
         headers: { 'content-type': 'application/xml' },
       });

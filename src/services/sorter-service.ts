@@ -43,7 +43,7 @@ const SORT_DELAY_MS = 5_000;
 const SORT_NOW_MAX = 50;
 
 const pending = new Map<string, ReturnType<typeof setTimeout>>();
-/** Bookmarks Marksync itself moves into the inbox (Undo); their move event is not a new arrival. */
+/** Bookmarks Markunify itself moves into the inbox (Undo); their move event is not a new arrival. */
 const ignoreMoves = new Set<string>();
 let queue: Promise<unknown> = Promise.resolve();
 
@@ -165,7 +165,7 @@ function schedule(id: string) {
       void serial(async () => {
         const ready = await readiness();
         if (ready) await sortBookmark(id, ready);
-      }).catch((err) => console.warn('[marksync] AI sorting failed', err));
+      }).catch((err) => console.warn('[markunify] AI sorting failed', err));
     }, SORT_DELAY_MS),
   );
 }

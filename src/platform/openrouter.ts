@@ -65,7 +65,7 @@ async function send(
   controller: AbortController,
 ): Promise<Response> {
   if (!(await hasOpenRouterPermission(endpoint))) {
-    throw new OpenRouterError(`Marksync is not allowed to contact ${endpoint.label}.`, 'permission');
+    throw new OpenRouterError(`Markunify is not allowed to contact ${endpoint.label}.`, 'permission');
   }
   let res: Response;
   try {
@@ -79,7 +79,7 @@ async function send(
         'Content-Type': 'application/json',
         // App attribution on openrouter.ai (optional headers).
         ...(endpoint.openRouter
-          ? { 'HTTP-Referer': 'https://github.com/musayazlik/marksync', 'X-OpenRouter-Title': 'Marksync' }
+          ? { 'HTTP-Referer': 'https://github.com/musayazlik/markunify', 'X-OpenRouter-Title': 'Markunify' }
           : {}),
         ...(init.headers as Record<string, string> | undefined),
       },

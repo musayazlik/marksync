@@ -1,7 +1,7 @@
 import type { DriveFile } from './drive';
 
 /**
- * Where Marksync keeps its files: Google Drive (platform/drive.ts) or a
+ * Where Markunify keeps its files: Google Drive (platform/drive.ts) or a
  * WebDAV server such as Nextcloud (platform/webdav.ts). The services only
  * use this interface; it has the shape of the Drive client, so `list` takes
  * the small subset of Drive queries the services build:

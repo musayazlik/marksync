@@ -8,16 +8,16 @@ import { DriveClient, quote, type DriveCodec } from '../../src/platform/drive';
 import { Library } from '../../src/core/library';
 
 /**
- * Reads the Marksync folder in the user's Drive (the same files and the same
+ * Reads the Markunify folder in the user's Drive (the same files and the same
  * encryption as the extension, see src/services/drive-store.ts and
  * encryption-service.ts) and writes proposals.json, and assistant.json (which
- * app used Marksync, and when). Nothing else is written.
+ * app used Markunify, and when). Nothing else is written.
  */
 
 const FOLDER_MIME = 'application/vnd.google-apps.folder';
 const CACHE_MS = 60_000;
 
-export class MarksyncDrive {
+export class MarkunifyDrive {
   private raw: DriveClient;
   private drive?: DriveClient;
   private folderId?: string;
@@ -33,8 +33,8 @@ export class MarksyncDrive {
 
   private async folder(): Promise<string> {
     if (this.folderId) return this.folderId;
-    const found = await this.raw.list(`name = 'Marksync' and mimeType = '${FOLDER_MIME}' and 'root' in parents and trashed = false`);
-    if (!found[0]) throw new Error('No Marksync folder in this Google Drive. Connect the Marksync extension to this account first.');
+    const found = await this.raw.list(`name = 'Markunify' and mimeType = '${FOLDER_MIME}' and 'root' in parents and trashed = false`);
+    if (!found[0]) throw new Error('No Markunify folder in this Google Drive. Connect the Markunify extension to this account first.');
     this.folderId = found[0].id;
     return this.folderId;
   }
@@ -48,7 +48,7 @@ export class MarksyncDrive {
     if (infoFile) {
       const info = await this.raw.downloadJson<unknown>(infoFile.id);
       if (!isEncryptionInfo(info)) throw new Error('The encryption settings in Drive are not readable.');
-      if (!this.passphrase) throw new Error('End-to-end encryption is on: set MARKSYNC_PASSPHRASE to your Marksync passphrase.');
+      if (!this.passphrase) throw new Error('End-to-end encryption is on: set MARKUNIFY_PASSPHRASE to your Markunify passphrase.');
       const key = await unlockKey(this.passphrase, info);
       codec = {
         encode: (data) => encryptJson(data, key, info.keyId),
@@ -72,7 +72,7 @@ export class MarksyncDrive {
     if (!stateFile) throw new Error('No sync-state.json yet: let the extension sync once.');
     const state = await drive.downloadJson<SyncState>(stateFile.id);
     if (!state || typeof state !== 'object' || (state.schema !== 1 && state.schema !== 2)) {
-      throw new Error('The sync file has a newer format: update marksync-mcp.');
+      throw new Error('The sync file has a newer format: update markunify-mcp.');
     }
     const { records } = sanitizeRemoteRecords(state.records, Date.now());
     const tagsFile = await this.file('tags.json');
@@ -82,7 +82,7 @@ export class MarksyncDrive {
     return library;
   }
 
-  /** Notes in assistant.json that this app used Marksync now (shown in the extension's Settings). */
+  /** Notes in assistant.json that this app used Markunify now (shown in the extension's Settings). */
   async touchAssistant(client: { name: string; version?: string }): Promise<void> {
     const drive = await this.client();
     const existing = await this.file(ASSISTANT_FILE);

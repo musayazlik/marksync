@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # CI builds are never released, so they may use a placeholder Firefox ID.
-      MARKSYNC_UNRELEASED_BUILD: '1'
+      MARKUNIFY_UNRELEASED_BUILD: '1'
     steps:
       # Actions are pinned to commit SHAs; Dependabot keeps them up to date.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,13 +55,13 @@ jobs:
       - run: npm run build
       - name: Answer an MCP client over stdio
         env:
-          MARKSYNC_GOOGLE_CLIENT_ID: ci-placeholder
+          MARKUNIFY_GOOGLE_CLIENT_ID: ci-placeholder
         run: |
           home="$(mktemp -d)"
           init='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}'
           ready='{"jsonrpc":"2.0","method":"notifications/initialized"}'
           list='{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
-          out="$(printf '%s\n' "$init" "$ready" "$list" | MARKSYNC_MCP_HOME="$home" timeout 20 node dist/index.js)"
+          out="$(printf '%s\n' "$init" "$ready" "$list" | MARKUNIFY_MCP_HOME="$home" timeout 20 node dist/index.js)"
           echo "$out" | grep -q '"search_bookmarks"'
           echo "$out" | grep -q '"propose_changes"'
           echo "$out" | grep -q '"sorting_context"'

@@ -191,7 +191,7 @@ export interface ApplyResult {
  * Every step is idempotent, so a failed run is repaired by the next one.
  *
  * Items in a root's extra folder (see readSnapshot) stay where they are:
- * Marksync never moves "only on this device" bookmarks into the Google
+ * Markunify never moves "only on this device" bookmarks into the Google
  * account copy, or the other way round.
  */
 export async function applyRecords(
@@ -276,7 +276,7 @@ export async function applyRecords(
           await createdOne();
         }
       } catch (err) {
-        console.warn('[marksync] could not apply', rec, err);
+        console.warn('[markunify] could not apply', rec, err);
         markSkipped(rec.id);
         continue;
       }
@@ -334,7 +334,7 @@ export async function applyRecords(
           await api.move(want, { parentId: localParent, index: all.indexOf(before) });
         } catch (err) {
           // A wrong order is fixed by the next sync; it must not stop this one.
-          console.warn('[marksync] could not reorder', want, err);
+          console.warn('[markunify] could not reorder', want, err);
           continue;
         }
         changes++;

@@ -16,8 +16,8 @@ import { driveIdsItem, statusItem, syncStateItem, tagsItem, type TagsStore } fro
 import { driveClient, withFolders } from './drive-store';
 
 /**
- * Tags live in Marksync's own records, not in the browser: `local:tags` in
- * each browser, merged with `Marksync/tags.json` in Drive after every sync
+ * Tags live in Markunify's own records, not in the browser: `local:tags` in
+ * each browser, merged with `Markunify/tags.json` in Drive after every sync
  * (and a few seconds after a tag edit). The newest edit of a bookmark's tags
  * wins (core/tags.ts).
  */
@@ -92,7 +92,7 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 /** Uploads soon, so several quick edits make one write. */
 export function scheduleTagsSync(delay = 3_000): void {
   clearTimeout(timer);
-  timer = setTimeout(() => void syncTags().catch((err) => console.warn('[marksync] tags sync failed', err)), delay);
+  timer = setTimeout(() => void syncTags().catch((err) => console.warn('[markunify] tags sync failed', err)), delay);
 }
 
 async function tagsFileId(drive: FileStore): Promise<string | undefined> {
@@ -175,7 +175,7 @@ async function mergeOnce(drive: FileStore): Promise<boolean> {
       await update((s) => ({ ...s, items: {}, pending }));
       return true;
     }
-    const file: TagsFile = { schema: 1, kind: 'marksync-tags', items: merged, updatedAt: now };
+    const file: TagsFile = { schema: 1, kind: 'markunify-tags', items: merged, updatedAt: now };
     if (id) {
       if ((await drive.getMeta(id)).version !== version) return false;
       try {

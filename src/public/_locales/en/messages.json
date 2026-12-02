@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Marksync"
+    "message": "Markunify"
   },
   "extDescription": {
     "message": "Keeps your bookmarks identical in Chrome, Brave, Edge and Firefox, with backups in your own Google Drive.",
@@ -13,10 +13,10 @@
     "message": "Backups and settings"
   },
   "popupIntro": {
-    "message": "Link your Google account to keep bookmarks identical in every browser where Marksync is installed."
+    "message": "Link your Google account to keep bookmarks identical in every browser where Markunify is installed."
   },
   "privacyNote": {
-    "message": "Bookmarks are stored only in a Marksync folder in your own Google Drive. Marksync cannot see any other file there."
+    "message": "Bookmarks are stored only in a Markunify folder in your own Google Drive. Markunify cannot see any other file there."
   },
   "connectDrive": {
     "message": "Connect Google Drive"
@@ -93,7 +93,7 @@
     "description": "{1}: deleted bookmarks, {2}: all bookmarks."
   },
   "errNetwork": {
-    "message": "Google Drive could not be reached. Marksync will try again."
+    "message": "Google Drive could not be reached. Markunify will try again."
   },
   "badgePaused": {
     "message": "sync is paused, open it to decide"
@@ -111,7 +111,7 @@
     "message": "{1} h ago"
   },
   "optionsTitle": {
-    "message": "Marksync settings"
+    "message": "Markunify settings"
   },
   "version": {
     "message": "Version {1}"
@@ -120,10 +120,10 @@
     "message": "What's new in this version"
   },
   "welcomeHeading": {
-    "message": "Welcome to Marksync"
+    "message": "Welcome to Markunify"
   },
   "welcomeConnect": {
-    "message": "To start, connect your Google account below. Do the same in every browser where you install Marksync, with the same Google account."
+    "message": "To start, connect your Google account below. Do the same in every browser where you install Markunify, with the same Google account."
   },
   "welcomeNoDuplicates": {
     "message": "Bookmarks that are already in several browsers are matched, not duplicated."
@@ -141,7 +141,7 @@
     "message": "Language"
   },
   "languageHelp": {
-    "message": "Marksync's language in this browser. The extension's name in the browser's list follows the browser's language."
+    "message": "Markunify's language in this browser. The extension's name in the browser's list follows the browser's language."
   },
   "languageAuto": {
     "message": "Browser language"
@@ -243,7 +243,7 @@
     "message": "Delete this backup from Google Drive?"
   },
   "confirmDisconnect": {
-    "message": "Stop syncing this browser? Your bookmarks, your Drive files and your other connected browsers stay as they are.\n\nTo remove Marksync's access to your Google account in every browser, visit myaccount.google.com/permissions."
+    "message": "Stop syncing this browser? Your bookmarks, your Drive files and your other connected browsers stay as they are.\n\nTo remove Markunify's access to your Google account in every browser, visit myaccount.google.com/permissions."
   },
   "importHeading": {
     "message": "Import bookmarks"
@@ -261,10 +261,10 @@
     "message": "Put them in a new folder"
   },
   "importFromBrowserHeading": {
-    "message": "From another browser with Marksync"
+    "message": "From another browser with Markunify"
   },
   "browsersEmpty": {
-    "message": "No other browsers yet. Install Marksync there and connect the same Google account. This works even if sync is turned off in that browser."
+    "message": "No other browsers yet. Install Markunify there and connect the same Google account. This works even if sync is turned off in that browser."
   },
   "browsersOffline": {
     "message": "Connect your Google account to see your other browsers."
@@ -273,7 +273,7 @@
     "message": "From an HTML file"
   },
   "importFileHelp": {
-    "message": "For browsers without Marksync. Export the file there first:"
+    "message": "For browsers without Markunify. Export the file there first:"
   },
   "importFileChromium": {
     "message": "Chrome, Brave, Edge: Bookmark manager → ⋮ → Export bookmarks."
@@ -368,13 +368,13 @@
     "message": "Google returned a different account ({1}). Reconnect to continue."
   },
   "errNewerSyncFile": {
-    "message": "The sync file in Google Drive was written by a newer Marksync. Update the extension."
+    "message": "The sync file in Google Drive was written by a newer Markunify. Update the extension."
   },
   "errNotBackup": {
-    "message": "This file is not a Marksync backup."
+    "message": "This file is not a Markunify backup."
   },
   "errNotSnapshot": {
-    "message": "This file is not a Marksync browser snapshot."
+    "message": "This file is not a Markunify browser snapshot."
   },
   "errNothingToImport": {
     "message": "No bookmarks found to import."
@@ -401,7 +401,7 @@
     "message": "Claude (Anthropic API key)"
   },
   "aiProviderHelpAnthropic": {
-    "message": "Claude straight from Anthropic, with web research. Pay as you go with an Anthropic API key. A Claude Pro or Max plan cannot be connected here (Anthropic does not allow it); use it through the Marksync MCP server instead."
+    "message": "Claude straight from Anthropic, with web research. Pay as you go with an Anthropic API key. A Claude Pro or Max plan cannot be connected here (Anthropic does not allow it); use it through the Markunify MCP server instead."
   },
   "aiPrivacyAnthropic": {
     "message": "Only while this is on: the bookmark's title, its address without the part after \"?\" and the names of your folders are sent to Anthropic and the Claude model you choose. With web research on, Claude also opens that address and may search the web for it. Other browsers send nothing unless you turn it on there too."
@@ -440,7 +440,7 @@
     "message": "Not a Claude model ID (for example claude-opus-5-5)."
   },
   "aiPermissionMissingAnthropic": {
-    "message": "Marksync is not allowed to contact api.anthropic.com. Save the key again to allow it."
+    "message": "Markunify is not allowed to contact api.anthropic.com. Save the key again to allow it."
   },
   "semNoAnthropic": {
     "message": "The Anthropic API makes no embeddings for search by meaning. Save an OpenRouter key too (it is used only for this), or choose your own server above."
@@ -524,7 +524,7 @@
     "message": "Turn on AI sorting, choose an inbox folder and finish setting up the AI provider first."
   },
   "aiPermissionMissing": {
-    "message": "Marksync is not allowed to contact openrouter.ai. Turn AI sorting off and on again to allow it."
+    "message": "Markunify is not allowed to contact openrouter.ai. Turn AI sorting off and on again to allow it."
   },
   "aiPermissionDenied": {
     "message": "AI sorting needs permission to contact openrouter.ai."
@@ -713,10 +713,10 @@
     "message": "Added {1}"
   },
   "dupConfirm": {
-    "message": "Remove {1} bookmarks? They are removed in every browser that syncs with Marksync. A backup is saved to Google Drive first."
+    "message": "Remove {1} bookmarks? They are removed in every browser that syncs with Markunify. A backup is saved to Google Drive first."
   },
   "dupConfirmNoBackup": {
-    "message": "Remove {1} bookmarks from this browser? Marksync is not connected to Google Drive, so no backup can be saved first."
+    "message": "Remove {1} bookmarks from this browser? Markunify is not connected to Google Drive, so no backup can be saved first."
   },
   "dupDone_one": {
     "message": "Removed 1 bookmark."
@@ -755,7 +755,7 @@
     "message": "Check links"
   },
   "linkStartText": {
-    "message": "Marksync opens the address of every bookmark in the background, a few at a time, and lists the ones that are gone, have moved or gave no clear answer. Nothing changes until you choose a fix."
+    "message": "Markunify opens the address of every bookmark in the background, a few at a time, and lists the ones that are gone, have moved or gave no clear answer. Nothing changes until you choose a fix."
   },
   "linkHintSignIn": {
     "message": "Pages are opened without your cookies, so a page that needs you to be signed in can look missing. Open it before removing it."
@@ -893,7 +893,7 @@
     "message": "Update all {1}"
   },
   "linkConfirmRemoveAll": {
-    "message": "Remove {1} bookmarks whose pages are gone? They are removed in every browser. A backup is saved to Google Drive first when Marksync is connected."
+    "message": "Remove {1} bookmarks whose pages are gone? They are removed in every browser. A backup is saved to Google Drive first when Markunify is connected."
   },
   "linkConfirmUpdateAll": {
     "message": "Point {1} bookmarks to the new addresses their pages moved to?"
@@ -914,7 +914,7 @@
     "message": "Checking links needs access to every site."
   },
   "linkPermissionMissing": {
-    "message": "Marksync is not allowed to open other sites. Start the check from the link checker page to allow it."
+    "message": "Markunify is not allowed to open other sites. Start the check from the link checker page to allow it."
   },
   "linkGone": {
     "message": "This bookmark no longer exists."
@@ -1067,7 +1067,7 @@
     "message": "Stopped: the monthly budget is used up."
   },
   "usageBudgetLabel": {
-    "message": "Marksync this month"
+    "message": "Markunify this month"
   },
   "usageBudgetOf": {
     "message": "{1} of {2}"
@@ -1304,7 +1304,7 @@
     "message": "Encryption is on: enter the passphrase in Settings to sync this browser."
   },
   "errDecrypt": {
-    "message": "A file in Drive could not be decrypted. It may have been changed outside Marksync."
+    "message": "A file in Drive could not be decrypted. It may have been changed outside Markunify."
   },
   "errEncryptionFile": {
     "message": "The encryption settings in Drive (encryption.json) are damaged."
@@ -1343,7 +1343,7 @@
     "message": "Server address"
   },
   "aiEndpointHelp": {
-    "message": "The base address of the OpenAI-compatible API, e.g. http://localhost:11434/v1 for Ollama or http://localhost:1234/v1 for LM Studio. Marksync asks for permission to contact this address only."
+    "message": "The base address of the OpenAI-compatible API, e.g. http://localhost:11434/v1 for Ollama or http://localhost:1234/v1 for LM Studio. Markunify asks for permission to contact this address only."
   },
   "aiEndpointNone": {
     "message": "No address saved."
@@ -1355,7 +1355,7 @@
     "message": "Saved: {1}. This address is not encrypted (http) and not on your network: use https for a server on the internet."
   },
   "aiEndpointSavedToast": {
-    "message": "Address saved. Marksync may now contact {1}."
+    "message": "Address saved. Markunify may now contact {1}."
   },
   "aiEndpointInvalid": {
     "message": "Enter an http or https address without a user name, \"?\" or \"#\", e.g. http://localhost:11434/v1."
@@ -1427,7 +1427,7 @@
     "message": "Choose the model on your server first."
   },
   "aiPermissionMissingHost": {
-    "message": "Marksync is not allowed to contact {1}. Save the address again to allow it."
+    "message": "Markunify is not allowed to contact {1}. Save the address again to allow it."
   },
   "aiPermissionDeniedHost": {
     "message": "AI sorting needs permission to contact {1}."
@@ -1442,7 +1442,7 @@
     "message": "The model failed or rejected the request. Check the model name in Settings."
   },
   "aiErrPermissionEndpoint": {
-    "message": "Marksync is not allowed to contact this server. Save its address again in Settings."
+    "message": "Markunify is not allowed to contact this server. Save its address again in Settings."
   },
   "aiErrNetworkEndpoint": {
     "message": "The model did not answer: the server is not running, not reachable or too slow."
@@ -1742,7 +1742,7 @@
     "message": "Stopped. The proposals so far can still be applied."
   },
   "tidyInterrupted": {
-    "message": "The browser stopped Marksync while planning. The proposals so far can still be applied."
+    "message": "The browser stopped Markunify while planning. The proposals so far can still be applied."
   },
   "tidyFailures_one": {
     "message": "1 request failed; its proposals are missing."
@@ -1919,7 +1919,7 @@
     "message": "The model answered with a different vector size. Delete the index and build it again."
   },
   "semInterrupted": {
-    "message": "The browser stopped Marksync while indexing. Update the index to continue."
+    "message": "The browser stopped Markunify while indexing. Update the index to continue."
   },
   "semNoIndex": {
     "message": "There is no index yet. Build it in Settings → AI sorting → Search by meaning."
@@ -2060,7 +2060,7 @@
     "message": "Storage"
   },
   "storageDrive": {
-    "message": "Google Drive (your own Drive, the Marksync folder)."
+    "message": "Google Drive (your own Drive, the Markunify folder)."
   },
   "storageWebdav": {
     "message": "WebDAV: {1}"
@@ -2069,7 +2069,7 @@
     "message": "Use a WebDAV server instead (Nextcloud, ownCloud, a NAS…)"
   },
   "webdavHelp": {
-    "message": "Marksync keeps the same files there as in Drive (a Marksync folder with the sync file, backups and browser lists), with end-to-end encryption if you turn it on. Use the WebDAV address of a folder you own, e.g. https://cloud.example.org/remote.php/dav/files/USER/ on Nextcloud. Every browser that should sync needs the same address."
+    "message": "Markunify keeps the same files there as in Drive (a Markunify folder with the sync file, backups and browser lists), with end-to-end encryption if you turn it on. Use the WebDAV address of a folder you own, e.g. https://cloud.example.org/remote.php/dav/files/USER/ on Nextcloud. Every browser that should sync needs the same address."
   },
   "webdavUrl": {
     "message": "WebDAV address"
@@ -2114,7 +2114,7 @@
     "message": "Shared folders"
   },
   "sharedIntro": {
-    "message": "Share a bookmark folder with family or a team. It gets its own sync file in your Google Drive, shared with their Google accounts; their changes reach you and yours reach them. There is no Marksync server."
+    "message": "Share a bookmark folder with family or a team. It gets its own sync file in your Google Drive, shared with their Google accounts; their changes reach you and yours reach them. There is no Markunify server."
   },
   "sharedPrivacy": {
     "message": "Shared folders are not end-to-end encrypted (the others could not read them), even when your own bookmarks are. Editors can change the folder; viewers only see it."
@@ -2123,7 +2123,7 @@
     "message": "No shared folders yet."
   },
   "sharedContainer": {
-    "message": "Marksync Shared"
+    "message": "Markunify Shared"
   },
   "sharedFolderDefault": {
     "message": "Shared folder"
@@ -2132,7 +2132,7 @@
     "message": "Share a folder"
   },
   "sharedCreateHelp": {
-    "message": "The folder moves into “Marksync Shared” and leaves your personal sync: in your other browsers, join it like the others do."
+    "message": "The folder moves into “Markunify Shared” and leaves your personal sync: in your other browsers, join it like the others do."
   },
   "sharedFolderLabel": {
     "message": "Choose a folder to share"
@@ -2156,7 +2156,7 @@
     "message": "Share"
   },
   "sharedConfirmCreate": {
-    "message": "Share “{1}”? It moves into “Marksync Shared” and stops syncing through your personal sync file."
+    "message": "Share “{1}”? It moves into “Markunify Shared” and stops syncing through your personal sync file."
   },
   "sharedCreated": {
     "message": "“{1}” is shared."
@@ -2165,7 +2165,7 @@
     "message": "Join a shared folder"
   },
   "sharedJoinHelp": {
-    "message": "Open the link from the invitation e-mail first (it lets Marksync read the folder), then paste the code it shows here."
+    "message": "Open the link from the invitation e-mail first (it lets Markunify read the folder), then paste the code it shows here."
   },
   "sharedCodePlaceholder": {
     "message": "Code or invitation link"
@@ -2174,7 +2174,7 @@
     "message": "Join"
   },
   "sharedJoined": {
-    "message": "Joined “{1}”: it is in “Marksync Shared”."
+    "message": "Joined “{1}”: it is in “Markunify Shared”."
   },
   "sharedOwner": {
     "message": "Shared by {1}"
@@ -2225,10 +2225,10 @@
     "message": "That is not a share code or invitation link."
   },
   "shareNoAccess": {
-    "message": "Marksync may not open this shared folder yet. Open the invitation link first and pick the file there, then try again."
+    "message": "Markunify may not open this shared folder yet. Open the invitation link first and pick the file there, then try again."
   },
-  "shareNotMarksync": {
-    "message": "This file is not a Marksync shared folder."
+  "shareNotMarkunify": {
+    "message": "This file is not a Markunify shared folder."
   },
   "shareUnknown": {
     "message": "This shared folder is not in this browser."
@@ -2240,10 +2240,10 @@
     "message": "You no longer have access to this shared folder."
   },
   "shareEmailMessage": {
-    "message": "I shared the bookmark folder “{1}” with you through Marksync. Open this link to join: {2}"
+    "message": "I shared the bookmark folder “{1}” with you through Markunify. Open this link to join: {2}"
   },
   "shareEmailMessageCode": {
-    "message": "I shared the bookmark folder “{1}” with you through Marksync. In Marksync's Settings → Shared folders → Join, use the code {2}."
+    "message": "I shared the bookmark folder “{1}” with you through Markunify. In Markunify's Settings → Shared folders → Join, use the code {2}."
   },
   "sharedNeedsViewer": {
     "message": "Sharing needs the web viewer (its join page lets invited people open the shared folder). This build has no viewer address set."
@@ -2270,7 +2270,7 @@
     "message": "Keep my copies"
   },
   "aiPlanHint": {
-    "message": "Have a Claude or ChatGPT plan? Sort and name your bookmarks with it instead: in Claude Desktop, Claude Code or Codex, through the Marksync MCP server. You approve the changes here."
+    "message": "Have a Claude or ChatGPT plan? Sort and name your bookmarks with it instead: in Claude Desktop, Claude Code or Codex, through the Markunify MCP server. You approve the changes here."
   },
   "aiPlanHintLink": {
     "message": "How to set it up"
@@ -2285,7 +2285,7 @@
     "message": "Checking the connection…"
   },
   "aiAssistantStatusNone": {
-    "message": "Not connected yet. Set up the Marksync MCP server in your Claude app, then just ask Claude there."
+    "message": "Not connected yet. Set up the Markunify MCP server in your Claude app, then just ask Claude there."
   },
   "aiAssistantStatusConnected": {
     "message": "Connected: {1}"

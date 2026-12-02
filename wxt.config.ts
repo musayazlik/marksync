@@ -14,13 +14,13 @@ function geckoId(mode: string): string {
     !id || /@example\.(org|com|net)$/i.test(id) || /\.(invalid|test|example|localhost)$/i.test(id) || /@localhost$/i.test(id);
   if (mode === 'production' && unowned) {
     // CI builds are never released; they may use a clearly unusable ID.
-    if (env.MARKSYNC_UNRELEASED_BUILD === '1') return 'marksync-ci@marksync.invalid';
+    if (env.MARKUNIFY_UNRELEASED_BUILD === '1') return 'markunify-ci@markunify.invalid';
     throw new Error(
-      'WXT_GECKO_ID must be a Firefox add-on ID you own (e.g. marksync@yourdomain.com, or the UUID AMO assigned) ' +
+      'WXT_GECKO_ID must be a Firefox add-on ID you own (e.g. markunify@yourdomain.com, or the UUID AMO assigned) ' +
         'for production Firefox builds. See docs/GOOGLE_SETUP.md.',
     );
   }
-  return id || 'marksync-dev@marksync.invalid';
+  return id || 'markunify-dev@markunify.invalid';
 }
 
 // https://wxt.dev/api/config.html
@@ -38,7 +38,7 @@ export default defineConfig({
     name: '__MSG_extName__',
     description: '__MSG_extDescription__',
     default_locale: 'en',
-    homepage_url: 'https://github.com/musayazlik/marksync',
+    homepage_url: 'https://github.com/musayazlik/markunify',
     permissions: ['bookmarks', 'storage', 'unlimitedStorage', 'alarms', 'identity'],
     host_permissions: [
       'https://www.googleapis.com/*',

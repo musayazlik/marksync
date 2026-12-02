@@ -63,7 +63,7 @@ describe('semantic index helpers', () => {
 
   it('only trusts well-formed index files', () => {
     const good = quantize([1, 2, 3], 'h');
-    const file = sanitizeIndexFile({ schema: 1, kind: 'marksync-semantic', model: 'm', dims: 3, items: { a: good, b: { ...good, v: 'short' }, c: { h: 1 } }, updatedAt: 5 });
+    const file = sanitizeIndexFile({ schema: 1, kind: 'markunify-semantic', model: 'm', dims: 3, items: { a: good, b: { ...good, v: 'short' }, c: { h: 1 } }, updatedAt: 5 });
     expect(Object.keys(file!.items)).toEqual(['a']);
     expect(sanitizeIndexFile({ kind: 'other' })).toBeUndefined();
   });

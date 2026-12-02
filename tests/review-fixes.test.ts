@@ -96,7 +96,7 @@ describe('account reset', () => {
   it('keeps tags with the local bookmarks and forgets the semantic index', async () => {
     await syncStateItem.setValue({ mapping: { L1: 'r1', L2: 'r2' }, mirror: {}, keep: [] });
     await tagsItem.setValue({ items: { r1: { tags: ['work'], at: 1 }, r9: { tags: ['gone'], at: 1 } }, pending: { L3: { tags: ['new'], at: 2 } } });
-    await semanticIndexItem.setValue({ schema: 1, kind: 'marksync-semantic', model: 'm', dims: 1, items: {}, updatedAt: 1 });
+    await semanticIndexItem.setValue({ schema: 1, kind: 'markunify-semantic', model: 'm', dims: 1, items: {}, updatedAt: 1 });
     await resetAccountState();
     expect(await tagsItem.getValue()).toEqual({ items: {}, pending: { L1: { tags: ['work'], at: 1 }, L3: { tags: ['new'], at: 2 } } });
     expect(await semanticIndexItem.getValue()).toBeNull();

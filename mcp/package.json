@@ -1,17 +1,17 @@
 {
-  "name": "marksync-mcp",
+  "name": "markunify-mcp",
   "version": "1.1.0",
-  "description": "MCP server for Marksync: let AI assistants search your synced bookmarks and propose changes you approve.",
+  "description": "MCP server for Markunify: let AI assistants search your synced bookmarks and propose changes you approve.",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://github.com/musayazlik/marksync/tree/main/mcp#readme",
+  "homepage": "https://github.com/musayazlik/markunify/tree/main/mcp#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/musayazlik/marksync.git",
+    "url": "git+https://github.com/musayazlik/markunify.git",
     "directory": "mcp"
   },
   "bin": {
-    "marksync-mcp": "dist/index.js"
+    "markunify-mcp": "dist/index.js"
   },
   "files": [
     "dist",

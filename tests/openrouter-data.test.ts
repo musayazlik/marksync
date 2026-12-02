@@ -73,7 +73,7 @@ describe('key usage', () => {
     const u = parseKeyUsage(
       {
         data: {
-          label: 'marksync',
+          label: 'markunify',
           limit: 10,
           limit_remaining: 6.5,
           limit_reset: 'monthly',
@@ -87,7 +87,7 @@ describe('key usage', () => {
       { data: { total_credits: 50, total_usage: 20 } },
       1000,
     );
-    expect(u).toMatchObject({ label: 'marksync', limit: 10, remaining: 6.5, reset: 'monthly', daily: 0.2, checkedAt: 1000 });
+    expect(u).toMatchObject({ label: 'markunify', limit: 10, remaining: 6.5, reset: 'monthly', daily: 0.2, checkedAt: 1000 });
     expect(u.account).toEqual({ total: 50, used: 20 });
     expect(usageGauge(u)).toEqual({ source: 'key', left: 6.5, total: 10, used: 3.5 });
   });

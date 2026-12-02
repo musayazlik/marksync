@@ -24,7 +24,7 @@ export interface SearchItem {
   path: string;
   /** Site name, category and summary from AI sorting, if any. */
   about?: string;
-  /** Marksync tags (see core/tags.ts). */
+  /** Markunify tags (see core/tags.ts). */
   tags?: string[];
 }
 

@@ -1,5 +1,5 @@
 /**
- * Monthly spending cap for AI sorting. Marksync counts what OpenRouter
+ * Monthly spending cap for AI sorting. Markunify counts what OpenRouter
  * reports for its own requests in this browser, per calendar month (local
  * time), so other apps using the same key do not use up this budget.
  */

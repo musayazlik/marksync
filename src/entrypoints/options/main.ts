@@ -63,8 +63,8 @@ versionLink.textContent = t('version', version);
 versionLink.href = `${RELEASES_URL}/tag/v${version}`;
 // Sorting and naming with a Claude or ChatGPT plan, through the MCP server: the README in the UI language.
 $<HTMLAnchorElement>('#ai-plan-link').href = uiLanguage().startsWith('tr')
-  ? encodeURI('https://github.com/musayazlik/marksync/blob/main/README.tr.md#yapay-zekâ-asistanları-mcp')
-  : 'https://github.com/musayazlik/marksync#ai-assistants-mcp';
+  ? encodeURI('https://github.com/musayazlik/markunify/blob/main/README.tr.md#yapay-zekâ-asistanları-mcp')
+  : 'https://github.com/musayazlik/markunify#ai-assistants-mcp';
 // "Claude with my subscription": the same setup guide, for the MCP connect button.
 $<HTMLAnchorElement>('#ai-assistant-connect').href = $<HTMLAnchorElement>('#ai-plan-link').href;
 const actionError = $('#action-error');
@@ -157,7 +157,7 @@ const fields = {
 async function loadSettings() {
   const s = await getSettings();
   $<HTMLInputElement>('#deviceName').placeholder = detectBrowser();
-  // Saving the language reloads every open Marksync page (see initI18n).
+  // Saving the language reloads every open Markunify page (see initI18n).
   const language = $<HTMLSelectElement>('#uiLanguage');
   language.value = await languageItem.getValue();
   language.addEventListener('change', () => {
@@ -680,7 +680,7 @@ async function initAi() {
     .catch(() => undefined);
 }
 
-/** How long ago an assistant app last used Marksync, in words. */
+/** How long ago an assistant app last used Markunify, in words. */
 const assistantLastLabel = (ms: number) => {
   const m = Math.round(ms / 60_000);
   if (m < 1) return t('aiAssistantLastNow');
@@ -1780,7 +1780,7 @@ async function renderShares() {
       return li;
     }),
   );
-  // Folders that can be shared: not the shared ones (they are under "Marksync Shared").
+  // Folders that can be shared: not the shared ones (they are under "Markunify Shared").
   const pick = $<HTMLSelectElement>('#share-folder');
   const keep = pick.value;
   const container = t('sharedContainer');

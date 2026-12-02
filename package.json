@@ -1,17 +1,17 @@
 {
-  "name": "marksync",
+  "name": "markunify",
   "description": "Open-source bookmark sync for Chrome, Brave, Edge and Firefox, with Google Drive backups.",
   "version": "1.2.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "homepage": "https://github.com/musayazlik/marksync#readme",
+  "homepage": "https://github.com/musayazlik/markunify#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/musayazlik/marksync.git"
+    "url": "git+https://github.com/musayazlik/markunify.git"
   },
   "bugs": {
-    "url": "https://github.com/musayazlik/marksync/issues"
+    "url": "https://github.com/musayazlik/markunify/issues"
   },
   "scripts": {
     "dev": "wxt",

@@ -3,9 +3,9 @@ import { DriveError } from './drive';
 import { FOLDER_MIME, parseQuery, type FileStore } from './store';
 
 /**
- * Marksync's files on a WebDAV server (Nextcloud, ownCloud, a NAS, any
+ * Markunify's files on a WebDAV server (Nextcloud, ownCloud, a NAS, any
  * RFC 4918 server). File IDs are paths below the configured base address,
- * e.g. "Marksync/backups/x.json"; the ETag is the version, and writes that
+ * e.g. "Markunify/backups/x.json"; the ETag is the version, and writes that
  * must not overwrite a newer file use If-Match / If-None-Match.
  *
  * Errors use DriveError (status + text) like the Drive client, so the rest
@@ -19,7 +19,7 @@ export interface WebDavConfig {
   password: string;
 }
 
-const NS = 'https://github.com/musayazlik/marksync';
+const NS = 'https://github.com/musayazlik/markunify';
 /** Custom properties stored with backups and browser snapshots (Drive's appProperties). */
 const PROP_KEYS = ['count', 'source', 'reason', 'deviceId', 'label'] as const;
 
@@ -66,7 +66,7 @@ export interface DavEntry {
 
 /**
  * Reads a PROPFIND multistatus answer. Service workers have no DOMParser, so
- * this is a small, strict scanner for the elements Marksync asks for, with
+ * this is a small, strict scanner for the elements Markunify asks for, with
  * any namespace prefix.
  */
 export function parseMultistatus(xml: string): DavEntry[] {

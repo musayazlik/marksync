@@ -10,7 +10,7 @@ const tree = [
         id: '1',
         title: 'Bookmarks bar',
         children: [
-          { id: 'a', title: 'GitHub – Marksync', url: 'https://github.com/musayazlik/marksync' },
+          { id: 'a', title: 'GitHub – Markunify', url: 'https://github.com/musayazlik/markunify' },
           {
             id: 'w',
             title: 'Work',
@@ -46,7 +46,7 @@ describe('bookmark search', () => {
     expect(ids('istanbul')).toEqual(['c']);
     expect(ids('ISTANBUL')).toEqual(['c']);
     expect(ids('cafe')).toEqual(['d']);
-    expect(ids('github marksync')).toEqual(['a']);
+    expect(ids('github markunify')).toEqual(['a']);
     expect(ids('postgres nothing')).toEqual([]);
     expect(ids('   ')).toEqual([]);
   });

@@ -8,7 +8,7 @@ import { useBackend } from './drive-store';
 /**
  * Connecting to a WebDAV server instead of Google Drive (Nextcloud,
  * ownCloud, a NAS...). The same files and folders are kept there
- * (Marksync/sync-state.json, backups/, browsers/...), with the same
+ * (Markunify/sync-state.json, backups/, browsers/...), with the same
  * encryption when it is on.
  */
 

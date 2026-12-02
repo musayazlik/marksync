@@ -1,5 +1,5 @@
 /**
- * End-to-end encryption of the files Marksync keeps in Google Drive.
+ * End-to-end encryption of the files Markunify keeps in Google Drive.
  *
  * - A passphrase becomes a 256-bit key with PBKDF2-SHA-256 and a random salt.
  * - Every file is encrypted with AES-256-GCM and a fresh 96-bit IV, so a
@@ -15,7 +15,7 @@
 export const PBKDF2_ITERATIONS = 600_000;
 /** Passphrases shorter than this are refused. */
 export const MIN_PASSPHRASE = 10;
-const CHECK_TEXT = 'marksync-key-check';
+const CHECK_TEXT = 'markunify-key-check';
 
 /** Kept in Drive next to the encrypted files: everything needed to derive the key again, nothing secret. */
 export interface EncryptionInfo {
@@ -30,7 +30,7 @@ export interface EncryptionInfo {
 
 /** An encrypted file's content. */
 export interface Envelope {
-  marksyncEncrypted: 1;
+  markunifyEncrypted: 1;
   keyId: string;
   iv: string;
   data: string;
@@ -83,7 +83,7 @@ export function isEnvelope(value: unknown): value is Envelope {
   return (
     typeof v === 'object' &&
     v !== null &&
-    v.marksyncEncrypted === 1 &&
+    v.markunifyEncrypted === 1 &&
     typeof v.keyId === 'string' &&
     typeof v.iv === 'string' &&
     typeof v.data === 'string'
@@ -126,7 +126,7 @@ export async function encryptJson(data: unknown, raw: Uint8Array<ArrayBuffer>, k
     await aesKey(raw),
     plain,
   );
-  return { marksyncEncrypted: 1, keyId, iv: toBase64(iv), data: toBase64(new Uint8Array(sealed)) };
+  return { markunifyEncrypted: 1, keyId, iv: toBase64(iv), data: toBase64(new Uint8Array(sealed)) };
 }
 
 export async function decryptJson<T>(envelope: Envelope, raw: Uint8Array<ArrayBuffer>, keyId: string): Promise<T> {

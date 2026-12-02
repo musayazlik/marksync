@@ -55,7 +55,7 @@ beforeEach(async () => {
   await write(1);
   // A backup written before encryption, plain.
   const d = driveClient();
-  await withFolders(d, (f) => d.createJson('marksync-backup-old.json', f.backupsFolderId, { schema: 1, kind: 'marksync-backup', records: { x: { title: 'Old secret' } } }));
+  await withFolders(d, (f) => d.createJson('markunify-backup-old.json', f.backupsFolderId, { schema: 1, kind: 'markunify-backup', records: { x: { title: 'Old secret' } } }));
 });
 
 describe('end-to-end encryption', () => {
@@ -108,7 +108,7 @@ describe('end-to-end encryption', () => {
     expect((await disableEncryption()).state).toBe('off');
     expect(drive.byName('encryption.json')).toHaveLength(0);
     expect(isEnvelope(JSON.parse(stateFile().content))).toBe(false);
-    expect(drive.byName('marksync-backup-old.json')[0]!.content).toContain('Old secret');
+    expect(drive.byName('markunify-backup-old.json')[0]!.content).toContain('Old secret');
     expect(await encryptionKeyItem.getValue()).toBeNull();
     await write(5);
     expect(stateFile().content).toContain('Secret 5');

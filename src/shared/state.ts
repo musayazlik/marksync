@@ -129,7 +129,7 @@ export const syncStateItem = storage.defineItem<LocalState>('local:syncState', {
   fallback: { mapping: {}, mirror: {}, keep: [] },
 });
 /**
- * Where this browser keeps Marksync's files: Google Drive (default) or a
+ * Where this browser keeps Markunify's files: Google Drive (default) or a
  * WebDAV server. The WebDAV password (an app password, ideally) stays in
  * this browser, like the API keys.
  */
@@ -314,7 +314,7 @@ export interface ShareEntry {
   /** The shared folder's own sync file in the owner's Drive. */
   fileId: string;
   name: string;
-  /** The local folder, inside the "Marksync Shared" folder. */
+  /** The local folder, inside the "Markunify Shared" folder. */
   localFolderId: string;
   role: 'owner' | 'writer' | 'reader';
   owner?: string;
@@ -326,7 +326,7 @@ export interface ShareEntry {
   massDelete?: { deletions: number; total: number; source: 'local' | 'remote' };
 }
 export interface SharesStore {
-  /** Local "Marksync Shared" folder: left out of the personal sync. */
+  /** Local "Markunify Shared" folder: left out of the personal sync. */
   containerId?: string;
   shares: ShareEntry[];
 }
@@ -360,7 +360,7 @@ export interface DigestState {
   done: Record<string, 'opened' | 'kept' | 'archived' | 'deleted'>;
   /** Bookmarks the user chose to keep, and when (they skip a few months of digests). */
   kept: Record<string, number>;
-  /** Bookmarks opened from Marksync, and when (Firefox has no "last used" date). */
+  /** Bookmarks opened from Markunify, and when (Firefox has no "last used" date). */
   opened: Record<string, number>;
 }
 export const digestItem = storage.defineItem<DigestState>('local:digest', {

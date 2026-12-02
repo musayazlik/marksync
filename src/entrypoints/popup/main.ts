@@ -205,7 +205,7 @@ async function modelLabel(s: Settings) {
   modelName = name.includes(': ') ? name.slice(name.indexOf(': ') + 2) : name;
 }
 
-/** Marksync's own spending this month in this browser, against the monthly cap. */
+/** Markunify's own spending this month in this browser, against the monthly cap. */
 async function renderBudget() {
   const [s, stored] = await Promise.all([getSettings(), aiSpendItem.getValue()]);
   const b = budgetState(currentSpend(stored).usd, s.aiMonthlyBudget);
@@ -440,7 +440,7 @@ function editTags(li: HTMLLIElement, item: SearchItem) {
         tagData.all = [...counts].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
         renderTagBar();
       } catch (err) {
-        console.warn('[marksync] saving tags failed', err);
+        console.warn('[markunify] saving tags failed', err);
       }
     }
     void runSearch();

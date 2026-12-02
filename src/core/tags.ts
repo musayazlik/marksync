@@ -1,7 +1,7 @@
 /**
- * Tags: Marksync's own labels on bookmarks, synced through a separate Drive
+ * Tags: Markunify's own labels on bookmarks, synced through a separate Drive
  * file (tags.json). Browsers have no synced tags, and keeping them out of
- * sync-state.json means older Marksync versions (which drop unknown fields)
+ * sync-state.json means older Markunify versions (which drop unknown fields)
  * can never wipe them. Pure logic, unit tested.
  *
  * Each bookmark's tags are one value with a clock: the newest edit wins, as
@@ -20,7 +20,7 @@ export type TagMap = Record<string, TagEntry>;
 
 export interface TagsFile {
   schema: 1;
-  kind: 'marksync-tags';
+  kind: 'markunify-tags';
   items: TagMap;
   updatedAt: number;
 }
@@ -111,7 +111,7 @@ export function tagMapsEqual(a: TagMap, b: TagMap): boolean {
 export function sanitizeTagsFile(input: unknown, now: number): TagMap {
   if (typeof input !== 'object' || input === null || Array.isArray(input)) return {};
   const file = input as Partial<TagsFile>;
-  if (file.kind !== 'marksync-tags' || file.schema !== 1) return {};
+  if (file.kind !== 'markunify-tags' || file.schema !== 1) return {};
   const items = file.items;
   if (typeof items !== 'object' || items === null || Array.isArray(items)) return {};
   const out: TagMap = {};

@@ -11,8 +11,8 @@ import { driveClient, withFolders } from './drive-store';
 import { localBookmarks } from './sync-service';
 
 /**
- * Proposals from AI assistants (the Marksync MCP server, mcp/): read from
- * `Marksync/proposals.json`, turned into an ordinary tidy-up review with this
+ * Proposals from AI assistants (the Markunify MCP server, mcp/): read from
+ * `Markunify/proposals.json`, turned into an ordinary tidy-up review with this
  * browser's bookmark IDs, and removed from Drive once taken over. Nothing is
  * applied without the user's approval in Settings.
  */
@@ -99,7 +99,7 @@ export interface AssistantStatusResult {
 /**
  * Which assistant apps (Claude, Codex, ...) are connected through the MCP
  * server, for the "Claude with my subscription" row in Settings: the server
- * notes each app in `Marksync/assistant.json` when it is used.
+ * notes each app in `Markunify/assistant.json` when it is used.
  */
 export async function assistantStatus(): Promise<AssistantStatusResult> {
   if (!(await statusItem.getValue()).connected) return { apps: [] };

@@ -1,6 +1,6 @@
 /**
- * Which AI assistant apps use Marksync through the MCP server, and when they
- * last did: `Marksync/assistant.json` in Drive, written by marksync-mcp (at
+ * Which AI assistant apps use Markunify through the MCP server, and when they
+ * last did: `Markunify/assistant.json` in Drive, written by markunify-mcp (at
  * most every few minutes, when a tool is used) and shown in Settings, so
  * people who use their Claude or ChatGPT plan through an assistant app can
  * see it is connected. It holds only app names and times. Pure logic, shared
@@ -8,7 +8,7 @@
  */
 
 export const ASSISTANT_FILE = 'assistant.json';
-/** marksync-mcp writes the file at most this often per app. */
+/** markunify-mcp writes the file at most this often per app. */
 export const ASSISTANT_BEAT_MS = 10 * 60_000;
 const MAX_CLIENTS = 10;
 
@@ -21,7 +21,7 @@ export interface AssistantClient {
 
 export interface AssistantFile {
   schema: 1;
-  kind: 'marksync-assistant';
+  kind: 'markunify-assistant';
   clients: AssistantClient[];
 }
 
@@ -30,7 +30,7 @@ const text = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/[\
 /** The apps in the file, most recently seen first; anything malformed is dropped. */
 export function readAssistantFile(input: unknown): AssistantClient[] {
   const f = input as Partial<AssistantFile> | null;
-  if (!f || f.kind !== 'marksync-assistant' || f.schema !== 1 || !Array.isArray(f.clients)) return [];
+  if (!f || f.kind !== 'markunify-assistant' || f.schema !== 1 || !Array.isArray(f.clients)) return [];
   const out: AssistantClient[] = [];
   for (const raw of f.clients.slice(0, MAX_CLIENTS * 2)) {
     const c = raw as Partial<AssistantClient> | null;
@@ -43,12 +43,12 @@ export function readAssistantFile(input: unknown): AssistantClient[] {
   return out.sort((a, b) => b.lastSeen - a.lastSeen).slice(0, MAX_CLIENTS);
 }
 
-/** The file after an app used Marksync now. */
+/** The file after an app used Markunify now. */
 export function touchAssistant(current: AssistantClient[], client: { name: string; version?: string }, now: number): AssistantFile {
   const name = text(client.name, 60) || 'MCP client';
   const version = text(client.version, 30);
   const clients = [{ name, ...(version ? { version } : {}), lastSeen: now }, ...current.filter((c) => c.name !== name)].slice(0, MAX_CLIENTS);
-  return { schema: 1, kind: 'marksync-assistant', clients };
+  return { schema: 1, kind: 'markunify-assistant', clients };
 }
 
 /** A readable name for the app behind an MCP client name. */

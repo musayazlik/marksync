@@ -79,7 +79,7 @@ export class FakeDrive {
     }
     if (method === 'POST' && !path && url.pathname.startsWith('/upload/')) {
       const body = String(init.body);
-      const parts = body.split(/--marksync-[^\r\n]+/).filter((p) => p.includes('\r\n\r\n'));
+      const parts = body.split(/--markunify-[^\r\n]+/).filter((p) => p.includes('\r\n\r\n'));
       const meta = JSON.parse(parts[0]!.split('\r\n\r\n')[1]!.trim()) as { name: string; parents: string[]; mimeType: string; appProperties?: Record<string, string> };
       const content = parts[1]!.split('\r\n\r\n')[1]!.replace(/\r\n$/, '');
       return ok(this.meta(this.add({ ...meta, content })));

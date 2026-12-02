@@ -1,14 +1,15 @@
 {
-  "name": "Marksync",
-  "short_name": "Marksync",
-  "description": "Your Marksync bookmarks on any device, read straight from your own Google Drive.",
+  "name": "Markunify",
+  "short_name": "Markunify",
+  "description": "Your Markunify bookmarks on any device, read straight from your own Google Drive.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f4fc",
   "theme_color": "#4051ea",
   "icons": [
-    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icon-128.png", "sizes": "128x128", "type": "image/png" }
+    { "src": "icon-128.png", "sizes": "128x128", "type": "image/png" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

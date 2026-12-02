@@ -12,7 +12,7 @@ import type { Status } from './state';
  * therefore not contain a `$` sign.
  */
 
-/** The languages Marksync ships, with their names in their own language. */
+/** The languages Markunify ships, with their names in their own language. */
 export const LANGUAGES = { en: 'English', tr: 'Türkçe', de: 'Deutsch' } as const;
 export type Language = keyof typeof LANGUAGES;
 /** `auto` follows the browser's language. */
@@ -40,7 +40,7 @@ async function apply(choice: unknown): Promise<void> {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     picked = { lang: choice, messages: (await res.json()) as Messages };
   } catch (err) {
-    console.warn('[marksync] could not load language', choice, err);
+    console.warn('[markunify] could not load language', choice, err);
     picked = null;
   }
 }
@@ -74,7 +74,7 @@ export function t(key: string, ...values: (string | number)[]): string {
   // WXT types getMessage with the known keys; keys here are checked by tests/i18n.test.ts instead.
   const message = picked?.messages[key]?.message || (browser.i18n.getMessage as (name: string) => string)(key);
   if (!message) {
-    console.warn('[marksync] missing message', key);
+    console.warn('[markunify] missing message', key);
     return key;
   }
   if (!values.length) return message;

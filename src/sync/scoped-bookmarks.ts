@@ -7,7 +7,7 @@ import type { BookmarkNode, BookmarksApi } from './bookmarks-api';
  * the folder itself) are refused, so a shared folder's sync can never touch
  * the rest of the user's bookmarks.
  */
-export const SCOPE_ROOT_ID = '__marksync_scope_root';
+export const SCOPE_ROOT_ID = '__markunify_scope_root';
 
 function find(nodes: BookmarkNode[], id: string): BookmarkNode | undefined {
   const stack = [...nodes];

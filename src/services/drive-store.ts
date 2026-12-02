@@ -11,10 +11,10 @@ import { ConflictError, type RemoteStore } from '../sync/engine';
  * Layout in the user's Google Drive:
  *
  *   My Drive/
- *     Marksync/
+ *     Markunify/
  *       sync-state.json        shared state, read and written by every browser
  *       backups/
- *         marksync-backup-2026-11-22T09-30-00Z-brave-on-windows.json
+ *         markunify-backup-2026-11-22T09-30-00Z-brave-on-windows.json
  *       browsers/
  *         <device id>.json     each browser's own tree, for "Import from another browser"
  *
@@ -22,7 +22,7 @@ import { ConflictError, type RemoteStore } from '../sync/engine';
  * request. If a cached ID stops working (the user deleted the folder), the
  * cache is cleared and the folders are looked up or created again.
  */
-export const APP_FOLDER = 'Marksync';
+export const APP_FOLDER = 'Markunify';
 export const BACKUPS_FOLDER = 'backups';
 export const BROWSERS_FOLDER = 'browsers';
 export const STATE_FILE = 'sync-state.json';
@@ -80,7 +80,7 @@ function client(withCodec: boolean): FileStore {
   };
 }
 
-/** Access to Marksync's files (Google Drive or WebDAV); encrypts and decrypts them when encryption is on. */
+/** Access to Markunify's files (Google Drive or WebDAV); encrypts and decrypts them when encryption is on. */
 export function driveClient(): FileStore {
   return client(true);
 }
@@ -118,7 +118,7 @@ export async function withFolders<T>(drive: FileStore, task: (f: AppFolders) => 
 
 /**
  * Requests from the UI name Drive files by ID. Before acting on one, check
- * it really is in the expected Marksync folder, so a stray or crafted ID can
+ * it really is in the expected Markunify folder, so a stray or crafted ID can
  * never delete or restore an unrelated file (such as sync-state.json).
  */
 export async function assertInFolder(drive: FileStore, fileId: string, folder: 'backups' | 'browsers'): Promise<void> {

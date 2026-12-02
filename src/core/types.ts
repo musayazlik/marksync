@@ -78,7 +78,7 @@ export interface SyncState {
   confirmedDeletionAt?: number;
   /**
    * Generation of the file: a new random ID whenever the file is created from
-   * scratch (the Marksync folder was deleted in Drive, or encryption was
+   * scratch (the Markunify folder was deleted in Drive, or encryption was
    * reset). Browsers that remember another generation match their bookmarks
    * again instead of uploading them twice. Files from before 0.3 have none.
    */
@@ -88,7 +88,7 @@ export interface SyncState {
 /** A backup file in Google Drive. */
 export interface BackupFile {
   schema: 1;
-  kind: 'marksync-backup';
+  kind: 'markunify-backup';
   createdAt: number;
   source: string;
   reason: 'manual' | 'scheduled' | 'before-restore' | 'before-remote-delete' | 'before-cleanup';

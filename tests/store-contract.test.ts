@@ -44,15 +44,15 @@ for (const backend of backends) {
     });
 
     it('creates folders once and finds them again', async () => {
-      const a = await store.ensureFolder('Marksync');
-      expect(await store.ensureFolder('Marksync')).toBe(a);
+      const a = await store.ensureFolder('Markunify');
+      expect(await store.ensureFolder('Markunify')).toBe(a);
       const b = await store.ensureFolder('backups', a);
       expect((await store.findByName('backups', a, true))?.id).toBe(b);
       expect(await store.findByName('missing', a)).toBeUndefined();
     });
 
     it('stores JSON, lists it by folder and name, and keeps app properties', async () => {
-      const folder = await store.ensureFolder('Marksync');
+      const folder = await store.ensureFolder('Markunify');
       const sub = await store.ensureFolder('backups', folder);
       const one = await store.createJson('one.json', folder, { n: 1 });
       await store.createJson('two.json', sub, { n: 2 }, { count: '42', source: 'Brave on Windows', reason: 'manual' });
@@ -66,7 +66,7 @@ for (const backend of backends) {
     });
 
     it('changes the version on every write', async () => {
-      const folder = await store.ensureFolder('Marksync');
+      const folder = await store.ensureFolder('Markunify');
       const f = await store.createJson('state.json', folder, { v: 1 });
       const v1 = (await store.getMeta(f.id)).version;
       await store.updateJson(f.id, { v: 2 }, v1);
@@ -78,7 +78,7 @@ for (const backend of backends) {
     });
 
     it('deletes files', async () => {
-      const folder = await store.ensureFolder('Marksync');
+      const folder = await store.ensureFolder('Markunify');
       const f = await store.createJson('gone.json', folder, {});
       await store.delete(f.id);
       await expect(store.getMeta(f.id)).rejects.toBeInstanceOf(DriveError);
@@ -100,9 +100,9 @@ for (const backend of backends) {
 
 describe('WebDAV details', () => {
   it('reads queries the services build, and refuses others', () => {
-    expect(parseQuery(`name = 'it\\'s.json' and 'Marksync/backups' in parents and trashed = false`)).toEqual([
+    expect(parseQuery(`name = 'it\\'s.json' and 'Markunify/backups' in parents and trashed = false`)).toEqual([
       { kind: 'name', value: "it's.json" },
-      { kind: 'parent', id: 'Marksync/backups' },
+      { kind: 'parent', id: 'Markunify/backups' },
       { kind: 'trashed' },
     ]);
     expect(() => parseQuery("fullText contains 'x'")).toThrow();
@@ -128,7 +128,7 @@ describe('WebDAV details', () => {
     const dav = new FakeWebDav();
     vi.stubGlobal('fetch', dav.fetch);
     const c = new WebDavClient({ url: dav.base, username: 'ana', password: 'app-pass' });
-    const folder = await c.ensureFolder('Marksync');
+    const folder = await c.ensureFolder('Markunify');
     const f = await c.createJson('me.json', folder, { n: 1 }, { label: 'Brave' });
     // Files are read without a trailing slash (a strict server answers 404 otherwise).
     expect((await c.getMeta(f.id)).appProperties).toEqual({ label: 'Brave' });
@@ -159,8 +159,8 @@ describe('WebDAV details', () => {
     const { driveClient } = await import('../src/services/drive-store');
     const store = driveClient();
     const folders = await withFolders(store, async (f) => f);
-    expect(folders.backupsFolderId).toBe('Marksync/backups');
-    expect(dav.nodes.has('Marksync/browsers')).toBe(true);
+    expect(folders.backupsFolderId).toBe('Markunify/backups');
+    expect(dav.nodes.has('Markunify/browsers')).toBe(true);
     useBackend({ kind: 'drive' });
     await tokenItem.removeValue();
   });

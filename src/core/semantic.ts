@@ -17,7 +17,7 @@ export interface IndexEntry {
 
 export interface SemanticIndexFile {
   schema: 1;
-  kind: 'marksync-semantic';
+  kind: 'markunify-semantic';
   model: string;
   dims: number;
   /** Shared record ID → entry. */
@@ -127,7 +127,7 @@ export function parseEmbeddings(body: unknown, count: number): { vectors: number
 /** A clean copy of semantic-index.json from Drive, or undefined. */
 export function sanitizeIndexFile(input: unknown): SemanticIndexFile | undefined {
   const f = input as Partial<SemanticIndexFile> | null;
-  if (!f || f.kind !== 'marksync-semantic' || f.schema !== 1 || typeof f.model !== 'string' || typeof f.dims !== 'number') return undefined;
+  if (!f || f.kind !== 'markunify-semantic' || f.schema !== 1 || typeof f.model !== 'string' || typeof f.dims !== 'number') return undefined;
   if (!f.items || typeof f.items !== 'object' || Array.isArray(f.items)) return undefined;
   const bytes = Math.ceil(f.dims / 3) * 4;
   const items: Record<string, IndexEntry> = {};
@@ -137,7 +137,7 @@ export function sanitizeIndexFile(input: unknown): SemanticIndexFile | undefined
     if (e.v.length !== bytes || !/^[A-Za-z0-9+/]*={0,2}$/.test(e.v)) continue;
     items[id] = { h: e.h.slice(0, 16), v: e.v, s: e.s };
   }
-  return { schema: 1, kind: 'marksync-semantic', model: f.model.slice(0, 200), dims: f.dims, items, updatedAt: typeof f.updatedAt === 'number' ? f.updatedAt : 0 };
+  return { schema: 1, kind: 'markunify-semantic', model: f.model.slice(0, 200), dims: f.dims, items, updatedAt: typeof f.updatedAt === 'number' ? f.updatedAt : 0 };
 }
 
 /** Rough tokens of texts (about 4 characters each). */

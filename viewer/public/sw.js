@@ -1,8 +1,11 @@
 // The viewer's service worker: keeps the app itself available offline and
 // makes it installable. Bookmarks are never cached: they always come from
 // Google Drive (and may be encrypted), only the page, scripts and styles are.
-const CACHE = 'marksync-viewer-v2';
-const PAGES = ['./', './index.html', './join.html', './manifest.webmanifest', './logo.svg', './icon-128.png'];
+const CACHE = 'markunify-viewer-v3';
+const PAGES = [
+  './', './index.html', './join.html', './manifest.webmanifest',
+  './icon-128.png', './icon-192.png', './icon-512.png',
+];
 
 /** The pages, and the hashed scripts and styles they load (found in the HTML). */
 async function precache() {

@@ -3,7 +3,7 @@
  *
  * Font: Bricolage Grotesque (SIL Open Font License, see public/fonts/OFL.txt).
  *
- * Colours come from the logo, two bookmarks in iris blue and lavender, plus a
+ * Colours come from the logo, an iris blue M with lavender wings, plus a
  * deep "ink" indigo for text and mint for things that went well. The bookmark
  * shape is the recurring device: it marks the current section, the status of a
  * log entry and the animated status emblem.
@@ -540,10 +540,10 @@ td:last-child {
 /* ---------- status emblem ---------- */
 
 /*
- * The logo redrawn in SVG: a front bookmark and the one behind it. data-state
- * is set from the sync status: while syncing the two lean towards each other,
- * the back one settles with a small drop when a sync finishes, and it takes
- * the colour of a warning or error.
+ * The logo redrawn in SVG: the iris M in front and the lavender wings behind
+ * it. data-state is set from the sync status: while syncing the wings fold in
+ * behind the M and open again, they spread out once when a sync finishes, and
+ * they take the colour of a warning or error.
  */
 .emblem {
   flex: none;
@@ -552,19 +552,20 @@ td:last-child {
 }
 
 .emblem .front {
-  fill: #4051ea;
+  fill: #263de6;
+  transform-origin: 50px 50px;
   transition: fill 300ms ease;
 }
 
 .emblem .back {
-  fill: #a5abfa;
-  transform-origin: 57px 60px;
+  fill: #868bf9;
+  transform-origin: 50px 50px;
   transition: fill 300ms ease;
 }
 
 @media (prefers-color-scheme: dark) {
   .emblem .front {
-    fill: #6170ff;
+    fill: #4a5cff;
   }
 }
 
@@ -603,7 +604,7 @@ td:last-child {
 }
 
 .emblem.settled .back {
-  animation: bookmark-drop 620ms var(--ease-spring);
+  animation: wings-spread 620ms var(--ease-spring);
 }
 
 /* ---------- motion ---------- */
@@ -614,27 +615,25 @@ td:last-child {
   }
 }
 
-/* The two bookmarks move along the line of the gap between them. */
+/* The wings fold in behind the M while it swells a little: the two become one. */
 @keyframes sync-front {
   50% {
-    translate: 1.3px 1.5px;
+    scale: 1.03;
   }
 }
 
 @keyframes sync-back {
   50% {
-    translate: -1.3px -1.5px;
+    scale: 0.86 1;
   }
 }
 
-@keyframes bookmark-drop {
+@keyframes wings-spread {
   0% {
-    translate: 0 -10px;
-    scale: 1 0.8;
+    scale: 0.8 1;
   }
   60% {
-    translate: 0 2px;
-    scale: 1 1.06;
+    scale: 1.06 1;
   }
 }
 

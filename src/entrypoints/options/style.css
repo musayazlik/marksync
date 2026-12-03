@@ -99,7 +99,7 @@ main {
   background: var(--sunken);
 }
 
-.rail a[aria-current='true'] {
+.rail a[aria-current='page'] {
   color: var(--ink);
   font-weight: 650;
 }
@@ -118,10 +118,19 @@ main {
 
 /* ---------- sections and setting rows ---------- */
 
+/* Each section is a page of its own (see initPages); the one opened rises in. */
 .section {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  animation: page-in 260ms var(--ease-out);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
 }
 
 .section-head {
@@ -977,7 +986,7 @@ input[type='checkbox'].tick:indeterminate::after {
     display: none;
   }
 
-  .rail a[aria-current='true'] {
+  .rail a[aria-current='page'] {
     background: var(--iris-soft);
   }
 

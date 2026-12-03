@@ -41,6 +41,7 @@
         <a href="#sec-shared" data-i18n="sharedHeading"></a>
         <a href="#sec-encryption" data-i18n="encHeading"></a>
         <a href="#import" data-i18n="importHeading"></a>
+        <a href="#organize" data-i18n="organizeNav"></a>
         <a href="#ai" data-i18n="aiHeading"></a>
       </nav>
 
@@ -337,6 +338,86 @@
             </div>
           </div>
           <p id="import-result" class="notice ok small" role="status" hidden></p>
+        </section>
+
+        <!-- Organize bookmarks: the AI proposes a folder structure and names; the user edits and applies. -->
+        <section id="organize" class="section" aria-labelledby="organize-h">
+          <h2 id="organize-h" data-i18n="organizeHeading"></h2>
+          <p class="muted" data-i18n="organizeIntro"></p>
+
+          <div class="notice organize-info">
+            <strong data-i18n="organizeInfoTitle"></strong>
+            <ol class="organize-steps">
+              <li data-i18n="organizeInfoScan"></li>
+              <li data-i18n="organizeInfoReview"></li>
+              <li data-i18n="organizeInfoSafe"></li>
+            </ol>
+          </div>
+
+          <div class="panel">
+            <div class="setting">
+              <div class="setting-text">
+                <label for="bookmarkLanguage" data-i18n="bookmarkLanguageLabel"></label>
+                <p id="bookmark-language-help" class="muted small"></p>
+              </div>
+              <select id="bookmarkLanguage"></select>
+            </div>
+            <div class="setting">
+              <div class="setting-text">
+                <label for="organize-scope" data-i18n="organizeScopeLabel"></label>
+                <p class="muted small" data-i18n="organizeScopeHelp"></p>
+              </div>
+              <select id="organize-scope"></select>
+            </div>
+            <div class="setting">
+              <div class="setting-text">
+                <label for="organize-retitle" data-i18n="organizeRetitleLabel"></label>
+                <p class="muted small" data-i18n="organizeRetitleHelp"></p>
+              </div>
+              <input id="organize-retitle" type="checkbox" checked />
+            </div>
+            <div class="panel-block stack">
+              <p id="organize-estimate" class="muted small" role="status"></p>
+              <div class="row wrap">
+                <button id="organize-start" class="primary" data-i18n="organizeStart"></button>
+                <a id="organize-setup" class="button" href="#ai" data-i18n="organizeSetupAi" hidden></a>
+              </div>
+            </div>
+          </div>
+
+          <div id="organize-run" class="panel" hidden>
+            <div class="panel-block stack">
+              <div class="bulk-head">
+                <div class="stack tight">
+                  <strong id="organize-title"></strong>
+                  <span id="organize-meta" class="muted small"></span>
+                </div>
+                <span id="organize-cost" class="pill"></span>
+              </div>
+              <div id="organize-gauge" class="bulk-gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+              <p id="organize-note" class="notice small" role="status" hidden></p>
+              <div id="organize-summary" class="row wrap organize-summary"></div>
+              <p id="organize-review-help" class="muted small" data-i18n="organizeReviewHelp" hidden></p>
+              <div id="organize-toolbar" class="bulk-toolbar" hidden>
+                <label class="tick-label">
+                  <input id="organize-all" type="checkbox" class="tick" />
+                  <span class="small" data-i18n="organizeAll"></span>
+                </label>
+                <span id="organize-selected" class="muted small"></span>
+              </div>
+              <ul id="organize-tree" class="organize-tree"></ul>
+              <label id="organize-remove-empty-row" class="tick-label" hidden>
+                <input id="organize-remove-empty" type="checkbox" class="tick" checked />
+                <span class="small" data-i18n="organizeRemoveEmpty"></span>
+              </label>
+              <div class="row wrap bulk-actions">
+                <button id="organize-apply" class="primary"></button>
+                <button id="organize-stop" data-i18n="aiBulkStop"></button>
+                <button id="organize-discard" class="quiet"></button>
+                <a id="organize-log" class="button" href="./sorter-log.html" data-i18n="aiOpenLog" hidden></a>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section id="ai" class="section" aria-labelledby="ai-h">

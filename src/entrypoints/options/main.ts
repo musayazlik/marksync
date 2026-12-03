@@ -111,31 +111,46 @@ revealOnClick($('#account-text'), () => {
   renderStatus(lastStatus);
 });
 
-// ---------- section rail ----------
+// ---------- pages ----------
 
-/** Marks the section in view on the rail; the ribbon slides to it. */
-function initRail() {
+/**
+ * Each rail link is a page of its own: only its section is shown, and the
+ * address hash says which one (so #sec-backups, #import and #ai from the other
+ * pages still open the right one). A hash naming something inside a section
+ * opens that section and scrolls to it; #welcome and no hash open Sync.
+ */
+function initPages() {
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.rail a')];
   const ribbon = $('.rail-ribbon');
-  const sections = links.map((a) => document.querySelector<HTMLElement>(a.hash)!);
-  const mark = (index: number) => {
-    links.forEach((a, i) => a.setAttribute('aria-current', String(i === index)));
-    const link = links[index]!;
-    ribbon.style.setProperty('--ribbon-y', `${link.offsetTop + (link.offsetHeight - 22) / 2}px`);
+  const pages = links.map((a) => document.querySelector<HTMLElement>(a.hash)!);
+  const placeRibbon = () => {
+    const link = links.find((a) => a.getAttribute('aria-current') === 'page');
+    if (link) ribbon.style.setProperty('--ribbon-y', `${link.offsetTop + (link.offsetHeight - 22) / 2}px`);
   };
-  const update = () => {
-    // The last section whose top has passed a third of the window.
-    const line = window.innerHeight / 3;
-    let index = 0;
-    sections.forEach((sec, i) => {
-      if (sec.getBoundingClientRect().top <= line) index = i;
+  let current = -1;
+  const show = () => {
+    let target: HTMLElement | null = null;
+    try {
+      target = location.hash.length > 1 ? document.querySelector<HTMLElement>(location.hash) : null;
+    } catch {
+      // Not a valid selector: fall back to the first page.
+    }
+    let index = target ? pages.findIndex((page) => page.contains(target)) : -1;
+    if (index < 0) index = 0;
+    const changed = index !== current;
+    current = index;
+    pages.forEach((page, i) => (page.hidden = i !== index));
+    links.forEach((a, i) => {
+      if (i === index) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
     });
-    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) index = sections.length - 1;
-    mark(index);
+    placeRibbon();
+    if (target && target !== pages[index]) target.scrollIntoView({ block: 'start' });
+    else if (changed) window.scrollTo({ top: 0, behavior: 'instant' });
   };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  window.addEventListener('hashchange', show);
+  window.addEventListener('resize', placeRibbon);
+  show();
 }
 
 // ---------- settings ----------
@@ -1206,9 +1221,7 @@ if (import.meta.env.MODE !== 'production') {
 const showError = (err: unknown) => showToast(actionError, err instanceof Error ? err.message : String(err));
 void loadBackups().catch(showError);
 void loadBrowsers().catch(showError);
-initRail();
-if (location.hash === '#import') $('#import').scrollIntoView();
-if (location.hash === '#ai') $('#ai').scrollIntoView();
+initPages();
 // The emblem and status line also show whether sync is off in this browser.
 const refreshSyncEnabled = async () => {
   syncEnabled = (await getSettings()).syncEnabled;

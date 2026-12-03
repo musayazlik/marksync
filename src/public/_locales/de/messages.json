@@ -138,7 +138,7 @@
     "message": "Sprache"
   },
   "languageHelp": {
-    "message": "Die Sprache von Markunify in diesem Browser. Der Name der Erweiterung in der Liste des Browsers folgt der Sprache des Browsers."
+    "message": "Die Sprache von Markunify in diesem Browser. Der Name der Erweiterung in der Liste des Browsers folgt der Sprache des Browsers. Lesezeichennamen haben eine eigene Sprache, die Sie auf der Seite „Ordnen“ festlegen."
   },
   "languageAuto": {
     "message": "Sprache des Browsers"
@@ -1959,7 +1959,7 @@
     "message": "Jede Seite lesen (langsamer, genauer, teurer)"
   },
   "namingUiLanguage": {
-    "message": "Titel in meiner Sprache schreiben"
+    "message": "Titel in der Sprache der Lesezeichen schreiben (auf der Seite „Ordnen“ festgelegt)"
   },
   "namingStart": {
     "message": "Titel vorschlagen"
@@ -2296,5 +2296,221 @@
   },
   "aiAssistantLastDay": {
     "message": "vor {1} T."
+  },
+  "organizeNav": {
+    "message": "Ordnen"
+  },
+  "organizeHeading": {
+    "message": "Lesezeichen mit KI ordnen"
+  },
+  "organizeIntro": {
+    "message": "Die KI liest Ihre ganze Lesezeichenstruktur, schlägt einen klaren Ordnerbaum mit guten Namen vor und ordnet jedes Lesezeichen darin ein. Nichts ändert sich, bevor Sie es anwenden."
+  },
+  "organizeInfoTitle": {
+    "message": "So funktioniert es"
+  },
+  "organizeInfoScan": {
+    "message": "Scannen: Ihre Ordner sowie Titel und Adressen der Lesezeichen gehen an die gewählte KI. Sie entwirft den Ordnerbaum und wählt für jedes Lesezeichen einen Ordner."
+  },
+  "organizeInfoReview": {
+    "message": "Prüfen: Benennen Sie Ordner um, entfernen Sie Häkchen bei unerwünschten Ordnern oder Lesezeichen, ändern Sie Titel oder schicken Sie ein Lesezeichen in einen anderen Ordner."
+  },
+  "organizeInfoSafe": {
+    "message": "Anwenden: Ist die Synchronisierung verbunden, wird zuerst eine Sicherung erstellt. Jede Änderung lässt sich im Sortierprotokoll einzeln rückgängig machen."
+  },
+  "bookmarkLanguageLabel": {
+    "message": "Sprache der Lesezeichen"
+  },
+  "bookmarkLanguageHelp": {
+    "message": "Neue Ordnernamen und Lesezeichentitel werden in dieser Sprache geschrieben – hier und wenn die KI Lesezeichen sortiert oder benennt. Sie ist unabhängig von der Sprache der Oberfläche ({1}), die nur die Bildschirme von Markunify ändert."
+  },
+  "bookmarkLanguageHelpKeep": {
+    "message": "Namen bleiben in ihrer jetzigen Sprache. Die Sprache der Oberfläche ({1}) ändert nur die Bildschirme von Markunify."
+  },
+  "bookmarkLanguageUi": {
+    "message": "Wie die Oberfläche ({1})"
+  },
+  "bookmarkLanguageKeep": {
+    "message": "Sprache jedes Namens beibehalten"
+  },
+  "bookmarkLanguageKeepShort": {
+    "message": "ihre jetzige Sprache"
+  },
+  "bookmarkLanguageSaved": {
+    "message": "Lesezeichen werden jetzt so benannt: {1}."
+  },
+  "organizeScopeLabel": {
+    "message": "Was geordnet wird"
+  },
+  "organizeScopeHelp": {
+    "message": "Die ganze Bibliothek oder nur ein Ordner mit allem darin."
+  },
+  "organizeScopeAll": {
+    "message": "Ganze Bibliothek"
+  },
+  "organizeRetitleLabel": {
+    "message": "Auch bessere Titel vorschlagen"
+  },
+  "organizeRetitleHelp": {
+    "message": "Lange oder unordentliche Titel bekommen einen kurzen, klaren Titel in der Sprache der Lesezeichen."
+  },
+  "organizeStart": {
+    "message": "Scannen und vorschlagen"
+  },
+  "organizeSetupAi": {
+    "message": "KI einrichten"
+  },
+  "organizeEstimateSize": {
+    "message": "{1} Lesezeichen in {2} Ordnern, Namen: {3}."
+  },
+  "organizeReviewHelp": {
+    "message": "Haken Sie an, was angewendet werden soll. Klicken Sie auf einen Ordnernamen, um ihn umzubenennen. Öffnen Sie einen Ordner, um seine Lesezeichen zu sehen, Titel zu ändern oder sie zu verschieben."
+  },
+  "organizeAll": {
+    "message": "Alle auswählen"
+  },
+  "organizeRemoveEmpty": {
+    "message": "Leer gewordene Ordner entfernen"
+  },
+  "organizeAriaItem": {
+    "message": "Änderung für {1} anwenden"
+  },
+  "organizeAriaReuse": {
+    "message": "Ordner {1} umbenennen oder verschieben"
+  },
+  "organizeAriaCreate": {
+    "message": "Ordner {1} erstellen"
+  },
+  "organizeFrom": {
+    "message": "jetzt in {1}"
+  },
+  "organizeFolderOffShort": {
+    "message": "sein Ordner ist abgewählt"
+  },
+  "organizeMoveLabel": {
+    "message": "Ordner für {1}"
+  },
+  "organizeStay": {
+    "message": "Bleibt, wo es ist"
+  },
+  "organizeStayGroup": {
+    "message": "Bleiben, wo sie sind"
+  },
+  "organizeNameLabel": {
+    "message": "Name des Ordners {1}"
+  },
+  "organizeRenamed": {
+    "message": "war „{1}“"
+  },
+  "organizeExisting": {
+    "message": "vorhanden"
+  },
+  "organizeNew": {
+    "message": "neu"
+  },
+  "organizeApplied": {
+    "message": "{1} Ordner erstellt, {2} umbenannt, {3} Lesezeichen verschoben, {4} Titel geändert und {5} leere Ordner entfernt."
+  },
+  "organizeAppliedFailed_one": {
+    "message": "1 Änderung ist fehlgeschlagen."
+  },
+  "organizeAppliedFailed_other": {
+    "message": "{1} Änderungen sind fehlgeschlagen."
+  },
+  "organizeUndoHint": {
+    "message": "Jede Änderung lässt sich im Sortierprotokoll rückgängig machen."
+  },
+  "organizeNothing": {
+    "message": "Ihre Lesezeichen sind schon gut geordnet: Die KI hat keine Änderungen vorgeschlagen."
+  },
+  "organizeMeta": {
+    "message": "{1} Lesezeichen gescannt · Namen: {2}"
+  },
+  "organizeConfirmStart": {
+    "message": "Lesezeichen scannen und die KI um eine neue Struktur bitten?\n\n{1}"
+  },
+  "organizeConfirmApply": {
+    "message": "Die angehakten Ordner und {1} Lesezeichenänderungen anwenden? Zuerst wird eine Sicherung erstellt, jede Änderung lässt sich rückgängig machen."
+  },
+  "organizeConfirmApplyNoBackup": {
+    "message": "Die angehakten Ordner und {1} Lesezeichenänderungen anwenden? Die Synchronisierung ist nicht verbunden, daher gibt es keine Sicherung; jede Änderung lässt sich trotzdem im Sortierprotokoll rückgängig machen."
+  },
+  "organizeSumNew_one": {
+    "message": "1 neuer Ordner"
+  },
+  "organizeSumNew_other": {
+    "message": "{1} neue Ordner"
+  },
+  "organizeSumRenamed_one": {
+    "message": "1 umbenannt"
+  },
+  "organizeSumRenamed_other": {
+    "message": "{1} umbenannt"
+  },
+  "organizeSumMoves_one": {
+    "message": "1 Verschiebung"
+  },
+  "organizeSumMoves_other": {
+    "message": "{1} Verschiebungen"
+  },
+  "organizeSumTitles_one": {
+    "message": "1 neuer Titel"
+  },
+  "organizeSumTitles_other": {
+    "message": "{1} neue Titel"
+  },
+  "organizeSelected_one": {
+    "message": "1 Lesezeichen ausgewählt"
+  },
+  "organizeSelected_other": {
+    "message": "{1} Lesezeichen ausgewählt"
+  },
+  "organizeApply_one": {
+    "message": "Anwenden (1)"
+  },
+  "organizeApply_other": {
+    "message": "Anwenden ({1})"
+  },
+  "organizeWaitingPlan": {
+    "message": "Die KI entwirft den Ordnerbaum …"
+  },
+  "organizeWaitingFiling": {
+    "message": "Die KI ordnet die Lesezeichen in die Ordner ein …"
+  },
+  "organizePlanningTitle": {
+    "message": "Wird geordnet: {1}"
+  },
+  "organizeReadyTitle": {
+    "message": "Vorgeschlagene Struktur: {1}"
+  },
+  "organizeDoneTitle": {
+    "message": "Geordnet: {1}"
+  },
+  "organizeNoBuiltin": {
+    "message": "Das Modell auf dem Gerät ist zu klein, um einen Ordnerbaum zu planen. Wählen Sie im KI-Bereich einen anderen Anbieter."
+  },
+  "organizeEmpty": {
+    "message": "Hier gibt es keine Lesezeichen zum Ordnen."
+  },
+  "organizeNoPlan": {
+    "message": "Die KI hat keinen brauchbaren Ordnerplan geliefert. Versuchen Sie es erneut oder mit einem anderen Modell."
+  },
+  "organizeInvalidName": {
+    "message": "Geben Sie einen Ordnernamen ein (höchstens 60 Zeichen)."
+  },
+  "organizeNameTaken": {
+    "message": "Dort gibt es schon einen Ordner namens „{1}“."
+  },
+  "organizeFolderMissing": {
+    "message": "Ein Ordner aus dem Plan existiert nicht mehr. Scannen Sie erneut."
+  },
+  "organizeFolderOff": {
+    "message": "Der neue Ordner „{1}“ ist abgewählt, daher kann nichts hinein."
+  },
+  "organizeBookmarkGone": {
+    "message": "Dieses Lesezeichen wurde nach dem Scan verschoben oder gelöscht."
+  },
+  "tidyLogCreate": {
+    "message": "Ordner „{1}“ erstellt"
   }
 }
